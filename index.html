@@ -7897,7 +7897,7 @@ function route(){
   const kapi=document.getElementById('kapi'); if(kapi) kapi.classList.toggle('on',h==='giris'); document.body.classList.toggle('kapida',h==='giris');
   if(!h || h==='ana-sayfa' || h==='giris'){
     page.classList.remove('on'); home.classList.add('on'); bar.classList.remove('light');
-    if(window.G3){ window.G3.reset(); if(window.G3.resize){ requestAnimationFrame(()=>{window.G3.resize(); setTimeout(window.G3.resize,120);}); } $('#heroCenter').style.opacity = 1; $('#heroBottom').style.opacity = 1; } $('#heroBottom').style.pointerEvents=''; $('#flyLabel').style.opacity = 0; input.value=''; sugg.classList.remove('on');
+    if(window.G3){ window.G3.reset(); if(window.G3.resize){ window.G3.resize(); setTimeout(window.G3.resize,150); setTimeout(window.G3.resize,600); } $('#heroCenter').style.opacity = 1; $('#heroBottom').style.opacity = 1; } $('#heroBottom').style.pointerEvents=''; $('#flyLabel').style.opacity = 0; input.value=''; sugg.classList.remove('on');
     requestAnimationFrame(()=>fade.classList.remove('on'));
     document.title = 'Weway Balayı';
     return;
