@@ -234,6 +234,9 @@ function resize(){
   const cy=(top+bot)/2; camera.setViewOffset(w,h,0,-(cy-h/2),w,h); camera.updateProjectionMatrix();
 }
 addEventListener('resize',resize); resize(); setTimeout(resize,400);
+/* ana sayfa gizliyken ölçü değişirse dönüşte küre gerilmesin */
+if(window.ResizeObserver){ new ResizeObserver(()=>resize()).observe(home); }
+window.G3.resize=resize;
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(resize);
 
 // ---------- döngü ----------

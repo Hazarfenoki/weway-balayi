@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="js/d3.min.js"></script>
 <script src="js/topojson-client.min.js"></script>
-<script type="module" src="js/globe3.js?v=20261127c"></script>
+<script type="module" src="js/globe3.js?v=20261128a"></script>
 <style>
 :root{
   --night:#0B1626; --night2:#13243A; --sand:#E9DCC6; --ivory:#FAF6EF; --gold:#C9A46A; --gold2:#E4C894;
@@ -7897,7 +7897,7 @@ function route(){
   const kapi=document.getElementById('kapi'); if(kapi) kapi.classList.toggle('on',h==='giris'); document.body.classList.toggle('kapida',h==='giris');
   if(!h || h==='ana-sayfa' || h==='giris'){
     page.classList.remove('on'); home.classList.add('on'); bar.classList.remove('light');
-    if(window.G3){ window.G3.reset(); $('#heroCenter').style.opacity = 1; $('#heroBottom').style.opacity = 1; } $('#heroBottom').style.pointerEvents=''; $('#flyLabel').style.opacity = 0; input.value=''; sugg.classList.remove('on');
+    if(window.G3){ window.G3.reset(); if(window.G3.resize){ requestAnimationFrame(()=>{window.G3.resize(); setTimeout(window.G3.resize,120);}); } $('#heroCenter').style.opacity = 1; $('#heroBottom').style.opacity = 1; } $('#heroBottom').style.pointerEvents=''; $('#flyLabel').style.opacity = 0; input.value=''; sugg.classList.remove('on');
     requestAnimationFrame(()=>fade.classList.remove('on'));
     document.title = 'Weway Balayı';
     return;
