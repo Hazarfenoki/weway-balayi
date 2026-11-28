@@ -466,14 +466,16 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
       </div>
     </form>
     <div class="done" id="mDone">
-      Talebiniz hazır. WhatsApp'tan tek dokunuşla gönderebilir ya da metni kopyalayıp Instagram (<b>@wewaybalayi</b>) veya e-postayla (<b>balayi@weway.com.tr</b>) iletebilirsiniz. Ekibimiz müsaitlik ve fiyatla dönüş yapacak.
+      Talebiniz hazır. Size en uygun kanalı seçin; ekibimiz müsaitlik ve fiyatla dönüş yapacak.
       <pre id="mText"></pre>
-      <div class="acts" style="margin-top:6px">
+      <div class="acts" style="margin-top:6px;flex-wrap:wrap">
+        <a class="btn gold" id="mWa" href="https://wa.me/905444741277" target="_blank" rel="noopener">WhatsApp'tan gönder</a>
+        <a class="btn ghost" id="mIg" href="https://ig.me/m/wewaybalayi" target="_blank" rel="noopener">Instagram'dan yaz</a>
+        <a class="btn ghost" id="mMail" href="mailto:balayi@weway.com.tr">E-postayla gönder</a>
         <button type="button" class="btn ghost" id="mCopy">Metni kopyala</button>
-        <a class="btn ghost" href="https://instagram.com/wewaybalayi" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn gold" id="mWa" href="https://wa.me/905444741277">WhatsApp'tan gönder</a>
       </div>
-      <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">Telefon: +90 544 474 12 77</p>
+      <p id="mIgNote" style="margin:10px 0 0;font-size:13px;color:var(--muted);display:none">Metin kopyalandı. Instagram'da <b>@wewaybalayi</b> mesaj kutusuna yapıştırıp gönderin.</p>
+      <p style="margin:12px 0 0;font-size:13px;color:var(--muted);text-align:left">WhatsApp ve telefon: +90 544 474 12 77 · Instagram: @wewaybalayi · E-posta: balayi@weway.com.tr</p>
     </div>
   </div>
 </div>
@@ -8495,8 +8497,9 @@ function openAsk(h, i){
 $('#mForm').addEventListener('submit', e => {
   e.preventDefault(); const f = new FormData(e.target);
   const t = `Merhaba, balayı için müsaitlik ve fiyat rica ediyorum.\nOtel: ${askCtx.otel}\nVilla: ${askCtx.oda}\nTarih: ${f.get('in')} – ${f.get('out')}\nKişi: ${f.get('ad')} yetişkin, ${f.get('ch')} çocuk\nAd Soyad: ${f.get('name')}\nTelefon: ${f.get('tel')}${f.get('note')?'\nNot: '+f.get('note'):''}`;
-  $('#mText').textContent = t; $('#mWa').href = 'https://wa.me/905444741277?text=' + encodeURIComponent(t); e.target.style.display='none'; $('#mDone').classList.add('on');
+  $('#mText').textContent = t; $('#mWa').href = 'https://wa.me/905444741277?text=' + encodeURIComponent(t); $('#mMail').href = 'mailto:balayi@weway.com.tr?subject=' + encodeURIComponent('Balayı müsaitlik ve fiyat talebi – ' + askCtx.otel) + '&body=' + encodeURIComponent(t); $('#mIgNote').style.display='none'; e.target.style.display='none'; $('#mDone').classList.add('on');
 });
+$('#mIg').addEventListener('click', () => { try{ navigator.clipboard.writeText($('#mText').textContent); }catch(_){} $('#mIgNote').style.display='block'; });
 $('#mCopy').addEventListener('click', async () => {
   try{ await navigator.clipboard.writeText($('#mText').textContent); $('#mCopy').textContent='Kopyalandı'; }catch(_){ $('#mCopy').textContent='Metni elle seçip kopyalayın'; }
 });
