@@ -4309,17 +4309,29 @@ DETAY('anantara-maia-seychelles',{
 });
 BALAYI('anantara-maia-seychelles',{sart:'Otelin resmi "Romantic Escape" paketi; fiyat ve koşullar tarihe göre değişir, rezervasyonda teyit edilir. 2026 boyunca ayrıca "Spirit of the Seychelles – 25. Yıl" paketi var (en az 3 gece: 15 dakikalık helikopter uçuşu, mercan sahiplenme, iki kişilik masaj, villada banyo ritüeli ve bir Designer Dining).',liste:['Varışta şampanya','Villada iki kişilik banyo ritüeli','Gün batımında helikopter uçuşu','Mum ışığında akşam yemeği','Kişisel villa görevlisi','Günlük kahvaltı']});
 DETAY('chateau-de-feuilles',{
+  oduller:[{ad:'Travellers\' Choice Best of the Best', kurum:'Tripadvisor', yil:'Otelin sitesinde', one:true}],
+  odaBaslik:'Süitler ve villa',
   konum:'Praslin · Pointe Cabris · Baie Sainte Anne manzaralı',
-  kisa:'Seyşeller\'in tek Relais & Châteaux üyesi; yalnızca birkaç süiti olan, okyanus manzaralı romantik butik otel.',
-  tanitim:['Le Château de Feuilles, Praslin\'in Pointe Cabris tepesinde, Baie Sainte Anne\'ye bakan tropik bir bahçe içinde. Seyşeller\'deki tek Relais & Châteaux oteli.','Otelin sitesine göre toplam 7 oda ve süiti var; hepsinden panoramik okyanus manzarası görülüyor. Kişiye özel servisi ve sakin atmosferiyle çiftler için ideal.'],
-  facts:[['Konum','Praslin · Pointe Cabris'],['Transfer','İç hat/feribot + araç'],['Konaklama','7 oda ve süit'],['Koleksiyon','Relais & Châteaux']],
+  kisa:'Praslin\'in Pointe Cabris tepesinde yalnızca 7 oda ve süitli, aile işletmesi romantik butik otel; hafta sonları misafirlerine özel Grande Soeur adası ve kendi organik bahçesiyle gurme restoran.',
+  tanitim:['Le Château de Feuilles, Praslin\'in güneydoğusunda, okyanusa bakan küçük Pointe Cabris tepesinde, palmiyeler ve tropik çiçeklerle çevrili bir bahçede. Yalnızca 7 oda ve süiti olan otelin hemen hepsinden panoramik okyanus manzarası görülüyor; sahibinin her akşam masaları dolaşıp misafirlerle sohbet etmesi otelin kişisel ruhunu yansıtıyor.','Otelin en özel ayrıcalığı, tekneyle 20 dakika uzaklıktaki Grande Soeur adası: ada otelin sahipliğinde ve hafta sonları yalnızca Château de Feuilles misafirlerine açılıyor; kumsalda barbekü öğle yemeğiyle bir günlük gezi düzenleniyor (en az 8 kişi ve hava koşullarına bağlı, kişi başı ücretli). Deniz kaplumbağalarıyla şnorkel ve dev kara kaplumbağaları adanın öne çıkanları.','Balayı çiftleri için en romantik seçenek, terasında Roma tipi sıcak küveti olan tek Junior Suite ya da özel havuzlu iki Deluxe Suite. Tepenin en yüksek noktasındaki 360° manzaralı jakuzi 24 saat açık; restoran her akşam değişen 4 tabaklık keşif menüsü sunuyor ve helal menü hazırlayabiliyor.'],
+  facts:[['Konum','Praslin · Pointe Cabris'],['Transfer','Mahé\'den iç hat (15 dk) ya da feribot (1 sa) + araç; helikopter pisti'],['Konaklama','7 oda ve süit'],['Özel ada','Grande Soeur · hafta sonu'],['Plaj','Anse Marie-Louise · yürüme mesafesi'],['Yemek','Helal ve vejetaryen seçenek']],
   odalar:[
-    ODA('Ocean View Château Suite','Süit · okyanus manzaralı','2 kişi',null,['Panoramik okyanus manzarası']),
-    ODA('Luxury Suite','Süit · jakuzili','2 kişi',null,['Özel jakuzi']),
-    ODA('Ocean View Villa with Pool','Villa · 2 yatak odası','—',null,['Özel havuz','Bahçe ve teras','Aileler için'])
-  ]
+    ODA("Ocean View Junior Suite with Roman hot tub","Junior süit · Roma tipi sıcak küvetli","2 kişi",35,["35 m², otelde bu tipte tek süit", "Terasta Roma tipi sıcak küvet ve gölgeli şezlong", "Otelin balayı için önerdiği süit"]),
+    ODA("Ocean View Deluxe Suite with pool","Deluxe süit · özel havuzlu","2 kişi",50,["50 m², iki katlı evde yalnızca 2 süit", "180° okyanus ve 12 komşu ada manzarası", "Özel \"lagün\" havuzu, okyanus manzaralı küvet"]),
+    ODA("Ocean View Château Suite","Süit · şatonun üst katında","2 kişi",40,["40 m², otelde tek", "Yüksekten panoramik okyanus manzarası", "İki uzun teras, romantik kahvaltı için ideal"]),
+    ODA("Ocean View Junior Suite","Junior süit · tropik bahçede","2 kişi",35,["35 m²", "Havuza ve okyanusa bakan geniş teras", "Gün batımı manzarası"]),
+    ODA("Ocean View Villa with pool","Villa · 2 yatak odalı, özel havuzlu","2 yetişkin + 2 çocuk",150,["150 m², otelde tek", "Taşan \"lagün\" havuzu, bahçe ve teras", "İki yatak odası, iki banyo; aileler için"])
+  ],
+  spa:{baslik:'Spa ve panoramik jakuzi', alt:'Otelin en yüksek noktasında, okyanus manzaralı spa.',
+    metin:['Spa, tepenin en üstünde tropik bitkiler arasında; dünyanın farklı geleneklerinden ilham alan masajlar ve bakımlar sunuyor. Hemen yanındaki panoramik jakuzi 12 komşu adaya bakıyor, 7/24 açık ve rezervasyon gerektirmiyor.','Otelin havuzu klor kullanılmadan, magnezyum ve potasyumla arıtılan doğal mineralli suyla dolu.'],
+    liste:[['Signature Château Massage','İmza masaj'],['Aromaterapi masajı',''],['Deep tissue masaj',''],['Sıcak taş "Chakra" masajı',''],['Refleksoloji',''],['Panoramik jakuzi','360° okyanus manzarası, 7/24']]},
+  aktivite:{baslik:'Ada keşfi', alt:'Praslin, Seyşeller takımadasının ortasında; komşu adalara günübirlik geziler kolay.',
+    metin:['La Digue\'nin pembe granit kayalı plajları, dev kaplumbağalarıyla Curieuse, deniz yaşamıyla Coco ve Saint Pierre, kuş cenneti Cousin ve Aride adalarına geziler otelden ayarlanıyor. Praslin\'de UNESCO listesindeki Vallée de Mai, ünlü coco de mer palmiyeleri ve kara papağanla görülmeye değer.','5 yıldızlı PADI dalış merkeziyle tüplü dalış, açık deniz balıkçılığı, 18 delikli golf, bisiklet ve şnorkel de mümkün. Otelin helikopter pisti sayesinde Mahé havalimanından doğrudan otele inilebiliyor.'],
+    liste:[['Grande Soeur özel ada günü','Hafta sonu, kumsalda barbekü'],['La Digue ve Curieuse','Günübirlik geziler'],['Vallée de Mai','Coco de mer palmiyeleri'],['Tüplü dalış','5 yıldızlı PADI merkezi'],['Açık deniz balıkçılığı','Kişiye özel'],['Helikopter transferi','Otelin pistine iniş']]},
+  yemek:[['Château Restaurant','Okyanus manzaralı açık hava restoranı; Kreol dokunuşlu uluslararası gurme mutfak, otelin organik bahçesinden ürünler. Akşamları her gün değişen 4 tabaklık keşif menüsü (yarım pansiyona dahil); vejetaryen, helal ve glutensiz seçenekler.'],['Kahvaltı','Ev yapımı hamur işleriyle Château kahvaltısı.']],
+  not:'Oda büyüklükleri otelin resmi sitesinden alınmıştır. Deluxe Suite\'ler ve Junior Suite\'ler resepsiyona uzak olduğu için hareket kısıtlılığı olan misafirlere önerilmez.'
 });
-BALAYI('chateau-de-feuilles',{not:'Otelin balayı paketi en az 5 gecelik konaklamada geçerlidir.',liste:['Süitte balayı karşılaması','Bir şişe şampanya']});
+BALAYI('chateau-de-feuilles',{sart:'Otelin resmi balayı paketi; yalnızca otelden doğrudan yapılan yeni rezervasyonlarda geçerli. Otelin teklif sayfasına göre en az 7 gece (ana sayfada 5 gece yazıyor), konaklama düğünden en geç 6 ay sonra olmalı ve evlilik cüzdanının kopyası istenir. Koşulları rezervasyonda teyit ediyoruz. 1–15 Aralık 2026 konaklamalarında ayrıca 7. gece ücretsiz.',liste:['Süitte balayı karşılaması','Bir şişe şampanya','Barda iki kokteyl']});
 DETAY('la-reserve-seychelles',{
   konum:'Praslin · Anse Boudin · Baie Sainte Anne',
   kisa:'La Réserve Private Homes koleksiyonunun Praslin\'deki 4–6 yatak odalı 6 özel villası; Eylül 2026 açılışlı.',
