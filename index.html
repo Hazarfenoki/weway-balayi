@@ -346,7 +346,15 @@ footer .brand{font-size:22px}
 .fld label.full{grid-column:1/3}
 .fld input,.fld select,.fld textarea{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px}
 .dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
-.done{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px;line-height:1.6;margin-top:16px}
+.talep{background:var(--cream,#FAF6EF);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin-top:12px;hyphens:none}
+.talep .tb{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b08d57;margin:0 0 4px}
+.talep .to{font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.25;margin:0 0 2px;color:var(--ink,#1c2230)}
+.talep .tv{font-size:14px;color:var(--muted);margin:0 0 12px}
+.talep dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.talep dt{color:var(--muted)}.talep dd{margin:0;font-weight:500;color:var(--ink,#1c2230)}
+.talep .tn{border-top:1px solid var(--line);padding-top:10px;font-size:14px;font-style:italic;color:var(--ink,#1c2230)}
+.kanal{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}.kanal .btn{width:100%;justify-content:center;text-align:center;margin:0}
+.done{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px;line-height:1.6;margin-top:16px;hyphens:none;-webkit-hyphens:none}
 .done.on{display:block}
 .done pre{white-space:pre-wrap;font-family:var(--sans);background:#F4EEE3;border-radius:8px;padding:12px;margin:10px 0}
 
@@ -466,16 +474,16 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
       </div>
     </form>
     <div class="done" id="mDone">
-      Talebiniz hazır. Size en uygun kanalı seçin; ekibimiz müsaitlik ve fiyatla dönüş yapacak.
-      <pre id="mText"></pre>
-      <div class="acts" style="margin-top:6px;flex-wrap:wrap">
+      Talebiniz hazır. Aşağıdaki kanallardan birini seçerek gönderin; ekibimiz en kısa sürede müsaitlik ve fiyatla size dönüş yapacak.
+      <div id="mCard" class="talep"></div>
+      <pre id="mText" hidden></pre>
+      <div class="kanal">
         <a class="btn gold" id="mWa" href="https://wa.me/905444741277" target="_blank" rel="noopener">WhatsApp'tan gönder</a>
         <a class="btn ghost" id="mIg" href="https://ig.me/m/wewaybalayi" target="_blank" rel="noopener">Instagram'dan yaz</a>
         <a class="btn ghost" id="mMail" href="mailto:balayi@weway.com.tr">E-postayla gönder</a>
-        <button type="button" class="btn ghost" id="mCopy">Metni kopyala</button>
       </div>
-      <p id="mIgNote" style="margin:10px 0 0;font-size:13px;color:var(--muted);display:none">Metin kopyalandı. Instagram'da <b>@wewaybalayi</b> mesaj kutusuna yapıştırıp gönderin.</p>
-      <p style="margin:12px 0 0;font-size:13px;color:var(--muted);text-align:left">WhatsApp ve telefon: +90 544 474 12 77 · Instagram: @wewaybalayi · E-posta: balayi@weway.com.tr</p>
+      <p id="mIgNote" style="margin:10px 0 0;font-size:13px;color:var(--muted);display:none;hyphens:none">Metin kopyalandı. Instagram'da <b>@wewaybalayi</b> mesaj kutusuna yapıştırıp gönderin.</p>
+      <p style="margin:12px 0 0;font-size:13px;color:var(--muted);text-align:left"><span style="white-space:nowrap">WhatsApp ve telefon: +90 544 474 12 77</span> · <span style="white-space:nowrap">Instagram: @wewaybalayi</span> · <span style="white-space:nowrap">E-posta: balayi@weway.com.tr</span></p>
     </div>
   </div>
 </div>
@@ -8489,20 +8497,46 @@ document.addEventListener('click', e => {
 window.addEventListener('scroll', () => { $('#bar').classList.toggle('light', $('#page').classList.contains('on') && scrollY > window.innerHeight*0.55); }, {passive:true});
 
 let askCtx = null;
+const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const GUNLER = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const trTarih = (s, gun) => { const [y,m,d] = (s||'').split('-').map(Number); if(!d) return s||''; const g = new Date(y, m-1, d); return d + ' ' + AYLAR[m-1] + ' ' + y + (gun ? ', ' + GUNLER[g.getDay()] : ''); };
+const geceSay = (a,b) => Math.max(0, Math.round((new Date(b) - new Date(a)) / 864e5));
+const escH = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function openAsk(h, i){
-  const o = HOTEL[h]; askCtx = {otel:o.ad, oda: i>=0 ? o.odalar[i].ad : 'Fark etmez'};
+  const o = HOTEL[h]; askCtx = {slug:h, otel:o.ad, oda: i>=0 ? o.odalar[i].ad : ''};
   $('#mSub').textContent = askCtx.otel + (i>=0 ? ' · ' + askCtx.oda : '');
   $('#mForm').style.display=''; $('#mDone').classList.remove('on'); $('#modal').classList.add('on');
 }
 $('#mForm').addEventListener('submit', e => {
   e.preventDefault(); const f = new FormData(e.target);
-  const t = `Merhaba, balayı için müsaitlik ve fiyat rica ediyorum.\nOtel: ${askCtx.otel}\nVilla: ${askCtx.oda}\nTarih: ${f.get('in')} – ${f.get('out')}\nKişi: ${f.get('ad')} yetişkin, ${f.get('ch')} çocuk\nAd Soyad: ${f.get('name')}\nTelefon: ${f.get('tel')}${f.get('note')?'\nNot: '+f.get('note'):''}`;
-  $('#mText').textContent = t; $('#mWa').href = 'https://wa.me/905444741277?text=' + encodeURIComponent(t); $('#mMail').href = 'mailto:balayi@weway.com.tr?subject=' + encodeURIComponent('Balayı müsaitlik ve fiyat talebi – ' + askCtx.otel) + '&body=' + encodeURIComponent(t); $('#mIgNote').style.display='none'; e.target.style.display='none'; $('#mDone').classList.add('on');
+  const ad = f.get('name').trim(), tel = f.get('tel').trim(), note = (f.get('note')||'').trim();
+  const ch = +f.get('ch'), gece = geceSay(f.get('in'), f.get('out'));
+  const oda = askCtx.oda || 'Önerilerinizi bekliyorum';
+  const kisi = f.get('ad') + ' yetişkin' + (ch ? ', ' + ch + ' çocuk' : '');
+  const giris = trTarih(f.get('in'), 1), cikis = trTarih(f.get('out'), 1);
+  const link = 'https://weway.com.tr/#otel-' + askCtx.slug;
+  const satir = [['Otel', askCtx.otel], ['Oda / villa', oda], ['Giriş', giris], ['Çıkış', cikis], ['Konaklama', gece + ' gece'], ['Kişi', kisi]];
+  // WhatsApp (kalın başlıklar)
+  const wa = ['Merhaba Weway Balayı 🤍', '', 'Balayımız için müsaitlik ve fiyat bilgisi rica ediyorum.', '',
+    '*🏝 ' + askCtx.otel + '*', '🛏 ' + oda, '📅 ' + giris + ' → ' + cikis, '🌙 ' + gece + ' gece · 👥 ' + kisi,
+    ...(note ? ['📝 ' + note] : []), '', '*' + ad + '*', '📞 ' + tel, '', link].join('\n');
+  // E-posta / Instagram (düz metin)
+  const cizgi = '────────────────────────';
+  const mail = ['Merhaba Weway Balayı ekibi,', '', 'Balayımız için aşağıdaki otelde müsaitlik ve fiyat bilgisi rica ediyorum.', '',
+    cizgi, 'BALAYI TALEBİ', cizgi, ...satir.map(([k,v]) => k + ': ' + v), ...(note ? ['', 'Notum: ' + note] : []), '',
+    cizgi, 'İLETİŞİM', cizgi, 'Ad Soyad: ' + ad, 'Telefon / WhatsApp: ' + tel, '',
+    'Teşekkürler,', ad, '', '—', 'Bu talep weway.com.tr üzerinden oluşturuldu.', 'Otel sayfası: ' + link].join('\n');
+  const konu = 'Balayı talebi · ' + askCtx.otel + ' · ' + trTarih(f.get('in')) + ' – ' + trTarih(f.get('out')) + ' · ' + ad;
+  $('#mText').textContent = mail;
+  $('#mCard').innerHTML = '<p class="tb">Balayı talebi</p><p class="to">' + escH(askCtx.otel) + '</p><p class="tv">' + escH(askCtx.oda || 'Oda / villa seçimi için önerinizi bekliyorum') + '</p><dl>'
+    + [['Giriş', giris], ['Çıkış', cikis], ['Konaklama', gece + ' gece'], ['Kişi', kisi], ['Ad Soyad', ad], ['Telefon', tel]].map(([k,v]) => '<dt>' + k + '</dt><dd>' + escH(v) + '</dd>').join('') + '</dl>'
+    + (note ? '<p class="tn">“' + escH(note) + '”</p>' : '');
+  $('#mWa').href = 'https://wa.me/905444741277?text=' + encodeURIComponent(wa);
+  $('#mMail').href = 'mailto:balayi@weway.com.tr?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(mail);
+  $('#mIgNote').style.display='none'; e.target.style.display='none'; $('#mDone').classList.add('on');
 });
 $('#mIg').addEventListener('click', () => { try{ navigator.clipboard.writeText($('#mText').textContent); }catch(_){} $('#mIgNote').style.display='block'; });
-$('#mCopy').addEventListener('click', async () => {
-  try{ await navigator.clipboard.writeText($('#mText').textContent); $('#mCopy').textContent='Kopyalandı'; }catch(_){ $('#mCopy').textContent='Metni elle seçip kopyalayın'; }
-});
+
 document.addEventListener('keydown', e => { if(e.key==='Escape') $('#modal').classList.remove('on'); });
 </script>
 </body>
