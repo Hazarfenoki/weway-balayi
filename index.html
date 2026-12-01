@@ -5318,17 +5318,39 @@ DETAY('niyama-private-islands-maldives',{
 
 DETAY('oblu-select-sangeli',{
   transfer:['tekne'],
+  odaBaslik:'Villalar',
   konum:'Kuzey Malé Atolü · sürat teknesiyle ~50 dk',
-  kisa:'Premium her şey dahil, ücretsiz transferli; özel balayı su üstü villası olan bir ada.',
-  tanitim:['OBLU SELECT Sangeli, Kuzey Malé Atolü\'nde, havalimanına sürat teknesiyle yaklaşık 50 dakika. Premium her şey dahil konseptiyle çalışıyor.','Su üstü villalar geniş Sangeli lagününü kavis çizerek çevreliyor. Balayı çiftleri için ayrı bir "Honeymoon Select Ocean Villa" kategorisi var.'],
-  facts:[['Konum','Kuzey Malé Atolü'],['Transfer','Sürat teknesi · ~50 dk'],['Pansiyon','Premium her şey dahil'],['Spa','ELE|NA Ayur']],
+  kisa:'Kuzey Malé Atolü\'nün kuzeybatı ucunda, su üstü villalarla birbirine bağlanan iki ada: aileler için canlı ana ada, gündüzleri yalnızca yetişkinlere açık One Banyan Island ve her şey dahil Serenity Plan.',
+  tanitim:[
+    'OBLU SELECT Sangeli, Kuzey Malé Atolü\'nün kuzeybatı ucunda, Velana Uluslararası Havalimanı\'na sürat teknesiyle yaklaşık 50 dakika; ücretsiz gidiş-dönüş sürat teknesi transferi konaklamaya dahil. Resort, Atmosphere Core grubunun COLOURS OF OBLU markasına ait.',
+    'Resortu farklı kılan iki adalı yapısı: ana adadan su üstü villaların arasından geçen ahşap iskeleyle, gün doğumundan gün batımına kadar yalnızca yetişkinlere açık One Banyan Island\'a geçiliyor. Burada kendine ait havuz, havuz barı, spa ve özel restoranlar var. Çiftler için ayrı bir kategori olan Honeymoon Select Ocean Villa da bu adada; yuvarlak yatak, tavan penceresinin altında yuvarlak küvet ve 26 m² özel havuzla.',
+    'Konaklama "Serenity Plan" adlı her şey dahil konseptle: tüm öğünler, premium içkiler, kokteyller, her gün yenilenen minibar, spa bakımları, geziler ve şnorkel ekipmanı dahil. Lagünün üzerindeki The Rock barı gün batımı için resortun simgesi.'
+  ],
+  facts:[['Konum','Kuzey Malé Atolü · Sangeli adası'],['Transfer','Sürat teknesi · ~50 dk · dahil'],['Pansiyon','Serenity Plan (her şey dahil)'],['Villalar','6 tip · 77–145 m²'],['Öne çıkan','Yetişkinlere özel One Banyan Island'],['Spa','ELE|NA Ayur']],
   odalar:[
-    ODA('Beach Villa','Plaj','3 kişiye kadar',81,['Yarı açık Maldiv banyosu','Giyinme odası']),
-    ODA('Beach Villa with Pool','Plaj · havuzlu','3 kişiye kadar',null,['13 m² dalma havuzu','Tropik bahçe']),
-    ODA('Water Villa','Su üstü','3 kişiye kadar',78,['Okyanus yönlü']),
-    ODA('Water Villa with Pool','Su üstü · havuzlu','3 kişiye kadar',88,['Özel havuz']),
-    ODA('Honeymoon Select Ocean Villa with Pool','Su üstü · balayı','2 kişi',145,['Balayı çiftleri için','Özel havuz'])
-  ]
+    ODA('Honeymoon Select Ocean Villa with Pool','Su üstü · balayı · One Banyan Island','2 yetişkin',145,['119 m² villa + 26 m² özel havuz','Yuvarlak king yatak','Tavan penceresinin altında yuvarlak küvet, okyanus manzaralı banyo','Gün batımına bakan güverte; bornoz ve terlik']),
+    ODA('Water Villa with Pool','Su üstü · sonsuzluk havuzlu','3 yetişkin ya da 2 yetişkin + 2 çocuk',89,['77 m² villa + 12 m² özel sonsuzluk havuzu','King yatak, tavandan tabana cam','Su üstü güverte, lagüne doğrudan iniş','Okyanus manzaralı küvet']),
+    ODA('Water Villa','Su üstü','3 yetişkin ya da 2 yetişkin + 2 çocuk',77,['King yatak','Özel güneşlenme güvertesi','Lagüne doğrudan iniş','Okyanus manzaralı küvet']),
+    ODA('Beach Villa with Pool','Plaj · havuzlu','3 yetişkin + 1 çocuk ya da 2 yetişkin + 2 çocuk',85,['85 m² villa + 19 m² özel havuz; bahçeyle toplam 263 m²','King yatak','Yarı açık banyo, açık hava yağmur duşu','Kumsala doğrudan çıkış']),
+    ODA('Beach Villa','Plaj','3 yetişkin + 1 çocuk ya da 2 yetişkin + 2 çocuk',81,['81 m² villa; bahçeyle toplam 271 m²','King yatak, kumsala bakan veranda','Açık hava banyosu ve yağmur duşu','Kumsala doğrudan çıkış']),
+    ODA('2 Bedroom Beach Pool Suite','Plaj · 2 yatak odası · aile','4 yetişkin + 4 çocuğa kadar',137,['137 m² süit + 20 m² özel havuz; bahçeyle toplam 397 m²','İki yatak odası, geniş yaşam alanı','Yarı açık banyolar','Kumsala doğrudan çıkış'])
+  ],
+  spa:{baslik:'ELE|NA Ayur', alt:'Ayurveda geleneğine dayanan bakımlar, buhar odası ve buz banyosu.',
+    metin:['ELE|NA Ayur, bahçeye ve lagüne açılan bakım odalarıyla Ayurveda ve doğanın elementlerinden ilham alan bir spa. Isıl alanda buhar odası ve buz banyosu var; 30 dakikalık rehberli sıcak-soğuk terapi seansları yapılıyor. Çiftler için ayrı bir süitte "Tranquil Escape Retreat": sıcak-soğuk terapi, ses terapili ayak ritüeli ve zencefilli vücut sargısı ya da 50 dakikalık masaj.','İmza bakımlar arasında deniz tuzu ve hindistan cevizi yağıyla yapılan Kan\'duge Richual, Maldiv kumu keseleriyle Veli Bon\'dli ve hindistan cevizi kabuğuyla Kashi Nashi masajı var; havuzda yüzerken yapılan ses banyosu da sunuluyor. Serenity Plan\'da konaklama süresine göre dört adet 45 dakikalık bakım dahil. Spa her gün 09:00–21:00 arası açık.'],
+    liste:[['Serenity Plan','4 × 45 dk bakım (süreye göre)'],['Çiftlere','Tranquil Escape Retreat'],['Isıl alan','Buhar odası, buz banyosu'],['İmza','Kan\'duge Richual'],['Saat','Her gün 09:00–21:00']]},
+  aktivite:{baslik:'Ev resifi, dalış ve geziler', alt:'Ev resifinde kaplumbağalarla şnorkel; Muraka mercan koruma merkezi.',
+    metin:['Ev resifi kıyıdan birkaç adımda; adanın etrafında kaplumbağaların görüldüğü şnorkel noktaları var. Dalış merkezi Kuzey Malé Atolü\'nün dalış noktalarına çıkıyor; Muraka merkezinde mercan restorasyonu ve deniz yaşamı üzerine etkinlikler yapılıyor.','Serenity Plan\'da şnorkel ekipmanı, kano ve kürek sörfü gibi motorsuz su sporları, konaklama başına bir gün batımı balık avı ve bir seçili gezi dahil. Haftada altı gün canlı müzik, Bodu Beru davul gösterileri, DJ geceleri ve havuz partileri, fitness salonu, tenis kortu ve çocuk kulübü var. Adada yemin yenileme töreni de düzenleniyor.'],
+    liste:[['Şnorkel','Ev resifi · kaplumbağalar'],['Dahil','Gün batımı balık avı + 1 gezi'],['Su sporları','Kano, kürek sörfü (dahil)'],['Eğlence','Canlı müzik, Bodu Beru, DJ'],['Spor','Fitness, tenis'],['Tören','Yemin yenileme']]},
+  yemek:[
+    ['The Courtyard','Plaj kenarındaki ana restoran; Maldiv ve dünya mutfaklarından açık büfe, canlı pişirme istasyonları. Kahvaltı 07:00–10:00, öğle 12:30–15:00, akşam 19:00–22:00.'],
+    ['Just Grill','One Banyan Island\'da, lagüne bakan à la carte ızgara ve deniz ürünleri restoranı; gün batımı manzaralı. Öğle 12:30–14:30, akşam 19:00–22:30. Konaklama süresine göre ön rezervasyonla Serenity Plan\'a dahil.'],
+    ['Just Wok','One Banyan Island\'da Pan-Asya restoranı; wok yemekleri, el yapımı dim sum, aromatik çorbalar. Öğle 12:30–14:30, akşam 19:00–22:30. Konaklama süresine göre ön rezervasyonla Serenity Plan\'a dahil.'],
+    ['The Sangs','Ana havuzun yanındaki ana bar; premium içkiler, şaraplar ve imza kokteyller. Her gün 09:00–01:00.'],
+    ['The Rock','Lagünün kenarındaki su üstü gün batımı barı; minderler üzerinde kokteyl. Her gün 17:00–19:00.'],
+    ['One Banyan Island Pool Bar','Gün doğumundan gün batımına yalnızca yetişkinlere açık havuz barı. 09:00–18:00, öğle 13:00–14:30.']
+  ],
+  yemekLead:'Serenity Plan\'da tüm öğünler The Courtyard\'da; premium içkiler, şaraplar, kokteyl ve mocktailler seçili restoran ve barlarda sınırsız; minibar her gün yenilenir. Just Grill ve Just Wok konaklama süresine göre ön rezervasyonla dahildir. Hedhikaa Hut\'ta geleneksel Maldiv atıştırmalıkları da sunuluyor.',
+  not:'Villa büyüklükleri ve kapasiteleri otelin resmi sitesinden alınmıştır; "toplam alan" bahçe ve havuzu da kapsar. Serenity Plan ve sürat teknesi transferi konaklamaya dahildir.'
 });
 
 DETAY('baros-maldives',{
@@ -5449,6 +5471,7 @@ BALAYI('velaa-private-island',{not:'Velaa Honeymoon Offer 2026: ayrıcalıklar k
 BALAYI('cheval-blanc-randheli',{oneCikan:[{etiket:'Balayı için önerimiz', baslik:'1-Bedroom Horizon Villa', img:'img/otel/cbr-hv-1.jpg', oda:'1-Bedroom Horizon Villa', metin:'İskelenin en ucunda, önünde yalnızca Hint Okyanusu olan tek villa tipi. 220 m² alanda 12,5 metrelik özel sonsuzluk havuzu, su üstünde yüzen hamaklar ve tam mahremiyet; Cheval Blanc Randheli\'nin en romantik adresi.'},{etiket:'Cheval Blanc Spa · Guerlain', baslik:'Sensorial Journey — çiftlere', img:'img/otel/cbr-spa-1.jpg', metin:'Spa adasına dhoni teknesiyle geçip Guerlain ritüelleriyle yapılan 60 dakikalık çift bakımı; 7 gece ve üzeri balayı konaklamalarında otelin hediyesi.'}],not:'Ayrıcalıklar konaklama süresine göre artıyor; yıldönümü kutlayan çiftler de yararlanabiliyor. Ayrıcalıklar diğer kampanyalarla birleştirilebilir, nakde çevrilemez.',sart:'Rezervasyon sırasında evlilik cüzdanı sunulmalı ve düğün varıştan en fazla 12 ay önce yapılmış olmalı. Yıldönümünde: yıldönümü tarihi varıştan 30 gün önce ya da sonra olmalı (5. ve 10. yıldönümlerinde 12 ay).',liste:['En az 3 gece: Konaklama boyunca bir kez romantik akşam oda süslemesi','En az 7 gece: Romantik oda süslemesi ve Cheval Blanc Spa by Guerlain\'da çifte 60 dakikalık "Sensorial Journey" bakımı','En az 10 gece: Romantik oda süslemesi, çift spa bakımı ve geleneksel yelkenli dhoni teknesiyle özel romantik gün batımı turu']});
 BALAYI('vakkaru-maldives',{sart:'Balayı tarihi konaklamaya 3 ay içinde olmalı; belge istenebilir.',liste:['Bir şişe şampanya','Mum ve çiçek yapraklarıyla banyo ritüeli','Yatak süslemesi','Tropik meyve sepeti']});
 BALAYI('medhufushi-island-resort',{sart:'Otelin resmi fact sheet\'ine göre balayı çiftlerine konaklama boyunca:',liste:['Bir şişe şarap','Balayı pastası','Yatak süslemesi']});
+BALAYI('oblu-select-sangeli',{sart:'Otelin çiftlere özel resmi kampanyası "Forever Starts Here" (en az 4 gece; aile villaları hariç tüm villalarda; rezervasyonda %25 depozito, varıştan 14 gün öncesine kadar iptal, bayram dönemleri hariç):',liste:['Konaklamada %10 indirim','Konaklama başına bir kez yüzen kahvaltı ya da villada kahvaltı','Bir özel restoran akşam yemeği','Serenity Plan her şey dahil ayrıcalıkları','Ücretsiz gidiş-dönüş sürat teknesi transferi','Gün batımında balık avı ve rehberli şnorkel turu']});
 BALAYI('lux-south-ari-atoll',{sart:'Otelin resmi balayı teklifi (31.01.2027\'ye kadar; evlilik belgesi düğünden sonraki 12 ay içinde olmalı, en iyi fiyat koşullarında ve tüm villa tiplerinde geçerli):',liste:['Bir şişe köpüklü şarap','LUX* ME Spa\'da 30 dakikalık çift masajı (10:00–12:00 arası, randevuyla)','Balayı pastası','Romantik yatak süslemesi']});
 BALAYI('the-nautilus-maldives',{sart:'Düğünden sonraki 1 yıl içinde; evlilik cüzdanı kopyası gerekir.',liste:['Romantik akşam yatak hazırlığı ya da yüzen kahvaltı','7 gece ve üzeri konaklamada bir kez 60 dakikalık çift spa bakımı']});
 BALAYI('six-senses-kanuhura',{sart:'Evlilikten sonraki 6 ay içinde; evlilik cüzdanı kopyası gerekir.',liste:['Karşılama ikramı','Ayrılış hediyesi','Kişiye özel bisiklet etiketleri','Ücretsiz düğün pastası']});
