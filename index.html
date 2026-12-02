@@ -594,15 +594,6 @@ const HOTEL_LIST = {
 ],
 "booking": "https://www.booking.com/hotel/mv/constance-moofushi-maldives-all-inclusive.html"
 },
-"radisson-blu-resort-maldives": {
-"ad": "Radisson Blu Resort Maldives",
-"ulke": "maldivler",
-"atol": "Güney Ari Atolü",
-"transfer": [
-"ucak"
-],
-"booking": "https://www.booking.com/hotel/mv/radisson-blu-resort-maldives.html"
-},
 "the-residence-maldives-at-dhigurah": {
 "ad": "The Residence Maldives at Dhigurah",
 "ulke": "maldivler",
@@ -4524,21 +4515,6 @@ DETAY('constance-moofushi-maldives',{
   not:'Villa büyüklükleri ve kapasiteleri otelin resmi bilgi dosyasından (factsheet) alınmıştır. Resortun çocuk kulübü yoktur. Dalış, mantalarla şnorkel, balina köpekbalığı turu ve romantik deneyimler ücretlidir. Spa fiyatlarına %10 servis bedeli ve %12 vergi eklenir.'
 });
 
-DETAY('radisson-blu-resort-maldives',{
-  transfer:['ucak','ic'],
-  konum:'Güney Ari Atolü · deniz uçağı ya da iç hat uçuşu + tekne',
-  kisa:'Tüm villaları özel havuzlu, kalp biçimli su üstü iskelesiyle Maldivler\'deki ilk Radisson Blu.',
-  tanitim:['Radisson Blu Resort Maldives, Güney Ari Atolü\'nde "bir ada, bir resort" anlayışıyla kurulu. 128 villanın hepsinde özel havuz var; su üstü villalar resortun simgesi olan kalp biçiminde dizilmiş.','Maamigili\'ye iç hat uçuşu ve kısa tekne yolculuğuyla ya da deniz uçağıyla ulaşılıyor. Japon, Akdeniz, Peru ve uluslararası mutfaklar sunan restoranları var.'],
-  facts:[['Konum','Güney Ari Atolü'],['Transfer','Deniz uçağı / iç hat + tekne'],['Villalar','128 · tamamı havuzlu'],['Öne çıkan','Kalp biçimli su üstü villalar']],
-  odalar:[
-    ODA('Overwater Villa with Pool','Su üstü','2 kişi',220,['Özel havuz','Lagün, gün doğumu ya da gün batımı yönü']),
-    ODA('Beach Villa with Pool','Plaj','2 kişi',215,['Özel havuz','Plaja doğrudan erişim']),
-    ODA('2 Bedroom Family Beach Villa with Pool','Plaj · 2 yatak odası','—',355,['İki yatak odası','Özel havuz']),
-    ODA('3 Bedroom Overwater Villa with Pool','Su üstü · 3 yatak odası','—',350,['Üç yatak odası','Özel havuz']),
-    ODA('Presidential Overwater Villa','Su üstü · iki katlı','8 yetişkin + 2 çocuğa kadar',790,['İki katlı','90 m² özel havuz','Resortun en büyük villası'])
-  ],
-  yemek:[['Raha','Uluslararası mutfak; kahvaltı, öğle ve akşam.'],['Alifaan','Akdeniz mutfağı, akşam yemeği.'],['Kabuki','Japon mutfağı.']]
-});
 
 DETAY('the-residence-maldives-at-dhigurah',{
   transfer:['ic','ucak'],
@@ -5639,7 +5615,6 @@ BALAYI('constance-moofushi-maldives',{sart:'Otelin resmi Constance Balayı Paket
 BALAYI('constance-halaveli',{sart:'Otelin resmi Constance Balayı Paketi; yarım pansiyon ve her şey dahil konaklamalarda geçerli. 12 aydan eski olmayan evlilik cüzdanı varıştan önce otelin merkezi rezervasyon ofisine gönderilmelidir.',liste:['Varışta villada çikolata tabağı ve köpüklü şarap','Konaklama sırasında villaya bırakılan bir hediye','Spa\'da seçili bakımlarda kişi başı %50 indirim (konaklama boyunca bir kez)','İsteğe bağlı (ücretli): dhoni\'de gün doğumu kahvaltısı, kum adacığında şampanyalı piknik, özel bir adada şefli barbekü, uşak hizmetli 7 servisli şampanyalı akşam yemeği, villada romantik yemek ve gül yapraklı banyo, çift fotoğraf çekimi']});
 BALAYI('royal-island-resort-maldives',{not:'Otelin kendi sitesinden yapılan rezervasyonlarda geçerli.',liste:['Varışta karşılama çiçekleri, meyve ve çikolata','Yatak süslemesi ya da banyo ritüeliyle romantik akşam hazırlığı']});
 BALAYI('anantara-dhigu-maldives-resort',{sart:'Otelin resmi "Together in Paradise" balayı paketi; 3 gece konaklama ile, fiyat ve koşullar tarihe göre değişir ve rezervasyonda teyit edilir.',liste:['Varışta bir şişe şampanya ve gül yaprakları','Günlük kahvaltı ve akşam yemeği','Gün batımında yunus turu','Anantara Spa\'da çiftlere imza bakım','Bir Designer Dining özel akşam yemeği','The Yellow Fin Club\'da kokteyl deneyimi']});
-BALAYI('radisson-blu-resort-maldives',{sart:'En az 4 gece.',liste:['Eats & Beats\'te her gün sınırsız dondurma']});
 BALAYI('sun-siyam-iru-fushi',{sart:'Varışta, tarihi 12 aydan eski olmayan evlilik cüzdanı gösterilmeli.',liste:['Romantik kutlama yemeği','Yatak süslemeli özel akşam hazırlığı','Varışta meyve sepeti ve şarap','Villada köpük banyosu','Kutlama pastası','Motorsuz su sporları ve şnorkel ekipmanının ücretsiz kullanımı']});
 BALAYI('sun-siyam-olhuveli',{sart:'Havuzlu villalarda en az 3 gece.',liste:['İki kişilik ücretsiz yüzen kahvaltı']});
 BALAYI('lily-beach-resort-and-spa',{sart:'Otelin resmi balayı ve yıl dönümü ayrıcalıkları (müsaitliğe ve otelin koşullarına bağlı):',liste:['Bir şişe köpüklü şarap','Kalp şeklinde özel pasta','Meyve sepeti','Kumsalda dört servislik, mum ışığında romantik akşam yemeği','Bir spa deneyimi','Villada köpük banyosu ve yatak süslemesi']});
