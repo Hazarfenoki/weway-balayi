@@ -7501,18 +7501,44 @@ DETAY('kamandalu-ubud',{
   yemek:[['Petulu Restaurant','Organik, yerel ürünlerle Endonezya mutfağı.']]
 });
 DETAY('amandari',{
-  konum:'Ubud · Kedewatan, Ayung Nehri vadisi · havalimanına ~1–1,5 sa',
-  kisa:'1989\'da açılan, Bali\'nin ilk köy tarzı resortu; Ayung vadisine bakan 30 sazdan çatılı süit ve vadiye uzanan 32 metrelik havuz.',
-  tanitim:['Amandari ("huzurlu ruhlar"), Ubud yakınlarında Kedewatan köyünde, Ayung Nehri vadisinin hemen üzerindeki bir sırtta yer alıyor. 1989\'da Bali\'nin ilk köy tarzı resortu olarak açıldı ve mimar Peter Muller\'in tasarımı bugün hâlâ bir ölçüt.','30 sazdan çatılı süitin her birinin taş duvarlı özel bahçesi ve açık havada gömme mermer küveti var; 11 süitte özel havuz bulunuyor. Pirinç teraslarına bakan 32 metrelik yeşil mozaik havuzun başında her akşam gamelan müziği çalınıyor.'],
-  oduller:[{ad:'Michelin Key',kurum:'MICHELIN Guide',yil:'—',one:true}],
-  facts:[['Konum','Kedewatan · Ubud'],['Transfer','Araçla · ~1–1,5 sa'],['Konaklama','30 süit + Amandari Villa'],['Havuz','32 m vadi havuzu']],
-  odalar:[
-    ODA('Village / Valley Suite','Süit · tek katlı ya da dubleks','2 kişi','110–158',['Özel bahçe','Açık havada mermer küvet']),
-    ODA('Pool Suite','Süit · havuzlu','2 kişi','110–158',['30–40 m² dalma havuzu']),
-    ODA('Ayung / Asmara Suite','Dubleks süit · havuzlu','2 kişi',158,['Geniş özel havuz','Vadi ya da pirinç terası manzarası']),
-    ODA('Amandari Villa','3 yatak odalı villa','6 kişi',null,['İki katlı havuz','Mutfak ve personel'])
+  transfer:['arac'],
+  odaBaslik:'Pavyonlar ve villalar',
+  konum:'Ubud · Kedewatan köyü, Ayung Nehri vadisinin kenarı · havalimanına araçla ~1,5 sa',
+  kisa:'Geleneksel bir Bali köyü gibi tasarlanmış, Ayung Nehri vadisinin kenarında sazdan çatılı pavyonlar ve havuzlu villalar; pirinç teraslarını taklit eden sonsuzluk havuzu ve Ubud\'un kültürüne açılan bir kapı.',
+  tanitim:[
+    'Amandari ("huzurlu ruhlar"), Ubud\'un sanat merkezine yakın Kedewatan köyünde, Ayung Nehri vadisinin hemen kenarında. Ngurah Rai Havalimanı\'na araçla yaklaşık 1,5 saat; havalimanı gidiş-dönüş transferi fiyata dahil.',
+    'Resort geleneksel bir Bali köyü gibi tasarlanmış: kıvrımlı patikalarla ulaşılan müstakil pavyonlar ve villalar, sazdan (alang-alang) çatılar, hindistan cevizi, tik ve bambu iç mekânlar, gölgeli teraslar ve açık hava küvetleri. Pirinç teraslarını taklit eden kıvrımlı sonsuzluk havuzu vadiye ve Agung Dağı\'na bakıyor.',
+    'Fiyata günlük kahvaltı ve ikindi çayı, odada alkolsüz içecekler, havalimanı transferi, Puri Lukisan Müzesi\'ne ulaşım, günlük sauna ve buhar odası kullanımı ile her gün Bali dansı ve rindik (bambu müzik aleti) dersi dahil.'
   ],
-  yemek:[['The Restaurant','Tik ağacından açık pavyon; havuza ve vadiye bakan Endonezya ve Batı mutfağı.']]
+  oduller:[{ad:'Michelin Key',kurum:'MICHELIN Guide',yil:'—',one:true}],
+  facts:[['Konum','Kedewatan · Ubud'],['Transfer','Araçla ~1,5 sa · dahil'],['Konaklama','Pavyonlar ve 1–3 yatak odalı villalar · 250–700 m²'],['Havuz','Vadiye bakan 28 m sonsuzluk havuzu'],['Dahil','Kahvaltı, ikindi çayı, transfer, Bali dansı dersi'],['İmza deneyim','Tirta Empul\'da Melukat su kutsaması']],
+  odalar:[
+    ODA('Garden Pavilion','Pavyon · bahçe','—',250,['Özel avlu, tropik bahçelerle çevrili','Sazdan çatı; hindistan cevizi, tik ve bambu iç mekân','Gölgeli teras ve açık hava küveti']),
+    ODA('Valley Pavilion','Pavyon · vadi manzaralı','—',250,['Yüksekte; vadiye ya da pirinç teraslarına manzara','Gölgeli teras ve açık hava küveti']),
+    ODA('Duplex Pavilion','Pavyon · iki katlı','—',280,['İki kat','Tropik bahçe manzarası']),
+    ODA('Garden Pool Pavilion','Pavyon · özel havuzlu','—',265,['Özel yüzme havuzu','Yemyeşil bahçe içinde']),
+    ODA('Ayung Pool Villa','Villa · özel havuzlu','—',265,['Özel havuz ve bahçe','Ayung Nehri vadisi manzarası']),
+    ODA('Asmara Pool Villa','Villa · iki katlı · dalma havuzlu','—',352,['İki kat','Orman ve pirinç tarlası manzarası','Dalma havuzu']),
+    ODA('Ayung Pool Duplex Villa','Villa · iki katlı · özel havuzlu','—',420,['İki kat, özel havuz','Nehir vadisi manzarası']),
+    ODA('Duplex Pool Villa','Villa · bölünmüş seviyeli','—',465,['Bölünmüş seviyeli yaşam alanı','Havuz başı bahçeler']),
+    ODA('One-Bedroom Villa','Villa · 1 yatak odası','—',450,['Yüksekten nehir vadisi manzarası','Açık hava köşkü ve bahçe']),
+    ODA('Two-Bedroom Villa','Villa · 2 yatak odası','—',700,['Panoramik vadi manzarası','Sonsuzluk havuzu']),
+    ODA('Three-Bedroom Villa','Villa · 3 yatak odası','—',688,['Özel havuz ve suya bakan köşk','Geniş manzara ve size ayrılmış personel'])
+  ],
+  spa:{baslik:'Amandari Spa', alt:'Lotus havuzlarıyla çevrili açık hava bakım köşkleri ve yerleşik ruhani şifacı.',
+    metin:['Spa\'da lotus havuzlarıyla çevrili iki açık hava bakım köşkü, güzellik odası, sauna ve buhar odası var. Bakımlarda yerel şifalı malzemeler kullanılıyor; imza bakım "Village Spa Journey", Bali\'nin Melukat arınma ritüelinden ilham alıyor: kutsama, sırt masajı, siyah pirinç ve tarçınla peeling, volkanik kil ve muz yaprağı sargısı, baş masajı ve kutsal suyla Melukat ritüeli.','Yerleşik ruhani şifacı Bagjo Indrijanto ruhsal okuma, enerji şifası ve meditasyon seansları yapıyor. Orman içindeki bir açıklıkta özel yoga ve meditasyon, lotus havuzuna bakan donanımlı spor salonu ve spa\'nın yanında tenis kortu var.'],
+    liste:[['İmza','Village Spa Journey · Melukat ritüeli'],['Yüz','Aman Advanced Facial'],['Ruhani','Bagjo Indrijanto ile şifa ve meditasyon'],['Tesisler','Sauna, buhar odası, spor salonu'],['Spor','Tenis kortu, özel yoga']]},
+  aktivite:{baslik:'Ubud kültürü ve tapınaklar', alt:'Şafakta Tirta Empul\'da su kutsamasından köy ressamlarıyla resim dersine.',
+    metin:['Amandari\'nin imza deneyimi Melukat su kutsaması: tapınak halka açılmadan önce, şafakta Tirta Empul\'un arınma havuzlarında, Manukaya Let köyünden bir hikâye anlatıcısının rehberliğinde yapılıyor. Pura Taman Saraswati ve Tirta Empul gibi tapınaklara özel geziler ve kişiye özel kutsamalar da düzenleniyor.','Yerel bir Bali ressamıyla özel resim dersi, Aksara Bali yazı, Kamasan resmi, wayang kulit gölge oyunu ve ahşap oymacılığı atölyeleri, Blahkiuh pazarına gidip pirinç tarlalarından yürüyerek dönüş, Ubud vadisi patikaları ve gün batımında tepede piknik seçenekler arasında. Usta bir dalang\'ın yönettiği wayang gösterili akşam yemeği de var.'],
+    liste:[['İmza','Tirta Empul\'da Melukat su kutsaması'],['Kültür','Resim, Aksara Bali, wayang kulit, ahşap oyma'],['Tapınak','Taman Saraswati, Tirta Empul'],['Doğa','Pirinç tarlası yürüyüşü, vadi patikaları'],['Akşam','Wayang gösterili akşam yemeği'],['Dahil','Her gün Bali dansı ve rindik dersi']]},
+  yemek:[
+    ['The Restaurant','Ayung Nehri vadisine bakan açık hava restoranı: mevsimlik Endonezya ve uluslararası mutfak. Akşamları Payangan köyünün mansur pirinci ve Tabanan\'ın yerel domuz ırkıyla Ngejot Bali ziyafeti; Endonezya\'nın bölgesel yemeklerinden Jamuan Makan Nusantara.'],
+    ['Terrace Bar','Havuz başında, yeşillikler içinde; gün boyu hafif yemekler ve içecekler, akşamları kokteyl ve puro.'],
+    ['Private Dining Balé','Ayung Nehri vadisinin kenarında dört kişilik açık köşk: özel kahvaltı, piknik öğle yemeği ve mum ışığında akşam yemeği. Akşamları canlı dans gösterili Megibung Bali ziyafeti.'],
+    ['Özel yemekler','Penyembrama danslı özel Ngejot ziyafeti (24 saat önceden), tepede gün batımı pikniği ve 24 saat odada yemek.']
+  ],
+  yemekLead:'Vadi kenarındaki köşkte özel akşam yemeği ve Ngejot ziyafeti için rezervasyonla birlikte yer ayırtmanızı öneriyoruz.',
+  not:'Pavyon ve villa bilgileri, dahil hizmetler, restoran, spa ve deneyim bilgileri otelin resmi sitesinden (aman.com) alınmıştır.'
 });
 DETAY('amankila',{
   konum:'Doğu Bali · Manggis, Karangasem · havalimanına ~1,5 sa',
@@ -7592,7 +7618,7 @@ BALAYI('w-bali-seminyak',{not:'Otelin balayı ikramlarını ve varsa romantik pa
 BALAYI('the-kayon-valley',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
 BALAYI('komaneka-tanggayuda',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
 BALAYI('bidadari-private-villas',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
-BALAYI('amandari',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
+BALAYI('amandari',{not:'Otelin sitesinde balayına özel bir paket yok; ikramları rezervasyonda sizin için teyit ediyoruz. Fiyata günlük kahvaltı ve ikindi çayı, havalimanı transferi ve her gün Bali dansı dersi zaten dahil. Güncel teklifler: "Extend Your Stay" (3 gece kalana 4. gece ücretsiz), Amankila ile birleştirilen 4 gecelik "Discover Bali" ve "Nourishing Spiritual Journey" wellness programı.',liste:[]});
 BALAYI('amankila',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
 BALAYI('aman-villas-nusa-dua',{not:'Otelin sitesinde balayına özel bir paket yok; ikramları rezervasyonda sizin için teyit ediyoruz. Fiyata günlük kahvaltı, havalimanı transferi ve villada alkolsüz içecekler zaten dahil. Güncel teklifler: "Extend Your Stay" (belirli gece sayısında bir gece ücretsiz; kahvaltı, transfer ve Beach Terrace dahil) ve 3 gecelik "Ultimate Discovery" (yarım pansiyon, özel transferler, kültür ya da wellness deneyimi).',liste:[]});
 
