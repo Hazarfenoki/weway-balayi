@@ -2169,6 +2169,15 @@ const FKURAL=[
 ];
 function fIcon(s){const l=s.toLocaleLowerCase('tr');for(const [re,k] of FKURAL) if(re.test(l)) return FICON[k];return FICON.nokta;}
 const PLANLAR={
+ "amandari|Garden Pavilion":{"src": "img/otel/plan/ad-plan-gp.jpg", "tip": "jpg"},
+ "amandari|Valley Pavilion":{"src": "img/otel/plan/ad-plan-vp.jpg", "tip": "jpg"},
+ "amandari|Duplex Pavilion":{"src": "img/otel/plan/ad-plan-dp-1.jpg", "tip": "jpg", "srcs": ["img/otel/plan/ad-plan-dp-1.jpg", "img/otel/plan/ad-plan-dp-2.jpg"], "etiket": ["Zemin kat", "Üst kat"]},
+ "amandari|Garden Pool Pavilion":{"src": "img/otel/plan/ad-plan-gpp.jpg", "tip": "jpg"},
+ "amandari|Ayung Pool Villa":{"src": "img/otel/plan/ad-plan-apv.jpg", "tip": "jpg"},
+ "amandari|Asmara Pool Villa":{"src": "img/otel/plan/ad-plan-asv-1.jpg", "tip": "jpg", "srcs": ["img/otel/plan/ad-plan-asv-1.jpg", "img/otel/plan/ad-plan-asv-2.jpg"], "etiket": ["Zemin kat", "Üst kat"]},
+ "amandari|Duplex Pool Villa":{"src": "img/otel/plan/ad-plan-dpv.jpg", "tip": "jpg"},
+ "amandari|One-Bedroom Villa":{"src": "img/otel/plan/ad-plan-1br.jpg", "tip": "jpg"},
+ "amandari|Three-Bedroom Villa":{"src": "img/otel/plan/ad-plan-3br.jpg", "tip": "jpg"},
  "ayana-villas-bali|One Bedroom Ocean Front Villa":{"src": "img/otel/plan/ayv-plan-ofv.jpg", "tip": "jpg"},
  "ayana-villas-bali|One Bedroom Ocean View Cliff Villa":{"src": "img/otel/plan/ayv-plan-ovc.jpg", "tip": "jpg"},
  "ayana-villas-bali|One Bedroom Ocean Front Cliff Villa":{"src": "img/otel/plan/ayv-plan-ofc.jpg", "tip": "jpg"},
@@ -3974,6 +3983,8 @@ const DOSYA={
  "soneva-jani|Resort fact sheet 2026 (İngilizce)":{"src": "", "tip": "pdf", "ad": "Resort fact sheet 2026 (İngilizce)", "adet": 11, "per": 1, "sayfalar": ["img/otel/dosya/sayfa/sj26-fact-01.jpg", "img/otel/dosya/sayfa/sj26-fact-02.jpg", "img/otel/dosya/sayfa/sj26-fact-03.jpg", "img/otel/dosya/sayfa/sj26-fact-04.jpg", "img/otel/dosya/sayfa/sj26-fact-05.jpg", "img/otel/dosya/sayfa/sj26-fact-06.jpg", "img/otel/dosya/sayfa/sj26-fact-07.jpg", "img/otel/dosya/sayfa/sj26-fact-08.jpg", "img/otel/dosya/sayfa/sj26-fact-09.jpg", "img/otel/dosya/sayfa/sj26-fact-10.jpg", "img/otel/dosya/sayfa/sj26-fact-11.jpg"]},
 
  "hanging-gardens-of-bali|yemek:Three Elements Restaurant":{"src": "", "tip": "pdf", "ad": "Three Elements menüsü ve Rasa Masa tadım menüsü (fiyatlı, bin IDR, İngilizce)", "adet": 25, "per": 1, "sayfalar": ["img/otel/dosya/sayfa/hgd-te-01.jpg", "img/otel/dosya/sayfa/hgd-te-02.jpg", "img/otel/dosya/sayfa/hgd-te-03.jpg", "img/otel/dosya/sayfa/hgd-te-04.jpg", "img/otel/dosya/sayfa/hgd-te-05.jpg", "img/otel/dosya/sayfa/hgd-te-06.jpg", "img/otel/dosya/sayfa/hgd-te-07.jpg", "img/otel/dosya/sayfa/hgd-te-08.jpg", "img/otel/dosya/sayfa/hgd-te-09.jpg", "img/otel/dosya/sayfa/hgd-te-10.jpg", "img/otel/dosya/sayfa/hgd-te-11.jpg", "img/otel/dosya/sayfa/hgd-te-12.jpg", "img/otel/dosya/sayfa/hgd-te-13.jpg", "img/otel/dosya/sayfa/hgd-te-14.jpg", "img/otel/dosya/sayfa/hgd-te-15.jpg", "img/otel/dosya/sayfa/hgd-te-16.jpg", "img/otel/dosya/sayfa/hgd-te-17.jpg", "img/otel/dosya/sayfa/hgd-te-18.jpg", "img/otel/dosya/sayfa/hgd-te-19.jpg", "img/otel/dosya/sayfa/hgd-te-20.jpg", "img/otel/dosya/sayfa/hgd-te-21.jpg", "img/otel/dosya/sayfa/hgd-te-22.jpg", "img/otel/dosya/sayfa/hgd-te-23.jpg", "img/otel/dosya/sayfa/hgd-te-24.jpg", "img/otel/dosya/sayfa/hgd-rasamasa.jpg"]},
+ "amandari|harita":{"src": "img/otel/dosya/ad-harita.jpg", "tip": "jpg"},
+ "amandari|Fact sheet 2026 (İngilizce)":{"src": "", "tip": "pdf", "ad": "Fact sheet 2026 (İngilizce)", "adet": 1, "per": 1, "sayfalar": ["img/otel/dosya/sayfa/ad26-fact-01.jpg"]},
  "hanging-gardens-of-bali|harita":{"src": "img/otel/dosya/hgd-harita.jpg", "tip": "jpg"},
 
  "north-island-seychelles|yemek:Destination Dining":{"src": "", "tip": "pdf", "ad": "Destination Dining fiyat listesi (fiyatlı, €, İngilizce)", "adet": 1, "per": 1, "sayfalar": ["img/otel/dosya/sayfa/ni26-dd-1.jpg"]},
@@ -7655,19 +7666,19 @@ DETAY('amandari',{
     'Fiyata günlük kahvaltı ve ikindi çayı, odada alkolsüz içecekler, havalimanı transferi, Puri Lukisan Müzesi\'ne ulaşım, günlük sauna ve buhar odası kullanımı ile her gün Bali dansı ve rindik (bambu müzik aleti) dersi dahil.'
   ],
   oduller:[{ad:'Michelin Key',kurum:'MICHELIN Guide',yil:'—',one:true}],
-  facts:[['Konum','Kedewatan · Ubud'],['Transfer','Araçla ~1,5 sa · dahil'],['Konaklama','Pavyonlar ve 1–3 yatak odalı villalar · 250–700 m²'],['Havuz','Vadiye bakan 28 m sonsuzluk havuzu'],['Dahil','Kahvaltı, ikindi çayı, transfer, Bali dansı dersi'],['İmza deneyim','Tirta Empul\'da Melukat su kutsaması']],
+  facts:[['Konum','Kedewatan · Ubud'],['Transfer','Araçla ~1,5 sa · dahil'],['Konaklama','31 pavyon ve villa · 250–700 m²'],['Yatak','King ya da iki ayrı yatak · yatak odası başına en fazla 3 yetişkin'],['Havuz','Vadiye bakan 27 m sonsuzluk havuzu'],['Dahil','Kahvaltı, ikindi çayı, transfer, Bali dansı dersi'],['İmza deneyim','Tirta Empul\'da Melukat su kutsaması']],
   odalar:[
-    ODA('Garden Pavilion','Pavyon · bahçe','—',250,['Özel avlu, tropik bahçelerle çevrili','Sazdan çatı; hindistan cevizi, tik ve bambu iç mekân','Gölgeli teras ve açık hava küveti']),
-    ODA('Valley Pavilion','Pavyon · vadi manzaralı','—',250,['Yüksekte; vadiye ya da pirinç teraslarına manzara','Gölgeli teras ve açık hava küveti']),
-    ODA('Duplex Pavilion','Pavyon · iki katlı','—',280,['İki kat','Tropik bahçe manzarası']),
-    ODA('Garden Pool Pavilion','Pavyon · özel havuzlu','—',265,['Özel yüzme havuzu','Yemyeşil bahçe içinde']),
-    ODA('Ayung Pool Villa','Villa · özel havuzlu','—',265,['Özel havuz ve bahçe','Ayung Nehri vadisi manzarası']),
-    ODA('Asmara Pool Villa','Villa · iki katlı · dalma havuzlu','—',352,['İki kat','Orman ve pirinç tarlası manzarası','Dalma havuzu']),
-    ODA('Ayung Pool Duplex Villa','Villa · iki katlı · özel havuzlu','—',420,['İki kat, özel havuz','Nehir vadisi manzarası']),
-    ODA('Duplex Pool Villa','Villa · bölünmüş seviyeli','—',465,['Bölünmüş seviyeli yaşam alanı','Havuz başı bahçeler']),
-    ODA('One-Bedroom Villa','Villa · 1 yatak odası','—',450,['Yüksekten nehir vadisi manzarası','Açık hava köşkü ve bahçe']),
-    ODA('Two-Bedroom Villa','Villa · 2 yatak odası','—',700,['Panoramik vadi manzarası','Sonsuzluk havuzu']),
-    ODA('Three-Bedroom Villa','Villa · 3 yatak odası','—',688,['Özel havuz ve suya bakan köşk','Geniş manzara ve size ayrılmış personel'])
+    ODA('Garden Pavilion','Pavyon · bahçe · 2 adet','3 yetişkin',250,['Özel avlu, tropik bahçelerle çevrili','Sazdan çatı; hindistan cevizi, tik ve bambu iç mekân','Gölgeli teras ve açık hava küveti']),
+    ODA('Valley Pavilion','Pavyon · vadi manzaralı · 9 adet','3 yetişkin',250,['Yüksekte; vadiye ya da pirinç teraslarına manzara','Gölgeli teras ve açık hava küveti']),
+    ODA('Duplex Pavilion','Pavyon · iki katlı · 8 adet','3 yetişkin',280,['İki kat','Tropik bahçe manzarası']),
+    ODA('Garden Pool Pavilion','Pavyon · özel havuzlu · 2 adet','3 yetişkin',265,['Özel yüzme havuzu','Yemyeşil bahçe içinde']),
+    ODA('Ayung Pool Villa','Villa · özel havuzlu · 2 adet','3 yetişkin',420,['Özel havuz ve bahçe','Ayung Nehri vadisi manzarası']),
+    ODA('Asmara Pool Villa','Villa · iki katlı · dalma havuzlu · 1 adet','3 yetişkin',352,['İki kat','Orman ve pirinç tarlası manzarası','Dalma havuzu']),
+    ODA('Ayung Pool Duplex Villa','Villa · iki katlı · özel havuzlu · 2 adet','3 yetişkin',420,['İki kat, özel havuz','Nehir vadisi manzarası']),
+    ODA('Duplex Pool Villa','Villa · iki katlı · özel havuzlu · 3 adet','3 yetişkin',265,['Bölünmüş seviyeli yaşam alanı','Havuz başı bahçeler']),
+    ODA('One-Bedroom Villa','Villa · 1 yatak odası · 1 adet','3 yetişkin',450,['Yüksekten nehir vadisi manzarası','Açık hava köşkü ve bahçe']),
+    ODA('Two-Bedroom Villa','Villa · 2 yatak odası','Yatak odası başına 3 yetişkin',700,['One-Bedroom Villa (#31) ile Valley Pavilion\'ın (#07) birbirine bağlanmasıyla oluşuyor','Panoramik vadi manzarası','Sonsuzluk havuzu']),
+    ODA('Three-Bedroom Villa','Villa · 3 yatak odası · 1 adet','Yatak odası başına 3 yetişkin',688,['Özel havuz ve suya bakan köşk','Geniş manzara ve size ayrılmış personel'])
   ],
   spa:{baslik:'Amandari Spa', alt:'Lotus havuzlarıyla çevrili açık hava bakım köşkleri ve yerleşik ruhani şifacı.',
     metin:['Spa\'da lotus havuzlarıyla çevrili iki açık hava bakım köşkü, güzellik odası, sauna ve buhar odası var. Bakımlarda yerel şifalı malzemeler kullanılıyor; imza bakım "Village Spa Journey", Bali\'nin Melukat arınma ritüelinden ilham alıyor: kutsama, sırt masajı, siyah pirinç ve tarçınla peeling, volkanik kil ve muz yaprağı sargısı, baş masajı ve kutsal suyla Melukat ritüeli.','Yerleşik ruhani şifacı Bagjo Indrijanto ruhsal okuma, enerji şifası ve meditasyon seansları yapıyor. Orman içindeki bir açıklıkta özel yoga ve meditasyon, lotus havuzuna bakan donanımlı spor salonu ve spa\'nın yanında tenis kortu var.'],
@@ -7682,8 +7693,9 @@ DETAY('amandari',{
     ['Özel yemekler','Penyembrama danslı özel Ngejot ziyafeti (24 saat önceden), tepede gün batımı pikniği ve 24 saat odada yemek.']
   ],
   yemekEk:['Kahvaltı menüsü (İngilizce)'],
+  ekDosya:['Fact sheet 2026 (İngilizce)'],
   yemekLead:'Vadi kenarındaki köşkte özel akşam yemeği ve Ngejot ziyafeti için rezervasyonla birlikte yer ayırtmanızı öneriyoruz.',
-  not:'Pavyon ve villa bilgileri, dahil hizmetler, restoran, spa ve deneyim bilgileri otelin resmi sitesinden (aman.com) alınmıştır.'
+  not:'Pavyon ve villa bilgileri, dahil hizmetler, restoran, spa ve deneyim bilgileri otelin resmi sitesinden (aman.com) ve Amandari\'nin bize gönderdiği 2026 fact sheet ile kat planlarından alınmıştır. 1989\'da açıldı. Fiyata ayrıca odada alkolsüz minibar ve Ubud bölgesine servis dahil.'
 });
 DETAY('amankila',{
   transfer:['arac'],
@@ -7786,7 +7798,7 @@ BALAYI('w-bali-seminyak',{not:'Otelin balayı ikramlarını ve varsa romantik pa
 BALAYI('the-kayon-valley',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
 BALAYI('komaneka-tanggayuda',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
 BALAYI('bidadari-private-villas',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
-BALAYI('amandari',{not:'Otelin sitesinde balayına özel bir paket yok; ikramları rezervasyonda sizin için teyit ediyoruz. Fiyata günlük kahvaltı ve ikindi çayı, havalimanı transferi ve her gün Bali dansı dersi zaten dahil. Güncel teklifler: "Extend Your Stay" (3 gece kalana 4. gece ücretsiz), Amankila ile birleştirilen 4 gecelik "Discover Bali" ve "Nourishing Spiritual Journey" wellness programı.',liste:[]});
+BALAYI('amandari',{sart:'Amandari\'nin bize ilettiği balayı ikramları; minimum konaklama şartı yok. Otele balayında olduğunuzu rezervasyonda bildiriyoruz.',liste:['Mumlarla süslenmiş giriş; ilk akşam çiçek yapraklı sıcak banyo','Süitin girişinde geleneksel Bali süslemeleri','Yatakta çiçek yaprakları','İkinize birer el yapımı "tri datu" rudraksha tohumlu bileklik ve genel müdürden el yazısı kart'],not:'Fiyata günlük kahvaltı ve ikindi çayı, havalimanı transferi ve her gün Bali dansı dersi zaten dahil. Güncel teklifler: "Extend Your Stay" (3 gece kalana 4. gece ücretsiz), Amankila ile birleştirilen 4 gecelik "Discover Bali" ve "Nourishing Spiritual Journey" wellness programı.'});
 BALAYI('amankila',{sart:'Otelin resmi "Amankila Romance" paketi; 3 gece konaklamada, yalnızca yeni rezervasyonlar için. Başka kampanyalarla birleştirilemez. Kahvaltı, ikindi çayı ve havalimanı transferi tüm konaklamalarda zaten dahil. Paketin geçerlilik tarihi otelin sayfalarında farklı göründüğü için rezervasyonda teyit ediyoruz.',liste:['Denizde 2 saatlik sabah tekne turu, şnorkel ve piknik kahvaltı','Terrace Bar\'da gün batımı kokteyli ve kanepeler','Havuz başında mum ışığında iki kişilik akşam yemeği','Amankila\'nın Padmasana Tapınağı\'nda su kutsaması','Kilasari ve Indrakila Pool Villa\'da havalimanında karşılama','Two-Bedroom Villa\'da ayrıca varışta şampanya ve tatlılar']});
 BALAYI('aman-villas-nusa-dua',{not:'Otelin sitesinde balayına özel bir paket yok; ikramları rezervasyonda sizin için teyit ediyoruz. Fiyata günlük kahvaltı, havalimanı transferi ve villada alkolsüz içecekler zaten dahil. Güncel teklifler: "Extend Your Stay" (belirli gece sayısında bir gece ücretsiz; kahvaltı, transfer ve Beach Terrace dahil) ve 3 gecelik "Ultimate Discovery" (yarım pansiyon, özel transferler, kültür ya da wellness deneyimi).',liste:[]});
 
