@@ -73,7 +73,7 @@ window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota')
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches; let raf=0;
   function build(){ const W=box.clientWidth,H=box.clientHeight; if(!W||!H) return null; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML='';
     const mob=W<760;
-    const pan=mob?{x0:W*.30,x1:W*.98,y0:H*.10,y1:H*.52}:{x0:W*.54,x1:W*.97,y0:H*.08,y1:H*.74};
+    const pan=mob?{x0:W*.30,x1:W*.98,y0:H*.11,y1:H*.50}:(W<1250?{x0:W*.55,x1:W*.97,y0:H*.09,y1:H*.52}:{x0:W*.56,x1:W*.96,y0:H*.08,y1:H*.66});
     const pts=[R.legs[0][1]].concat(R.legs.map(l=>l[2]));
     let la0=Math.min(...pts.map(p=>p[0])),la1=Math.max(...pts.map(p=>p[0])),lo0=Math.min(...pts.map(p=>p[1])),lo1=Math.max(...pts.map(p=>p[1]));
     const kx=Math.cos((la0+la1)/2*Math.PI/180);
@@ -89,7 +89,7 @@ window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota')
     const mk=el('mask',{id:mid,maskUnits:'userSpaceOnUse',x:0,y:0,width:W,height:H},defs);
     el('ellipse',{cx:pan.x0+pw/2,cy:pan.y0+ph/2,rx:pw*.62,ry:ph*.62,fill:`url(#${mid}g)`},mk);
     const vg=el('radialGradient',{id:mid+'v',cx:'50%',cy:'50%',r:'50%'},defs);
-    el('stop',{offset:'0%','stop-color':'#0B1626','stop-opacity':.34},vg); el('stop',{offset:'100%','stop-color':'#0B1626','stop-opacity':0},vg);
+    el('stop',{offset:'0%','stop-color':'#0B1626','stop-opacity':.5},vg); el('stop',{offset:'100%','stop-color':'#0B1626','stop-opacity':0},vg);
     el('ellipse',{cx:pan.x0+pw/2,cy:pan.y0+ph/2,rx:pw*.66,ry:ph*.66,fill:`url(#${mid}v)`},svg);
     const G=el('g',{class:'hr-harita',mask:`url(#${mid})`},svg);
     const D=decoded(); const vis=bb=>bb[1]>=vx0&&bb[0]<=vx1&&bb[3]>=vy0&&bb[2]<=vy1;
