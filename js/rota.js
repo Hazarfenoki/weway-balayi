@@ -50,3 +50,57 @@ window.rotaInit=function(root){ const el=root&&root.querySelector('.rota-map'); 
   root.querySelectorAll('.rota-sec button').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('.rota-sec button').forEach(x=>x.classList.toggle('on',x===b)); if(map) show(+b.dataset.ri);}));
   const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); start(); } },{rootMargin:'200px'}); io.observe(el); };
 })();
+/* Kapak (hero) üzerinde saydam transfer animasyonu */
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const IC={
+ ucak:'<path d="M0-22c2 0 3 1.8 3 3.8V-7l17 7.6v4.6L3 1.4v9.2l5.4 3.8v3.8L0 15.9l-8.4 2.3v-3.8l5.4-3.8V1.4l-17 3.8V.6L-3-7v-11.2c0-2 1-3.8 3-3.8z"/><path d="M-13 7.5h-5v3h5zM18 7.5h-5v3h5z"/>',
+ tekne:'<path d="M0-22c5 5 7.5 12.5 7.5 21.5v19c0 2.5-1.7 4.5-4 4.5h-7c-2.3 0-4-2-4-4.5v-19C-7.5-9.5-5-17 0-22z"/><path class="ac" d="M-4 0h8v7h-8z"/>'
+};
+IC.ic=IC.ucak; IC.arac=IC.tekne;
+const ADI={ucak:'deniz uçağıyla',tekne:'sürat teknesiyle',ic:'iç hat uçuşuyla',arac:'araçla'};
+function brg(p,q){const r=Math.PI/180,y=Math.sin((q[1]-p[1])*r)*Math.cos(q[0]*r),x=Math.cos(p[0]*r)*Math.sin(q[0]*r)-Math.sin(p[0]*r)*Math.cos(q[0]*r)*Math.cos((q[1]-p[1])*r);return Math.atan2(y,x);}
+window.rotaHero=function(h){ const R=window.ROTA&&ROTA[h]; if(!R) return '';
+  const r=R[0], son=r.legs[r.legs.length-1];
+  const metin = r.legs.length>1 ? `Velana'dan ${r.legs.map(l=>ADI[l[0]]).join(' + ')}${r.sure?' · '+r.sure:''}` : `Velana Havalimanı'ndan ${ADI[son[0]]}${r.sure?' '+r.sure:''}`;
+  return `<div class="hrota" data-h="${h}" aria-hidden="true"><svg></svg><div class="hrota-chip"><span class="hrota-dot"></span>${metin}</div></div>`; };
+window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota'); if(!box) return; const R=ROTA[box.dataset.h][0]; const svg=box.querySelector('svg'), chip=box.querySelector('.hrota-chip');
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches; let raf=0, built=null;
+  function build(){ const W=box.clientWidth,H=box.clientHeight; if(!W||!H) return null; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML='';
+    const mob=W<760; const E=[W*(mob?.72:.75), H*(mob?.30:.36)];
+    const hotel=R.legs[R.legs.length-1][2], ap=R.legs[0][1];
+    const a=brg(hotel,ap), d=[Math.sin(a),-Math.cos(a)];
+    // kenara kadar mesafe (+ dışarı taşma)
+    let t=1e9; [[0,-60],[W+60,0]].forEach(()=>{}); 
+    if(d[0]>1e-6) t=Math.min(t,(W+70-E[0])/d[0]); if(d[0]<-1e-6) t=Math.min(t,(-70-E[0])/d[0]);
+    if(d[1]>1e-6) t=Math.min(t,(H+70-E[1])/d[1]); if(d[1]<-1e-6) t=Math.min(t,(-70-E[1])/d[1]);
+    const S=[E[0]+d[0]*t,E[1]+d[1]*t];
+    const pts=R.legs.length>1?[S,[E[0]+d[0]*t*.42,E[1]+d[1]*t*.42],E]:[S,E];
+    const legs=[];
+    for(let i=0;i<pts.length-1;i++){ const p=pts[i],q=pts[i+1],tip=R.legs[i][0];
+      const k=tip==='tekne'?.16:.26, m=[(p[0]+q[0])/2,(p[1]+q[1])/2], c=[m[0]-(q[1]-p[1])*k, m[1]+(q[0]-p[0])*k];
+      const dd=`M${p[0]},${p[1]} Q${c[0]},${c[1]} ${q[0]},${q[1]}`;
+      const g=document.createElementNS(NS,'path'); g.setAttribute('d',dd); g.setAttribute('class','hr-ghost'); svg.appendChild(g);
+      const l=document.createElementNS(NS,'path'); l.setAttribute('d',dd); l.setAttribute('class','hr-line '+tip); svg.appendChild(l);
+      const L=l.getTotalLength(); l.style.strokeDasharray=L; l.style.strokeDashoffset=L; legs.push({tip,l,L}); }
+    if(pts.length>2){ const ara=document.createElementNS(NS,'circle'); ara.setAttribute('cx',pts[1][0]); ara.setAttribute('cy',pts[1][1]); ara.setAttribute('r',5); ara.setAttribute('class','hr-ara'); svg.appendChild(ara); }
+    const pin=document.createElementNS(NS,'g'); pin.setAttribute('transform',`translate(${E[0]},${E[1]})`); pin.innerHTML='<circle class="hr-puls" r="7"/><circle class="hr-pin" r="6"/>'; svg.appendChild(pin);
+    const v=document.createElementNS(NS,'g'); v.setAttribute('class','hr-arac'); svg.appendChild(v);
+    chip.style.left=Math.min(E[0]+16,W-chip.offsetWidth-12)+'px'; chip.style.top=(E[1]+14)+'px';
+    return {legs,v}; }
+  function place(B,li,f){ const g=B.legs[li]; g.l.style.strokeDashoffset=g.L*(1-f); const s=g.L*f, p=g.l.getPointAtLength(s), q=g.l.getPointAtLength(Math.min(g.L,s+1)), o=g.l.getPointAtLength(Math.max(0,s-1));
+    const ang=Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI+90; const sc=g.tip==='tekne'?1:(1+.22*Math.sin(Math.PI*f));
+    if(B.v.dataset.tip!==g.tip){B.v.innerHTML=IC[g.tip]||IC.ucak;B.v.dataset.tip=g.tip;}
+    B.v.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${ang}) scale(${sc})`); }
+  function run(){ cancelAnimationFrame(raf); built=build(); if(!built) return; const B=built;
+    if(red){ B.legs.forEach((g,i)=>place(B,i,1)); box.classList.add('on'); return; }
+    const DUR=B.legs.map(g=>g.tip==='tekne'?6500:5500); let li=0,t0=null,hold=0;
+    const step=ts=>{ if(!box.isConnected) return; if(t0===null){t0=ts;} 
+      if(hold){ if(ts-hold>2600){ hold=0; li=0; t0=ts; B.legs.forEach(g=>g.l.style.strokeDashoffset=g.L); box.classList.remove('var'); } }
+      else { const f=Math.min(1,(ts-t0)/DUR[li]); const e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2; place(B,li,e);
+        if(f>=1){ if(li<B.legs.length-1){li++;t0=ts;} else {hold=ts; box.classList.add('var');} } }
+      raf=requestAnimationFrame(step); };
+    box.classList.add('on'); raf=requestAnimationFrame(step); }
+  setTimeout(run,900); let rt; addEventListener('resize',()=>{ if(!box.isConnected) return; clearTimeout(rt); rt=setTimeout(run,250); });
+};
+})();

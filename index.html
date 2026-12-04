@@ -12,6 +12,25 @@
 <script src="js/rota.js"></script>
 <script type="module" src="js/globe3.js?v=20261128a"></script>
 <style>
+/* Kapak üzerinde saydam transfer rotası */
+.hero .hrota{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.hero .hrota.on{opacity:1}
+.hero .hrota~.wrap{z-index:2}
+.hero .hrota svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hr-ghost{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.5;stroke-dasharray:3 7}
+.hr-line{fill:none;stroke:rgba(255,255,255,.9);stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.hr-line.tekne{stroke:rgba(190,245,238,.95);stroke-width:2.8}
+.hr-arac{fill:rgba(255,255,255,.96);stroke:rgba(11,22,38,.55);stroke-width:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.hr-arac .ac{fill:#C9A15B}
+.hr-pin{fill:#E4C892;stroke:#fff;stroke-width:2}
+.hr-puls{fill:none;stroke:#E4C892;stroke-width:2;animation:hrPuls 2s infinite;transform-origin:center;transform-box:fill-box}
+.hr-ara{fill:#fff;stroke:#E4C892;stroke-width:2}
+@keyframes hrPuls{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
+.hrota-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:20px;background:rgba(11,22,38,.28);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:12.5px;letter-spacing:.02em;white-space:nowrap;opacity:.55;transition:opacity .8s,transform .8s;transform:translateY(4px)}
+.hrota.var .hrota-chip{opacity:1;transform:none}
+.hrota-dot{width:6px;height:6px;border-radius:50%;background:#E4C892}
+@media(max-width:760px){.hrota-chip{font-size:11px;padding:5px 10px;white-space:normal;max-width:52vw}}
+
 /* Otele yolculuk animasyonu */
 #yolculuk .rota-kutu{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(11,22,38,.18)}
 #yolculuk .rota-map{height:min(62vh,520px);background:#0b2a3a}
@@ -10782,17 +10801,17 @@ function priceBlock(o, h, i){
 function hotelPage(h){
   const o = HOTEL[h], d = byId(o.ulke);
   if(!o.odalar){
-    return `<section class="hero">${heroMedia('otel-'+h,o.ad+' — kapak',2)}<div class="shade"></div>
+    return `<section class="hero">${heroMedia('otel-'+h,o.ad+' — kapak',2)}<div class="shade"></div>${window.rotaHero?rotaHero(h):''}
       <div class="wrap"><div class="crumbs"><a href="#">Ana sayfa</a> · <a href="#${d.id}">${esc(d.ad)}</a> · ${esc(o.ad)}</div>
       <p class="eyebrow">${esc(o.atol)} · ${o.transfer.map(t=>esc(TRANSFER[t])).join(' / ')}</p><h1 style="font-size:clamp(40px,6.4vw,80px)">${esc(o.ad)}</h1></div></section>
       <div class="wrap"><section class="blk" style="border:0"><div class="grid2">
         <div class="prose"><h2>Detaylı sayfa hazırlanıyor</h2><p>${esc(o.ad)} için villa tipleri, ödüller, restoranlar, otel haritası ve spa menüsü bu sayfaya ekleniyor. Bu arada tarihlerinizi paylaşın, size müsaitlik ve balayı fiyatını hemen iletelim.</p>
         <p style="margin-top:20px"><button class="btn gold" data-ask="${h}|-1">Müsaitlik ve fiyat için iletişime geçin</button> <a class="btn ghost" href="#${d.id}">Diğer oteller</a></p></div>
         <dl class="facts">${factBox('Konum',esc(o.atol))}${factBox('Transfer',o.transfer.map(t=>esc(TRANSFER[t])).join('<br>'),o.transfer.map(t=>TRANSFER[t]).join(' '))}</dl>
-      </div></section>${window.rotaHTML?rotaHTML(h):''}</div>${footer()}`;
+      </div></section></div>${footer()}`;
   }
   return `
-  <section class="hero">${heroMedia('otel-'+h,o.ad+' — kapak',0)}<div class="shade"></div>
+  <section class="hero">${heroMedia('otel-'+h,o.ad+' — kapak',0)}<div class="shade"></div>${window.rotaHero?rotaHero(h):''}
     <div class="wrap"><div class="crumbs"><a href="#">Ana sayfa</a> · <a href="#${d.id}">${esc(d.ad)}</a> · ${esc(o.ad)}</div>
     <p class="eyebrow">${esc(o.konum)}</p><h1 style="font-size:clamp(40px,6.4vw,80px)">${esc(o.ad)}</h1><p class="lead">${esc(o.kisa)}</p>${(o.oduller||[]).filter(a=>a.one).map(a=>`<div class="hero-award">${laurel(true,16)} ${esc(a.ad)} · ${esc(a.kurum)} ${esc(a.yil)}</div>`).join('')}</div></section>
   <nav class="sub" aria-label="Otel menüsü"><div class="wrap">
@@ -10803,7 +10822,6 @@ function hotelPage(h){
       <div><dl class="facts">${o.facts.map(([k,v])=>factBox(k,esc(v),v)).join('')}</dl>
       ${o.dahil&&o.dahil.length?`<div class="dahil"><h3>Fiyata dahil olanlar</h3><ul>${o.dahil.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
       ${o.not?`<p class="otel-not"><b>Bilmeniz gerekenler · </b>${esc(o.not)}</p>`:''}</div></div></section>
-    ${window.rotaHTML?rotaHTML(h):''}
     <section class="blk" id="video"><h2>Otel videosu</h2><p class="sec-lead">Otelin resmi tanıtım filmi.</p>
       ${YATAY[h]?[].concat(YATAY[h]).map(v=>`<figure class="yatay"><video src="${v.src}" poster="${v.poster}" ${v.sesli?'':'autoplay muted loop '}playsinline controls preload="metadata"${v.oran?` style="aspect-ratio:${v.oran}"`:''} aria-label="${esc(v.baslik)}"></video><figcaption><b>${esc(v.baslik)}</b><span>${esc(v.kredi)}</span></figcaption></figure>`).join(''):''}
       ${KLIP[h]?`<div class="klipwrap"><figure class="klip"><video src="${KLIP[h].src}" poster="${KLIP[h].poster}" autoplay muted loop playsinline controls preload="metadata" aria-label="${esc(KLIP[h].baslik)}"></video><figcaption><b>${esc(KLIP[h].baslik)}</b><span>${esc(KLIP[h].kredi)}</span></figcaption></figure><div class="klipyan">`:''}
@@ -10873,7 +10891,7 @@ function route(){
   if(h.startsWith('otel-') && HOTEL[h.slice(5)]){ html = hotelPage(h.slice(5)); title = HOTEL[h.slice(5)].ad+' · Weway Balayı'; }
   else if(byId(h)){ html = countryPage(byId(h)); title = byId(h).ad+' · Weway Balayı'; }
   if(!html){ location.hash=''; return; }
-  page.innerHTML = paketHTML(html); paketGozle(page); if(window.rotaInit) try{rotaInit(page);}catch(e){} home.classList.remove('on'); page.classList.add('on'); bar.classList.remove('light');
+  page.innerHTML = paketHTML(html); paketGozle(page); if(window.rotaHeroInit) try{rotaHeroInit(page);}catch(e){} home.classList.remove('on'); page.classList.add('on'); bar.classList.remove('light');
   document.title = title; window.scrollTo(0,0);
   const mist=fade.classList.contains('mist');
   setTimeout(()=>{ fade.classList.remove('on'); if(mist) setTimeout(()=>fade.classList.remove('mist'),1200); }, mist?380:60);
