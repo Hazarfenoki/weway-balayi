@@ -77,7 +77,7 @@ window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota')
     const pts=[R.legs[0][1]].concat(R.legs.map(l=>l[2]));
     let la0=Math.min(...pts.map(p=>p[0])),la1=Math.max(...pts.map(p=>p[0])),lo0=Math.min(...pts.map(p=>p[1])),lo1=Math.max(...pts.map(p=>p[1]));
     const kx=Math.cos((la0+la1)/2*Math.PI/180);
-    let cy=(la0+la1)/2,cx=(lo0+lo1)/2, sh=Math.max(la1-la0,0.5)*1.45+0.25, sw=Math.max((lo1-lo0)*kx,0.5)*1.45+0.25;
+    let cy=(la0+la1)/2,cx=(lo0+lo1)/2, sh=Math.max(la1-la0,0.45)*1.3+0.15, sw=Math.max((lo1-lo0)*kx,0.45)*1.3+0.15;
     const pw=pan.x1-pan.x0, ph=pan.y1-pan.y0;
     const S=Math.min(pw/sw, ph/sh); // px per derece
     const PX=([la,lo])=>[pan.x0+pw/2+(lo-cx)*kx*S, pan.y0+ph/2-(la-cy)*S];
