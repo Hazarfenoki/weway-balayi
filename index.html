@@ -9,8 +9,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="js/d3.min.js"></script>
 <script src="js/topojson-client.min.js"></script>
+<script src="js/rota.js"></script>
 <script type="module" src="js/globe3.js?v=20261128a"></script>
 <style>
+/* Otele yolculuk animasyonu */
+#yolculuk .rota-kutu{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(11,22,38,.18)}
+#yolculuk .rota-map{height:min(62vh,520px);background:#0b2a3a}
+#yolculuk .rota-bilgi{position:absolute;left:14px;top:14px;z-index:500;background:rgba(11,22,38,.78);color:#fff;padding:10px 14px;border-radius:10px;font-size:15px;backdrop-filter:blur(4px)}
+#yolculuk .rota-bilgi b{font-family:var(--serif,serif);font-weight:500;font-size:18px}
+#yolculuk .rota-sec{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#yolculuk .rota-sec button{border:1px solid #C9A15B;background:#fff;color:#0B1626;border-radius:20px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}
+#yolculuk .rota-sec button.on{background:#0B1626;color:#fff;border-color:#0B1626}
+#yolculuk .rota-not{font-size:12px;color:var(--muted,#667);margin-top:8px}
+.rota-pin span{display:block;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #C9A15B;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.rota-pin.son span{background:#C9A15B;border-color:#fff;animation:rotaNabiz 1.8s infinite}
+.rota-pin em{position:absolute;left:20px;top:-4px;white-space:nowrap;font-style:normal;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6)}
+@keyframes rotaNabiz{0%{box-shadow:0 0 0 0 rgba(201,161,91,.8)}100%{box-shadow:0 0 0 16px rgba(201,161,91,0)}}
+.rota-arac .ra-i{width:44px;height:44px;display:flex;align-items:center;justify-content:center;transition:transform .15s linear;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+.rota-arac.yuk .ra-i svg{transform:scale(1.18);transition:transform .6s}
+.rota-arac .ra-i svg{transition:transform .6s}
+
 :root{
   --night:#0B1626; --night2:#13243A; --sand:#E9DCC6; --ivory:#FAF6EF; --gold:#C9A46A; --gold2:#E4C894;
   --ink:#1B2433; --muted:#6B7280; --line:#E6DED0; --ok:#2F7D6B;
@@ -10770,7 +10788,7 @@ function hotelPage(h){
         <div class="prose"><h2>Detaylı sayfa hazırlanıyor</h2><p>${esc(o.ad)} için villa tipleri, ödüller, restoranlar, otel haritası ve spa menüsü bu sayfaya ekleniyor. Bu arada tarihlerinizi paylaşın, size müsaitlik ve balayı fiyatını hemen iletelim.</p>
         <p style="margin-top:20px"><button class="btn gold" data-ask="${h}|-1">Müsaitlik ve fiyat için iletişime geçin</button> <a class="btn ghost" href="#${d.id}">Diğer oteller</a></p></div>
         <dl class="facts">${factBox('Konum',esc(o.atol))}${factBox('Transfer',o.transfer.map(t=>esc(TRANSFER[t])).join('<br>'),o.transfer.map(t=>TRANSFER[t]).join(' '))}</dl>
-      </div></section></div>${footer()}`;
+      </div></section>${window.rotaHTML?rotaHTML(h):''}</div>${footer()}`;
   }
   return `
   <section class="hero">${heroMedia('otel-'+h,o.ad+' — kapak',0)}<div class="shade"></div>
@@ -10784,6 +10802,7 @@ function hotelPage(h){
       <div><dl class="facts">${o.facts.map(([k,v])=>factBox(k,esc(v),v)).join('')}</dl>
       ${o.dahil&&o.dahil.length?`<div class="dahil"><h3>Fiyata dahil olanlar</h3><ul>${o.dahil.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
       ${o.not?`<p class="otel-not"><b>Bilmeniz gerekenler · </b>${esc(o.not)}</p>`:''}</div></div></section>
+    ${window.rotaHTML?rotaHTML(h):''}
     <section class="blk" id="video"><h2>Otel videosu</h2><p class="sec-lead">Otelin resmi tanıtım filmi.</p>
       ${YATAY[h]?[].concat(YATAY[h]).map(v=>`<figure class="yatay"><video src="${v.src}" poster="${v.poster}" ${v.sesli?'':'autoplay muted loop '}playsinline controls preload="metadata"${v.oran?` style="aspect-ratio:${v.oran}"`:''} aria-label="${esc(v.baslik)}"></video><figcaption><b>${esc(v.baslik)}</b><span>${esc(v.kredi)}</span></figcaption></figure>`).join(''):''}
       ${KLIP[h]?`<div class="klipwrap"><figure class="klip"><video src="${KLIP[h].src}" poster="${KLIP[h].poster}" autoplay muted loop playsinline controls preload="metadata" aria-label="${esc(KLIP[h].baslik)}"></video><figcaption><b>${esc(KLIP[h].baslik)}</b><span>${esc(KLIP[h].kredi)}</span></figcaption></figure><div class="klipyan">`:''}
@@ -10853,7 +10872,7 @@ function route(){
   if(h.startsWith('otel-') && HOTEL[h.slice(5)]){ html = hotelPage(h.slice(5)); title = HOTEL[h.slice(5)].ad+' · Weway Balayı'; }
   else if(byId(h)){ html = countryPage(byId(h)); title = byId(h).ad+' · Weway Balayı'; }
   if(!html){ location.hash=''; return; }
-  page.innerHTML = paketHTML(html); paketGozle(page); home.classList.remove('on'); page.classList.add('on'); bar.classList.remove('light');
+  page.innerHTML = paketHTML(html); paketGozle(page); if(window.rotaInit) try{rotaInit(page);}catch(e){} home.classList.remove('on'); page.classList.add('on'); bar.classList.remove('light');
   document.title = title; window.scrollTo(0,0);
   const mist=fade.classList.contains('mist');
   setTimeout(()=>{ fade.classList.remove('on'); if(mist) setTimeout(()=>fade.classList.remove('mist'),1200); }, mist?380:60);
