@@ -13,10 +13,10 @@
 <script type="module" src="js/globe3.js?v=20261128a"></script>
 <style>
 /* Kapak üzerinde saydam transfer rotası */
-.hero .hrota{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.hero .hrota{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s}
 .hero .hrota.on{opacity:1}
 .hero .hrota~.wrap{z-index:2}
-.hero .hrota svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero .hrota svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .hr-ghost{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.5;stroke-dasharray:3 7}
 .hr-line{fill:none;stroke:rgba(255,255,255,.9);stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 .hr-line.tekne{stroke:rgba(190,245,238,.95);stroke-width:2.8}
