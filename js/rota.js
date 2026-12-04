@@ -73,7 +73,7 @@ window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota')
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches; let raf=0;
   function build(){ const W=box.clientWidth,H=box.clientHeight; if(!W||!H) return null; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML='';
     const mob=W<760;
-    const pan=mob?{x0:W*.30,x1:W*.98,y0:H*.11,y1:H*.50}:(W<1250?{x0:W*.55,x1:W*.97,y0:H*.09,y1:H*.52}:{x0:W*.56,x1:W*.96,y0:H*.08,y1:H*.66});
+    const pan=mob?{x0:W*.28,x1:W*.96,y0:H*.19,y1:H*.50}:(W<1250?{x0:W*.55,x1:W*.97,y0:H*.09,y1:H*.52}:{x0:W*.56,x1:W*.96,y0:H*.08,y1:H*.66});
     const pts=[R.legs[0][1]].concat(R.legs.map(l=>l[2]));
     let la0=Math.min(...pts.map(p=>p[0])),la1=Math.max(...pts.map(p=>p[0])),lo0=Math.min(...pts.map(p=>p[1])),lo1=Math.max(...pts.map(p=>p[1]));
     const kx=Math.cos((la0+la1)/2*Math.PI/180);
@@ -108,9 +108,9 @@ window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota')
       const tx=sag?-12:12, an=sag?'end':'start';
       const t=el('text',{x:tx,y:sub?-2:4,'text-anchor':an,class:'t1'},g); t.textContent=txt;
       if(sub){const s=el('text',{x:tx,y:13,'text-anchor':an,class:'t2'},g); s.textContent=sub;} return g; };
-    const sagMi=p=>p[0]>pan.x0+pw*.62;
+    const sagMi=p=>p[0]>W*.62;
     lab(P[0],'Malé','Velana Havalimanı','bas',sagMi(P[0]));
-    for(let i=1;i<P.length-1;i++) lab(P[i],R.legs[i-1][2][2].replace(' Havalimanı',''),'İç hat havalimanı','ara',sagMi(P[i]));
+    for(let i=1;i<P.length-1;i++) if(Math.hypot(P[i][0]-P[P.length-1][0],P[i][1]-P[P.length-1][1])>48) lab(P[i],R.legs[i-1][2][2].replace(' Havalimanı',''),'İç hat havalimanı','ara',sagMi(P[i]));
     const son=R.legs[R.legs.length-1][0];
     const otelLab=lab(P[P.length-1],ad,(R.legs.length>1?R.legs.map(l=>ADI[l[0]].replace('ıyla','ı').replace('iyle','i')).join(' + '):ADI[son])+(R.sure?' · '+R.sure:''),'otel',sagMi(P[P.length-1]));
     const cr=el('text',{x:pan.x1-4,y:pan.y1+18,'text-anchor':'end',class:'hr-kredi'},svg); cr.textContent='Harita © OpenStreetMap katkıcıları';
