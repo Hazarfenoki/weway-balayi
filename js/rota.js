@@ -50,7 +50,7 @@ window.rotaInit=function(root){ const el=root&&root.querySelector('.rota-map'); 
   root.querySelectorAll('.rota-sec button').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('.rota-sec button').forEach(x=>x.classList.toggle('on',x===b)); if(map) show(+b.dataset.ri);}));
   const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); start(); } },{rootMargin:'200px'}); io.observe(el); };
 })();
-/* Kapak (hero) üzerinde saydam transfer animasyonu */
+/* Kapak (hero) üzerinde saydam Maldivler haritası + transfer animasyonu */
 (function(){
 const NS='http://www.w3.org/2000/svg';
 const IC={
@@ -58,49 +58,80 @@ const IC={
  tekne:'<path d="M0-22c5 5 7.5 12.5 7.5 21.5v19c0 2.5-1.7 4.5-4 4.5h-7c-2.3 0-4-2-4-4.5v-19C-7.5-9.5-5-17 0-22z"/><path class="ac" d="M-4 0h8v7h-8z"/>'
 };
 IC.ic=IC.ucak; IC.arac=IC.tekne;
-const ADI={ucak:'deniz uçağıyla',tekne:'sürat teknesiyle',ic:'iç hat uçuşuyla',arac:'araçla'};
-function brg(p,q){const r=Math.PI/180,y=Math.sin((q[1]-p[1])*r)*Math.cos(q[0]*r),x=Math.cos(p[0]*r)*Math.sin(q[0]*r)-Math.sin(p[0]*r)*Math.cos(q[0]*r)*Math.cos((q[1]-p[1])*r);return Math.atan2(y,x);}
+const ADI={ucak:'Deniz uçağıyla',tekne:'Sürat teknesiyle',ic:'İç hat uçuşuyla',arac:'Araçla'};
+let geoP=null;
+function loadGeo(){ if(window.MVGEO) return Promise.resolve(); if(geoP) return geoP;
+  geoP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='js/mvharita.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);}); return geoP; }
+let DEC=null;
+function decoded(){ if(DEC) return DEC; const dec=a=>{const o=[];let x=0,y=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];const X=x/1e4,Y=y/1e4;o.push([X,Y]);if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;}o.bb=[x0,x1,y0,y1];return o};
+  DEC={r:MVGEO.r.map(dec),c:MVGEO.c.map(dec)}; return DEC; }
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 window.rotaHero=function(h){ const R=window.ROTA&&ROTA[h]; if(!R) return '';
-  const r=R[0], son=r.legs[r.legs.length-1];
-  const metin = r.legs.length>1 ? `Velana'dan ${r.legs.map(l=>ADI[l[0]]).join(' + ')}${r.sure?' · '+r.sure:''}` : `Velana Havalimanı'ndan ${ADI[son[0]]}${r.sure?' '+r.sure:''}`;
-  return `<div class="hrota" data-h="${h}" aria-hidden="true"><svg></svg><div class="hrota-chip"><span class="hrota-dot"></span>${metin}</div></div>`; };
-window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota'); if(!box) return; const R=ROTA[box.dataset.h][0]; const svg=box.querySelector('svg'), chip=box.querySelector('.hrota-chip');
-  const red=matchMedia('(prefers-reduced-motion: reduce)').matches; let raf=0, built=null;
+  return `<div class="hrota" data-h="${h}" aria-hidden="true"><svg></svg></div>`; };
+window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota'); if(!box) return; const h=box.dataset.h, R=ROTA[h][0], svg=box.querySelector('svg');
+  const ad=(typeof HOTEL!=='undefined'&&HOTEL[h]&&HOTEL[h].ad)||R.legs[R.legs.length-1][2][2];
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches; let raf=0;
   function build(){ const W=box.clientWidth,H=box.clientHeight; if(!W||!H) return null; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML='';
-    const mob=W<760; const E=[W*(mob?.72:.75), H*(mob?.30:.36)];
-    const hotel=R.legs[R.legs.length-1][2], ap=R.legs[0][1];
-    const a=brg(hotel,ap), d=[Math.sin(a),-Math.cos(a)];
-    // kenara kadar mesafe (+ dışarı taşma)
-    let t=1e9; [[0,-60],[W+60,0]].forEach(()=>{}); 
-    if(d[0]>1e-6) t=Math.min(t,(W+70-E[0])/d[0]); if(d[0]<-1e-6) t=Math.min(t,(-70-E[0])/d[0]);
-    if(d[1]>1e-6) t=Math.min(t,(H+70-E[1])/d[1]); if(d[1]<-1e-6) t=Math.min(t,(-70-E[1])/d[1]);
-    const S=[E[0]+d[0]*t,E[1]+d[1]*t];
-    const pts=R.legs.length>1?[S,[E[0]+d[0]*t*.42,E[1]+d[1]*t*.42],E]:[S,E];
-    const legs=[];
-    for(let i=0;i<pts.length-1;i++){ const p=pts[i],q=pts[i+1],tip=R.legs[i][0];
-      const k=tip==='tekne'?.16:.26, m=[(p[0]+q[0])/2,(p[1]+q[1])/2], c=[m[0]-(q[1]-p[1])*k, m[1]+(q[0]-p[0])*k];
+    const mob=W<760;
+    const pan=mob?{x0:W*.30,x1:W*.98,y0:H*.10,y1:H*.52}:{x0:W*.54,x1:W*.97,y0:H*.08,y1:H*.74};
+    const pts=[R.legs[0][1]].concat(R.legs.map(l=>l[2]));
+    let la0=Math.min(...pts.map(p=>p[0])),la1=Math.max(...pts.map(p=>p[0])),lo0=Math.min(...pts.map(p=>p[1])),lo1=Math.max(...pts.map(p=>p[1]));
+    const kx=Math.cos((la0+la1)/2*Math.PI/180);
+    let cy=(la0+la1)/2,cx=(lo0+lo1)/2, sh=Math.max(la1-la0,0.5)*1.45+0.25, sw=Math.max((lo1-lo0)*kx,0.5)*1.45+0.25;
+    const pw=pan.x1-pan.x0, ph=pan.y1-pan.y0;
+    const S=Math.min(pw/sw, ph/sh); // px per derece
+    const PX=([la,lo])=>[pan.x0+pw/2+(lo-cx)*kx*S, pan.y0+ph/2-(la-cy)*S];
+    const vx0=cx-(pw/2+120)/(kx*S), vx1=cx+(pw/2+120)/(kx*S), vy0=cy-(ph/2+120)/S, vy1=cy+(ph/2+120)/S;
+    // maske: kenarlara doğru eriyen saydam harita
+    const defs=el('defs',{},svg), mid='hm'+Math.random().toString(36).slice(2,7);
+    const rg=el('radialGradient',{id:mid+'g',cx:'50%',cy:'50%',r:'50%'},defs);
+    el('stop',{offset:'0%','stop-color':'#fff','stop-opacity':1},rg); el('stop',{offset:'62%','stop-color':'#fff','stop-opacity':.85},rg); el('stop',{offset:'100%','stop-color':'#fff','stop-opacity':0},rg);
+    const mk=el('mask',{id:mid,maskUnits:'userSpaceOnUse',x:0,y:0,width:W,height:H},defs);
+    el('ellipse',{cx:pan.x0+pw/2,cy:pan.y0+ph/2,rx:pw*.62,ry:ph*.62,fill:`url(#${mid}g)`},mk);
+    const vg=el('radialGradient',{id:mid+'v',cx:'50%',cy:'50%',r:'50%'},defs);
+    el('stop',{offset:'0%','stop-color':'#0B1626','stop-opacity':.34},vg); el('stop',{offset:'100%','stop-color':'#0B1626','stop-opacity':0},vg);
+    el('ellipse',{cx:pan.x0+pw/2,cy:pan.y0+ph/2,rx:pw*.66,ry:ph*.66,fill:`url(#${mid}v)`},svg);
+    const G=el('g',{class:'hr-harita',mask:`url(#${mid})`},svg);
+    const D=decoded(); const vis=bb=>bb[1]>=vx0&&bb[0]<=vx1&&bb[3]>=vy0&&bb[2]<=vy1;
+    const pth=r=>'M'+r.map(([x,y])=>{const p=PX([y,x]);return p[0].toFixed(1)+','+p[1].toFixed(1)}).join('L')+'Z';
+    let rd='',cd=''; D.r.forEach(r=>{if(vis(r.bb)) rd+=pth(r)}); D.c.forEach(r=>{if(vis(r.bb)) cd+=pth(r)});
+    el('path',{d:rd,class:'hr-reef'},G); el('path',{d:cd,class:'hr-ada'},G);
+    // rota
+    const P=pts.map(PX); const legs=[];
+    for(let i=0;i<P.length-1;i++){ const p=P[i],q=P[i+1],tip=R.legs[i][0];
+      const k=tip==='tekne'?.12:.22, m=[(p[0]+q[0])/2,(p[1]+q[1])/2], c=[m[0]-(q[1]-p[1])*k, m[1]+(q[0]-p[0])*k];
       const dd=`M${p[0]},${p[1]} Q${c[0]},${c[1]} ${q[0]},${q[1]}`;
-      const g=document.createElementNS(NS,'path'); g.setAttribute('d',dd); g.setAttribute('class','hr-ghost'); svg.appendChild(g);
-      const l=document.createElementNS(NS,'path'); l.setAttribute('d',dd); l.setAttribute('class','hr-line '+tip); svg.appendChild(l);
+      el('path',{d:dd,class:'hr-ghost'},svg); const l=el('path',{d:dd,class:'hr-line '+tip},svg);
       const L=l.getTotalLength(); l.style.strokeDasharray=L; l.style.strokeDashoffset=L; legs.push({tip,l,L}); }
-    if(pts.length>2){ const ara=document.createElementNS(NS,'circle'); ara.setAttribute('cx',pts[1][0]); ara.setAttribute('cy',pts[1][1]); ara.setAttribute('r',5); ara.setAttribute('class','hr-ara'); svg.appendChild(ara); }
-    const pin=document.createElementNS(NS,'g'); pin.setAttribute('transform',`translate(${E[0]},${E[1]})`); pin.innerHTML='<circle class="hr-puls" r="7"/><circle class="hr-pin" r="6"/>'; svg.appendChild(pin);
-    const v=document.createElementNS(NS,'g'); v.setAttribute('class','hr-arac'); svg.appendChild(v);
-    chip.style.left=Math.min(E[0]+16,W-chip.offsetWidth-12)+'px'; chip.style.top=(E[1]+14)+'px';
-    return {legs,v}; }
+    const lab=(p,txt,sub,cls,sag)=>{ const g=el('g',{class:'hr-lab '+cls,transform:`translate(${p[0]},${p[1]})`},svg);
+      if(cls==='otel'){ el('circle',{class:'hr-puls',r:7},g); el('circle',{class:'hr-pin',r:6},g);} else el('circle',{class:'hr-ara',r:cls==='bas'?5:4.5},g);
+      const tx=sag?-12:12, an=sag?'end':'start';
+      const t=el('text',{x:tx,y:sub?-2:4,'text-anchor':an,class:'t1'},g); t.textContent=txt;
+      if(sub){const s=el('text',{x:tx,y:13,'text-anchor':an,class:'t2'},g); s.textContent=sub;} return g; };
+    const sagMi=p=>p[0]>pan.x0+pw*.62;
+    lab(P[0],'Malé','Velana Havalimanı','bas',sagMi(P[0]));
+    for(let i=1;i<P.length-1;i++) lab(P[i],R.legs[i-1][2][2].replace(' Havalimanı',''),'İç hat havalimanı','ara',sagMi(P[i]));
+    const son=R.legs[R.legs.length-1][0];
+    const otelLab=lab(P[P.length-1],ad,(R.legs.length>1?R.legs.map(l=>ADI[l[0]].replace('ıyla','ı').replace('iyle','i')).join(' + '):ADI[son])+(R.sure?' · '+R.sure:''),'otel',sagMi(P[P.length-1]));
+    const cr=el('text',{x:pan.x1-4,y:pan.y1+18,'text-anchor':'end',class:'hr-kredi'},svg); cr.textContent='Harita © OpenStreetMap katkıcıları';
+    const v=el('g',{class:'hr-arac'},svg);
+    const sc0=Math.max(.7,Math.min(1,W/1400));
+    return {legs,v,otelLab,sc0}; }
   function place(B,li,f){ const g=B.legs[li]; g.l.style.strokeDashoffset=g.L*(1-f); const s=g.L*f, p=g.l.getPointAtLength(s), q=g.l.getPointAtLength(Math.min(g.L,s+1)), o=g.l.getPointAtLength(Math.max(0,s-1));
-    const ang=Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI+90; const sc=g.tip==='tekne'?1:(1+.22*Math.sin(Math.PI*f));
+    const ang=Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI+90; const sc=B.sc0*(g.tip==='tekne'?.85:(.85+.25*Math.sin(Math.PI*f)));
     if(B.v.dataset.tip!==g.tip){B.v.innerHTML=IC[g.tip]||IC.ucak;B.v.dataset.tip=g.tip;}
     B.v.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${ang}) scale(${sc})`); }
-  function run(){ cancelAnimationFrame(raf); built=build(); if(!built) return; const B=built;
-    if(red){ B.legs.forEach((g,i)=>place(B,i,1)); box.classList.add('on'); return; }
-    const DUR=B.legs.map(g=>g.tip==='tekne'?6500:5500); let li=0,t0=null,hold=0;
-    const step=ts=>{ if(!box.isConnected) return; if(t0===null){t0=ts;} 
-      if(hold){ if(ts-hold>2600){ hold=0; li=0; t0=ts; B.legs.forEach(g=>g.l.style.strokeDashoffset=g.L); box.classList.remove('var'); } }
-      else { const f=Math.min(1,(ts-t0)/DUR[li]); const e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2; place(B,li,e);
+  function run(){ cancelAnimationFrame(raf); const B=build(); if(!B) return;
+    box.classList.add('on');
+    if(red){ B.legs.forEach((g,i)=>place(B,i,1)); box.classList.add('var'); return; }
+    const DUR=B.legs.map(g=>g.tip==='tekne'?6000:5200); let li=0,t0=null,hold=0;
+    const step=ts=>{ if(!box.isConnected) return; if(t0===null) t0=ts+900;
+      if(hold){ if(ts-hold>3200){ hold=0; li=0; t0=ts; B.legs.forEach(g=>g.l.style.strokeDashoffset=g.L); box.classList.remove('var'); } }
+      else if(ts>=t0){ const f=Math.min(1,(ts-t0)/DUR[li]); const e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2; place(B,li,e);
         if(f>=1){ if(li<B.legs.length-1){li++;t0=ts;} else {hold=ts; box.classList.add('var');} } }
       raf=requestAnimationFrame(step); };
-    box.classList.add('on'); raf=requestAnimationFrame(step); }
-  setTimeout(run,900); let rt; addEventListener('resize',()=>{ if(!box.isConnected) return; clearTimeout(rt); rt=setTimeout(run,250); });
+    raf=requestAnimationFrame(step); }
+  loadGeo().then(()=>{ if(box.isConnected) setTimeout(run,300); });
+  let rt; addEventListener('resize',()=>{ if(!box.isConnected) return; clearTimeout(rt); rt=setTimeout(run,250); });
 };
 })();

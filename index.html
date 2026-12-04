@@ -12,24 +12,30 @@
 <script src="js/rota.js"></script>
 <script type="module" src="js/globe3.js?v=20261128a"></script>
 <style>
-/* Kapak üzerinde saydam transfer rotası */
-.hero .hrota{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s}
+/* Kapak üzerinde saydam Maldivler haritası ve transfer rotası */
+.hero .hrota{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.6s}
 .hero .hrota.on{opacity:1}
 .hero .hrota~.wrap{z-index:2}
 .hero .hrota svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
-.hr-ghost{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.5;stroke-dasharray:3 7}
-.hr-line{fill:none;stroke:rgba(255,255,255,.9);stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
-.hr-line.tekne{stroke:rgba(190,245,238,.95);stroke-width:2.8}
-.hr-arac{fill:rgba(255,255,255,.96);stroke:rgba(11,22,38,.55);stroke-width:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.hr-reef{fill:rgba(255,255,255,.09);stroke:rgba(255,255,255,.42);stroke-width:.7;stroke-linejoin:round}
+.hr-ada{fill:rgba(255,255,255,.78)}
+.hr-ghost{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.4;stroke-dasharray:3 6}
+.hr-line{fill:none;stroke:#F3DDB0;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.hr-line.tekne{stroke:#BFF5EE;stroke-width:2.6}
+.hr-arac{fill:rgba(255,255,255,.97);stroke:rgba(11,22,38,.6);stroke-width:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 .hr-arac .ac{fill:#C9A15B}
 .hr-pin{fill:#E4C892;stroke:#fff;stroke-width:2}
 .hr-puls{fill:none;stroke:#E4C892;stroke-width:2;animation:hrPuls 2s infinite;transform-origin:center;transform-box:fill-box}
 .hr-ara{fill:#fff;stroke:#E4C892;stroke-width:2}
+.hr-lab text{fill:#fff;paint-order:stroke;stroke:rgba(11,22,38,.55);stroke-width:3px;stroke-linejoin:round}
+.hr-lab .t1{font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.hr-lab .t2{font-size:11px;fill:rgba(255,255,255,.85)}
+.hr-lab.otel .t1{font-size:13.5px}
+.hr-lab.otel .t2{fill:#F3DDB0;opacity:.75;transition:opacity .8s}
+.hrota.var .hr-lab.otel .t2{opacity:1}
+hr-kredi{font-size:9.5px;fill:rgba(255,255,255,.5)}
 @keyframes hrPuls{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
-.hrota-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:20px;background:rgba(11,22,38,.42);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:12.5px;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.4);opacity:.8;transition:opacity .8s,transform .8s;transform:translateY(4px)}
-.hrota.var .hrota-chip{opacity:1;transform:none}
-.hrota-dot{width:6px;height:6px;border-radius:50%;background:#E4C892}
-@media(max-width:760px){.hrota-chip{font-size:11px;padding:5px 10px;white-space:normal;max-width:52vw}}
+@media(max-width:760px){.hr-lab .t1{font-size:11px}.hr-lab .t2{font-size:10px}}
 
 /* Otele yolculuk animasyonu */
 #yolculuk .rota-kutu{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(11,22,38,.18)}
