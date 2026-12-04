@@ -154,7 +154,7 @@ window.haritaBgInit=function(root){
   const m=(location.hash||'').match(/^#otel-(.+)$/); if(!m||!root) return; const h=decodeURIComponent(m[1]);
   const hero=root.querySelector('.hero'); if(!hero) return;
   const lay=document.createElement('div'); lay.className='otelbg'; lay.setAttribute('aria-hidden','true'); root.prepend(lay);
-  const d=(typeof DOSYA!=='undefined')&&DOSYA[h+'|harita']; const src=d&&(d.src||(d.sayfalar&&d.sayfalar[0]));
+  const d=(typeof DOSYA!=='undefined')&&DOSYA[h+'|harita']; const src=d&&(d.bg||d.src||(d.sayfalar&&d.sayfalar[0]));
   if(src){ lay.classList.add('img'); lay.innerHTML=`<div class="ob-in" style="background-image:url('${src}')"></div>`; }
   else {
     const u=(window.ROTA&&ROTA[h])?'maldivler':ulkeOf(h); if(!HARITALI.has(u)) { lay.remove(); return; }
