@@ -57,19 +57,27 @@ const IC={
  ucak:'<path d="M0-22c2 0 3 1.8 3 3.8V-7l17 7.6v4.6L3 1.4v9.2l5.4 3.8v3.8L0 15.9l-8.4 2.3v-3.8l5.4-3.8V1.4l-17 3.8V.6L-3-7v-11.2c0-2 1-3.8 3-3.8z"/><path d="M-13 7.5h-5v3h5zM18 7.5h-5v3h5z"/>',
  tekne:'<path d="M0-22c5 5 7.5 12.5 7.5 21.5v19c0 2.5-1.7 4.5-4 4.5h-7c-2.3 0-4-2-4-4.5v-19C-7.5-9.5-5-17 0-22z"/><path class="ac" d="M-4 0h8v7h-8z"/>'
 };
-IC.ic=IC.ucak; IC.arac=IC.tekne;
-const ADI={ucak:'Deniz uçağıyla',tekne:'Sürat teknesiyle',ic:'İç hat uçuşuyla',arac:'Araçla'};
-let geoP=null;
-function loadGeo(){ if(window.MVGEO) return Promise.resolve(); if(geoP) return geoP;
-  geoP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='js/mvharita.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);}); return geoP; }
-let DEC=null;
-function decoded(){ if(DEC) return DEC; const dec=a=>{const o=[];let x=0,y=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];const X=x/1e4,Y=y/1e4;o.push([X,Y]);if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;}o.bb=[x0,x1,y0,y1];return o};
-  DEC={r:MVGEO.r.map(dec),c:MVGEO.c.map(dec)}; return DEC; }
+IC.ic=IC.ucak;
+IC.arac='<rect x="-8" y="-17" width="16" height="34" rx="6"/><rect class="cam" x="-6" y="-9" width="12" height="6" rx="2"/><rect class="cam" x="-6" y="7" width="12" height="5" rx="2"/>';
+IC.tren='<rect x="-6.5" y="-24" width="13" height="48" rx="6"/><path class="cam" d="M-4-17h8v6h-8zM-4-3h8v6h-8zM-4 11h8v6h-8z"/>';
+IC.heli='<ellipse cx="0" cy="-4" rx="7" ry="10"/><path d="M-1.6 5h3.2v16h-3.2z"/><path d="M-6 19h12v3h-12z"/><g class="rotor"><path d="M-22-5.2h44v2.4h-44zM-1.2-26h2.4v44h-2.4z"/></g>';
+const ADI={ucak:'Deniz uçağıyla',tekne:'Sürat teknesiyle',ic:'İç hat uçuşuyla',arac:'Araçla',tren:'Trenle',heli:'Helikopterle'};
+const KAV={tekne:.12,arac:.07,tren:.05,heli:.17,ic:.2,ucak:.22};
+const geoP={};
+window.GEOX=window.GEOX||{};
+function ulkeOf(h){ return (typeof HOTEL!=='undefined'&&HOTEL[h]&&HOTEL[h].ulke)||''; }
+function loadGeo(u){ if(u==='maldivler'?window.MVGEO:GEOX[u]) return Promise.resolve(); if(geoP[u]) return geoP[u];
+  geoP[u]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=u==='maldivler'?'js/mvharita.js':'js/harita/'+u+'.js?v=2';s.onload=res;s.onerror=rej;document.head.appendChild(s);}); return geoP[u]; }
+const DEC={};
+function decoded(u){ if(DEC[u]) return DEC[u]; const src=u==='maldivler'?MVGEO:GEOX[u];
+  const dec=a=>{const o=[];let x=0,y=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];const X=x/1e4,Y=y/1e4;o.push([X,Y]);if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;}o.bb=[x0,x1,y0,y1];const f=o[0],l=o[o.length-1];o.kapali=o.length>2&&Math.abs(f[0]-l[0])<2e-4&&Math.abs(f[1]-l[1])<2e-4;return o};
+  DEC[u]={r:(src.r||[]).map(dec),c:(src.c||[]).map(dec),b:(src.b||[]).map(dec)}; return DEC[u]; }
+const HARITALI=new Set(['maldivler','bali','fiji','mauritius','seyseller','hawaii','zanzibar-safari','meksika','phuket','koh-samui','japonya','dubai','saint-lucia','st-barts','turks-caicos','bora-bora','langkawi','santorini','mykonos']);
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
-window.rotaHero=function(h){ const R=window.ROTA&&ROTA[h]; if(!R) return '';
+window.rotaHero=function(h){ const u=ulkeOf(h); if(!(window.ROTA&&ROTA[h]) && !HARITALI.has(u)) return '';
   return `<div class="hrota" data-h="${h}" aria-hidden="true"><svg></svg></div>`; };
-window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota'); if(!box) return; const h=box.dataset.h, R=ROTA[h][0], svg=box.querySelector('svg');
-  const ad=(typeof HOTEL!=='undefined'&&HOTEL[h]&&HOTEL[h].ad)||R.legs[R.legs.length-1][2][2];
+window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota'); if(!box) return; const h=box.dataset.h, u=(window.ROTA&&ROTA[h])?'maldivler':ulkeOf(h), svg=box.querySelector('svg'); let R=null;
+  const ad=(typeof HOTEL!=='undefined'&&HOTEL[h]&&HOTEL[h].ad)||'';
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches; let raf=0;
   function build(){ const W=box.clientWidth,H=box.clientHeight; if(!W||!H) return null; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML='';
     const mob=W<760;
@@ -77,7 +85,7 @@ window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota')
     const pts=[R.legs[0][1]].concat(R.legs.map(l=>l[2]));
     let la0=Math.min(...pts.map(p=>p[0])),la1=Math.max(...pts.map(p=>p[0])),lo0=Math.min(...pts.map(p=>p[1])),lo1=Math.max(...pts.map(p=>p[1]));
     const kx=Math.cos((la0+la1)/2*Math.PI/180);
-    let cy=(la0+la1)/2,cx=(lo0+lo1)/2, sh=Math.max(la1-la0,0.45)*1.3+0.15, sw=Math.max((lo1-lo0)*kx,0.45)*1.3+0.15;
+    let cy=(la0+la1)/2,cx=(lo0+lo1)/2, mv=u==='maldivler', mn=mv?0.45:0.05, sp=Math.max(la1-la0,(lo1-lo0)*kx), pd=mv?0.15:Math.max(0.025,sp*0.22), sh=Math.max(la1-la0,mn)*1.3+pd, sw=Math.max((lo1-lo0)*kx,mn)*1.3+pd;
     const pw=pan.x1-pan.x0, ph=pan.y1-pan.y0;
     const S=Math.min(pw/sw, ph/sh); // px per derece
     const PX=([la,lo])=>[pan.x0+pw/2+(lo-cx)*kx*S, pan.y0+ph/2-(la-cy)*S];
@@ -92,14 +100,14 @@ window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota')
     el('stop',{offset:'0%','stop-color':'#0B1626','stop-opacity':.5},vg); el('stop',{offset:'100%','stop-color':'#0B1626','stop-opacity':0},vg);
     el('ellipse',{cx:pan.x0+pw/2,cy:pan.y0+ph/2,rx:pw*.66,ry:ph*.66,fill:`url(#${mid}v)`},svg);
     const G=el('g',{class:'hr-harita',mask:`url(#${mid})`},svg);
-    const D=decoded(); const vis=bb=>bb[1]>=vx0&&bb[0]<=vx1&&bb[3]>=vy0&&bb[2]<=vy1;
-    const pth=r=>'M'+r.map(([x,y])=>{const p=PX([y,x]);return p[0].toFixed(1)+','+p[1].toFixed(1)}).join('L')+'Z';
-    let rd='',cd=''; D.r.forEach(r=>{if(vis(r.bb)) rd+=pth(r)}); D.c.forEach(r=>{if(vis(r.bb)) cd+=pth(r)});
-    el('path',{d:rd,class:'hr-reef'},G); el('path',{d:cd,class:'hr-ada'},G);
+    const D=decoded(u); const vis=bb=>bb[1]>=vx0&&bb[0]<=vx1&&bb[3]>=vy0&&bb[2]<=vy1;
+    const pth=(r,z)=>'M'+r.map(([x,y])=>{const p=PX([y,x]);return p[0].toFixed(1)+','+p[1].toFixed(1)}).join('L')+(z?'Z':'');
+    let rd='',cd='',od='',bd=''; D.r.forEach(r=>{if(vis(r.bb)) rd+=pth(r,1)}); D.c.forEach(r=>{if(vis(r.bb)){ if(mv||r.kapali) cd+=pth(r,1); else od+=pth(r,0);} }); D.b.forEach(r=>{if(vis(r.bb)) bd+=pth(r,0)});
+    el('path',{d:rd,class:'hr-reef'},G); el('path',{d:cd,class:mv?'hr-ada':'hr-kara'},G); if(od) el('path',{d:od,class:'hr-kiyi'},G); if(bd) el('path',{d:bd,class:'hr-sinir'},G);
     // rota
     const P=pts.map(PX); const legs=[];
     for(let i=0;i<P.length-1;i++){ const p=P[i],q=P[i+1],tip=R.legs[i][0];
-      const k=tip==='tekne'?.12:.22, m=[(p[0]+q[0])/2,(p[1]+q[1])/2], c=[m[0]-(q[1]-p[1])*k, m[1]+(q[0]-p[0])*k];
+      const k=KAV[tip]||.2, m=[(p[0]+q[0])/2,(p[1]+q[1])/2], c=[m[0]-(q[1]-p[1])*k, m[1]+(q[0]-p[0])*k];
       const dd=`M${p[0]},${p[1]} Q${c[0]},${c[1]} ${q[0]},${q[1]}`;
       el('path',{d:dd,class:'hr-ghost'},svg); const l=el('path',{d:dd,class:'hr-line '+tip},svg);
       const L=l.getTotalLength(); l.style.strokeDasharray=L; l.style.strokeDashoffset=L; legs.push({tip,l,L}); }
@@ -113,29 +121,29 @@ window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota')
         else if(sag && p[0]-12-wmax<8){ [t,s2].forEach(x=>{if(x){x.setAttribute('x',12);x.setAttribute('text-anchor','start');}}); } }catch(e){}
       return g; };
     const sagMi=p=>p[0]>W*.62;
-    lab(P[0],'Malé','Velana Havalimanı','bas',sagMi(P[0]));
-    for(let i=1;i<P.length-1;i++) if(Math.hypot(P[i][0]-P[P.length-1][0],P[i][1]-P[P.length-1][1])>48) lab(P[i],R.legs[i-1][2][2].replace(' Havalimanı',''),'İç hat havalimanı','ara',sagMi(P[i]));
+    if(mv) lab(P[0],'Malé','Velana Havalimanı','bas',sagMi(P[0])); else lab(P[0],R.legs[0][1][2],'','bas',sagMi(P[0]));
+    for(let i=1;i<P.length-1;i++) if(Math.hypot(P[i][0]-P[P.length-1][0],P[i][1]-P[P.length-1][1])>48) lab(P[i],mv?R.legs[i-1][2][2].replace(' Havalimanı',''):R.legs[i-1][2][2],mv?'İç hat havalimanı':'','ara',sagMi(P[i]));
     const son=R.legs[R.legs.length-1][0];
-    const otelLab=lab(P[P.length-1],ad,(R.legs.length>1?R.legs.map(l=>ADI[l[0]].replace('ıyla','ı').replace('iyle','i')).join(' + '):ADI[son])+(R.sure?' · '+R.sure:''),'otel',sagMi(P[P.length-1]));
+    const otelLab=lab(P[P.length-1],ad||R.legs[R.legs.length-1][2][2],R.etiket?(R.etiket+(R.sure?' · '+R.sure:'')):(R.legs.length>1?R.legs.map(l=>ADI[l[0]].replace('ıyla','ı').replace('iyle','i')).join(' + '):ADI[son])+(R.sure?' · '+R.sure:''),'otel',sagMi(P[P.length-1]));
     const cr=el('text',{x:pan.x1-4,y:mob?pan.y0-8:pan.y1+18,'text-anchor':'end',class:'hr-kredi'},svg); cr.textContent='Harita © OpenStreetMap katkıcıları';
     const v=el('g',{class:'hr-arac'},svg);
     const sc0=Math.max(.7,Math.min(1,W/1400));
     return {legs,v,otelLab,sc0}; }
   function place(B,li,f){ const g=B.legs[li]; g.l.style.strokeDashoffset=g.L*(1-f); const s=g.L*f, p=g.l.getPointAtLength(s), q=g.l.getPointAtLength(Math.min(g.L,s+1)), o=g.l.getPointAtLength(Math.max(0,s-1));
-    const ang=Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI+90; const sc=B.sc0*(g.tip==='tekne'?.85:(.85+.25*Math.sin(Math.PI*f)));
+    const ang=Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI+90; const sc=B.sc0*(['tekne','arac','tren'].includes(g.tip)?.85:(.85+.25*Math.sin(Math.PI*f)));
     if(B.v.dataset.tip!==g.tip){B.v.innerHTML=IC[g.tip]||IC.ucak;B.v.dataset.tip=g.tip;}
     B.v.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${ang}) scale(${sc})`); }
   function run(){ cancelAnimationFrame(raf); const B=build(); if(!B) return;
     box.classList.add('on');
     if(red){ B.legs.forEach((g,i)=>place(B,i,1)); box.classList.add('var'); return; }
-    const DUR=B.legs.map(g=>g.tip==='tekne'?6000:5200); let li=0,t0=null,hold=0;
+    const DUR=B.legs.map(g=>g.tip==='tekne'?6000:(g.tip==='arac'||g.tip==='tren'?6500:5200)); let li=0,t0=null,hold=0;
     const step=ts=>{ if(!box.isConnected) return; if(t0===null) t0=ts+900;
       if(hold){ if(ts-hold>3200){ hold=0; li=0; t0=ts; B.legs.forEach(g=>g.l.style.strokeDashoffset=g.L); box.classList.remove('var'); } }
       else if(ts>=t0){ const f=Math.min(1,(ts-t0)/DUR[li]); const e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2; place(B,li,e);
         if(f>=1){ if(li<B.legs.length-1){li++;t0=ts;} else {hold=ts; box.classList.add('var');} } }
       raf=requestAnimationFrame(step); };
     raf=requestAnimationFrame(step); }
-  loadGeo().then(()=>{ if(box.isConnected) setTimeout(run,300); });
+  loadGeo(u).then(()=>{ R=u==='maldivler'?ROTA[h][0]:(GEOX[u].rota&&GEOX[u].rota[h]&&GEOX[u].rota[h][0]); if(!R){box.remove();return;} if(box.isConnected) setTimeout(run,300); }).catch(()=>box.remove());
   let rt; addEventListener('resize',()=>{ if(!box.isConnected) return; clearTimeout(rt); rt=setTimeout(run,250); });
 };
 })();
