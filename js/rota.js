@@ -107,13 +107,17 @@ window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota')
       if(cls==='otel'){ el('circle',{class:'hr-puls',r:7},g); el('circle',{class:'hr-pin',r:6},g);} else el('circle',{class:'hr-ara',r:cls==='bas'?5:4.5},g);
       const tx=sag?-12:12, an=sag?'end':'start';
       const t=el('text',{x:tx,y:sub?-2:4,'text-anchor':an,class:'t1'},g); t.textContent=txt;
-      if(sub){const s=el('text',{x:tx,y:13,'text-anchor':an,class:'t2'},g); s.textContent=sub;} return g; };
+      let s2=null; if(sub){s2=el('text',{x:tx,y:13,'text-anchor':an,class:'t2'},g); s2.textContent=sub;}
+      try{ const wmax=Math.max(t.getComputedTextLength(), s2?s2.getComputedTextLength():0);
+        if(!sag && p[0]+12+wmax>W-8){ [t,s2].forEach(x=>{if(x){x.setAttribute('x',-12);x.setAttribute('text-anchor','end');}}); }
+        else if(sag && p[0]-12-wmax<8){ [t,s2].forEach(x=>{if(x){x.setAttribute('x',12);x.setAttribute('text-anchor','start');}}); } }catch(e){}
+      return g; };
     const sagMi=p=>p[0]>W*.62;
     lab(P[0],'Malé','Velana Havalimanı','bas',sagMi(P[0]));
     for(let i=1;i<P.length-1;i++) if(Math.hypot(P[i][0]-P[P.length-1][0],P[i][1]-P[P.length-1][1])>48) lab(P[i],R.legs[i-1][2][2].replace(' Havalimanı',''),'İç hat havalimanı','ara',sagMi(P[i]));
     const son=R.legs[R.legs.length-1][0];
     const otelLab=lab(P[P.length-1],ad,(R.legs.length>1?R.legs.map(l=>ADI[l[0]].replace('ıyla','ı').replace('iyle','i')).join(' + '):ADI[son])+(R.sure?' · '+R.sure:''),'otel',sagMi(P[P.length-1]));
-    const cr=el('text',{x:pan.x1-4,y:pan.y1+18,'text-anchor':'end',class:'hr-kredi'},svg); cr.textContent='Harita © OpenStreetMap katkıcıları';
+    const cr=el('text',{x:pan.x1-4,y:mob?pan.y0-8:pan.y1+18,'text-anchor':'end',class:'hr-kredi'},svg); cr.textContent='Harita © OpenStreetMap katkıcıları';
     const v=el('g',{class:'hr-arac'},svg);
     const sc0=Math.max(.7,Math.min(1,W/1400));
     return {legs,v,otelLab,sc0}; }
