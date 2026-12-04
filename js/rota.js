@@ -67,7 +67,7 @@ const geoP={};
 window.GEOX=window.GEOX||{};
 function ulkeOf(h){ return (typeof HOTEL!=='undefined'&&HOTEL[h]&&HOTEL[h].ulke)||''; }
 function loadGeo(u){ if(u==='maldivler'?window.MVGEO:GEOX[u]) return Promise.resolve(); if(geoP[u]) return geoP[u];
-  geoP[u]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=u==='maldivler'?'js/mvharita.js':'js/harita/'+u+'.js?v=2';s.onload=res;s.onerror=rej;document.head.appendChild(s);}); return geoP[u]; }
+  geoP[u]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=u==='maldivler'?'js/mvharita.js?v=20261204':'js/harita/'+u+'.js?v=2';s.onload=res;s.onerror=rej;document.head.appendChild(s);}); return geoP[u]; }
 const DEC={};
 function decoded(u){ if(DEC[u]) return DEC[u]; const src=u==='maldivler'?MVGEO:GEOX[u];
   const dec=a=>{const o=[];let x=0,y=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];const X=x/1e4,Y=y/1e4;o.push([X,Y]);if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;}o.bb=[x0,x1,y0,y1];const f=o[0],l=o[o.length-1];o.kapali=o.length>2&&Math.abs(f[0]-l[0])<2e-4&&Math.abs(f[1]-l[1])<2e-4;return o};
