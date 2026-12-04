@@ -146,4 +146,32 @@ window.rotaHeroInit=function(root){ const box=root&&root.querySelector('.hrota')
   loadGeo(u).then(()=>{ R=u==='maldivler'?ROTA[h][0]:(GEOX[u].rota&&GEOX[u].rota[h]&&GEOX[u].rota[h][0]); if(!R){box.remove();return;} if(box.isConnected) setTimeout(run,300); }).catch(()=>box.remove());
   let rt; addEventListener('resize',()=>{ if(!box.isConnected) return; clearTimeout(rt); rt=setTimeout(run,250); });
 };
+
+/* Otel sayfasında aşağı kaydırdıkça arka planda gölgeli resort haritası */
+let bgScroll=null;
+window.haritaBgInit=function(root){
+  if(bgScroll){removeEventListener('scroll',bgScroll);bgScroll=null;}
+  const m=(location.hash||'').match(/^#otel-(.+)$/); if(!m||!root) return; const h=decodeURIComponent(m[1]);
+  const hero=root.querySelector('.hero'); if(!hero) return;
+  const lay=document.createElement('div'); lay.className='otelbg'; lay.setAttribute('aria-hidden','true'); root.prepend(lay);
+  const d=(typeof DOSYA!=='undefined')&&DOSYA[h+'|harita']; const src=d&&(d.src||(d.sayfalar&&d.sayfalar[0]));
+  if(src){ lay.classList.add('img'); lay.innerHTML=`<div class="ob-in" style="background-image:url('${src}')"></div>`; }
+  else {
+    const u=(window.ROTA&&ROTA[h])?'maldivler':ulkeOf(h); if(!HARITALI.has(u)) { lay.remove(); return; }
+    loadGeo(u).then(()=>{ if(!lay.isConnected) return; const R=u==='maldivler'?ROTA[h]:(GEOX[u].rota&&GEOX[u].rota[h]); if(!R) {lay.remove();return;}
+      const L=R[0].legs, H=L[L.length-1][2], D=decoded(u), W=1600, Hh=1000, kx=Math.cos(H[0]*Math.PI/180);
+      let span=u==='maldivler'?0.025:0.06, rd='', cd='', n=0;
+      for(let t=0;t<6&&n<3;t++,span*=2){ rd='';cd='';n=0; const S=W/(span*2*kx), x0=H[1]-span, x1=H[1]+span, y0=H[0]-span*Hh/W, y1=H[0]+span*Hh/W;
+        const vis=bb=>bb[1]>=x0&&bb[0]<=x1&&bb[3]>=y0&&bb[2]<=y1;
+        const pth=(r,z)=>'M'+r.map(([x,y])=>((x-H[1])*kx*S+W/2).toFixed(1)+','+((H[0]-y)*S+Hh/2).toFixed(1)).join('L')+(z?'Z':'');
+        D.r.forEach(r=>{if(vis(r.bb)){rd+=pth(r,1);n++}}); D.c.forEach(r=>{if(vis(r.bb)){cd+=pth(r,u==='maldivler'||r.kapali);n++}}); }
+      if(!n){lay.remove();return;}
+      lay.classList.add('svg'); lay.innerHTML=`<div class="ob-in"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="xMidYMid slice"><path d="${rd}" class="ob-r"/><path d="${cd}" class="ob-c"/><circle cx="${W/2}" cy="${Hh/2}" r="9" class="ob-p"/><circle cx="${W/2}" cy="${Hh/2}" r="26" class="ob-p2"/></svg></div>`; }).catch(()=>lay.remove());
+  }
+  bgScroll=()=>{ if(!lay.isConnected){removeEventListener('scroll',bgScroll);return;} const hb=hero.getBoundingClientRect().bottom, vh=innerHeight;
+    lay.classList.toggle('on', hb<vh*0.45);
+    const p=Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-vh)));
+    const inn=lay.firstElementChild; if(inn) inn.style.transform=`translate3d(${(-p*4).toFixed(2)}%,${(-p*8).toFixed(2)}%,0) scale(${(1.05+p*0.12).toFixed(3)})`; };
+  addEventListener('scroll',bgScroll,{passive:true}); bgScroll();
+};
 })();
