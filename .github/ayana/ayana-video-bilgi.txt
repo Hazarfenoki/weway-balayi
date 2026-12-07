@@ -1,0 +1,11 @@
+codec_type=video
+width=3840
+height=2160
+codec_type=audio
+duration=89.320000
+video bitrate: 8062k
+total 88888
+drwxr-xr-x 2 runner runner     4096 Dec  7 22:11 .
+drwxr-xr-x 4 runner runner     4096 Dec  7 22:01 ..
+-rw-r--r-- 1 runner runner   152760 Dec  7 22:11 ayana-villas-bali-film-fhd.jpg
+-rw-r--r-- 1 runner runner 90854964 Dec  7 22:11 ayana-villas-bali-film-fhd.mp4
