@@ -42,7 +42,7 @@ jobs:
       - name: Video (4K -> Full HD, 95 MB altı)
         run: |
           mkdir -p cikti/img/otel/video
-          gdown --fuzzy "https://drive.google.com/file/d/1-iZrq95xI6-AkkWlDi1ufzdqCxqJcDyL/view" -O tmp/avb4k.mp4
+          gdown "1-iZrq95xI6-AkkWlDi1ufzdqCxqJcDyL" -O tmp/avb4k.mp4
           ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of default=nw=1 tmp/avb4k.mp4 | tee cikti/ayana-video-bilgi.txt
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/avb4k.mp4)
           # Hedef: en fazla 10 Mbps, dosya en fazla ~90 MB (GitHub 100 MB sınırı)
