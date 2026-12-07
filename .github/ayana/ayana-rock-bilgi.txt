@@ -1,0 +1,31 @@
+Title:           TAPAS & DINNER MENU - ENG - 01-12-26 - 
+Creator:         Figma
+Producer:        Figma
+CreationDate:    Tue Dec  1 08:28:54 2026 UTC
+ModDate:         Tue Dec  1 08:28:54 2026 UTC
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       750 x 12438 pts
+Page rot:        0
+File size:       4978526 bytes
+Optimized:       no
+PDF version:     1.7
+ayv-m-rockbar-01.jpg
+ayv-m-rockbar-02.jpg
+ayv-m-rockbar-03.jpg
+ayv-m-rockbar-04.jpg
+ayv-m-rockbar-05.jpg
+ayv-m-rockbar-06.jpg
+ayv-m-rockbar-07.jpg
+ayv-m-rockbar-08.jpg
+ayv-m-rockbar-09.jpg
+ayv-m-rockbar-10.jpg
+ayv-m-rockbar-11.jpg
+ayv-m-rockbar-12.jpg
