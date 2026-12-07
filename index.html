@@ -2,6 +2,16 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<!-- Google tag (gtag.js) · Consent Mode v2 -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var c=null;try{c=localStorage.getItem('wwConsent');}catch(e){}
+var g=c==='granted'?'granted':'denied';
+gtag('consent','default',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g,wait_for_update:500});})();
+gtag('js',new Date());
+gtag('config','G-TMJ5FWZZDK');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TMJ5FWZZDK"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weway Balayı</title>
@@ -12252,4 +12262,22 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') $('#modal').cla
 </body>
 </html>
 
+<div id="wwCk" role="dialog" aria-label="Çerez tercihi" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#1c2430;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:18px 20px;font:14px/1.6 Montserrat,system-ui,sans-serif">
+<p style="margin:0 0 12px;text-align:justify">Sitemizi geliştirmek ve size uygun balayı önerilerini gösterebilmek için çerezler kullanıyoruz. Ziyaret istatistikleri (Google Analytics) ve reklam ölçümü (Google Ads) için onayınızı rica ederiz; dilediğiniz zaman tarayıcı ayarlarınızdan değiştirebilirsiniz.</p>
+<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button type="button" id="wwCkNo" style="padding:9px 16px;border-radius:999px;border:1px solid #c9a96a;background:#fff;color:#1c2430;font:600 13px Montserrat,system-ui,sans-serif;cursor:pointer">Reddet</button><button type="button" id="wwCkYes" style="padding:9px 18px;border-radius:999px;border:0;background:#c9a96a;color:#fff;font:600 13px Montserrat,system-ui,sans-serif;cursor:pointer">Kabul et</button></div></div>
+<script>
+(function(){
+var b=document.getElementById('wwCk'),c=null;try{c=localStorage.getItem('wwConsent');}catch(e){}
+function set(v){try{localStorage.setItem('wwConsent',v);}catch(e){}gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});b.style.display='none';}
+if(!c)b.style.display='block';
+document.getElementById('wwCkYes').onclick=function(){set('granted');};
+document.getElementById('wwCkNo').onclick=function(){set('denied');};
+function ctx(){var m=location.hash.match(/otel-([a-z0-9-]+)/);return m?m[1]:(location.hash.slice(1)||'anasayfa');}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var u=a.getAttribute('href')||'';
+if(u.indexOf('wa.me/')>-1)gtag('event','whatsapp_click',{sayfa:ctx(),link_url:'wa.me'});
+else if(u.indexOf('tel:')===0)gtag('event','phone_click',{sayfa:ctx()});
+else if(u.indexOf('mailto:')===0)gtag('event','email_click',{sayfa:ctx()});},true);
+var f=document.getElementById('mForm');if(f)f.addEventListener('submit',function(){gtag('event','generate_lead',{sayfa:ctx(),form:'musaitlik_fiyat'});});
+})();
+</script>
 </body></html>
