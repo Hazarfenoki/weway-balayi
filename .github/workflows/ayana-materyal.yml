@@ -1,0 +1,68 @@
+name: AYANA materyallerini indir (tek seferlik)
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ayana-materyal.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            .github
+          sparse-checkout-cone-mode: false
+
+      - name: Araçlar
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils ffmpeg
+          pip install -q gdown
+
+      - name: Menüler (PDF -> sayfa JPG)
+        run: |
+          mkdir -p cikti/img/otel/dosya/sayfa tmp
+          curl -fsSL -A "Mozilla/5.0" -o tmp/spa.pdf "https://cms-asset.ayana.com/AYANA_New_Spa_Menu_Ipad_English_f12a7245fa.pdf"
+          curl -fsSL -A "Mozilla/5.0" -o tmp/rock.pdf "https://cms-asset.ayana.com/TAPAS_and_DINNER_MENU_ENG_01_12_26_compress_601b0bf1b6.pdf"
+          pdftoppm -scale-to 1600 -jpeg -jpegopt quality=85 tmp/spa.pdf cikti/img/otel/dosya/sayfa/ayv-spa
+          pdftoppm -scale-to 1600 -jpeg -jpegopt quality=85 tmp/rock.pdf cikti/img/otel/dosya/sayfa/ayv-m-rock
+          ls cikti/img/otel/dosya/sayfa > cikti/ayana-sayfalar.txt
+          pdftotext -l 3 tmp/spa.pdf cikti/ayana-spa-ozet.txt || true
+          pdftotext -l 3 tmp/rock.pdf cikti/ayana-rock-ozet.txt || true
+
+      - name: Video (4K -> Full HD, 95 MB altı)
+        run: |
+          mkdir -p cikti/img/otel/video
+          gdown --fuzzy "https://drive.google.com/file/d/1-iZrq95xI6-AkkWlDi1ufzdqCxqJcDyL/view" -O tmp/avb4k.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of default=nw=1 tmp/avb4k.mp4 | tee cikti/ayana-video-bilgi.txt
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/avb4k.mp4)
+          # Hedef: en fazla 10 Mbps, dosya en fazla ~90 MB (GitHub 100 MB sınırı)
+          VB=$(python3 -c "d=float('$DUR'); print(int(min(10000, (90*8*1024)/d - 192)))")
+          echo "video bitrate: ${VB}k" | tee -a cikti/ayana-video-bilgi.txt
+          OUT=cikti/img/otel/video/ayana-villas-bali-film-fhd.mp4
+          ffmpeg -y -i tmp/avb4k.mp4 -vf "scale=1920:-2:flags=lanczos" -c:v libx264 -preset slow -b:v ${VB}k -maxrate $((VB*2))k -bufsize $((VB*2))k -pass 1 -an -f mp4 /dev/null
+          ffmpeg -y -i tmp/avb4k.mp4 -vf "scale=1920:-2:flags=lanczos" -c:v libx264 -preset slow -b:v ${VB}k -maxrate $((VB*2))k -bufsize $((VB*2))k -pass 2 -c:a aac -b:a 192k -movflags +faststart "$OUT"
+          ffmpeg -y -ss 8 -i "$OUT" -frames:v 1 -vf "scale=1600:-2" -q:v 3 cikti/img/otel/video/ayana-villas-bali-film-fhd.jpg
+          ls -la cikti/img/otel/video | tee -a cikti/ayana-video-bilgi.txt
+
+      - name: Depoya ekle
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git sparse-checkout add '/img/otel/dosya/sayfa/ayv-spa-*' '/img/otel/dosya/sayfa/ayv-m-rock-*' '/img/otel/video/ayana-villas-bali-film-fhd.*'
+          mkdir -p img/otel/dosya/sayfa img/otel/video
+          cp -r cikti/img/. img/
+          mkdir -p .github/ayana && cp cikti/*.txt .github/ayana/
+          git add img/otel/dosya/sayfa/ayv-spa-* img/otel/dosya/sayfa/ayv-m-rock-* img/otel/video/ayana-villas-bali-film-fhd.* .github/ayana
+          git commit -m "AYANA: spa menüsü, Rock Bar menüsü ve Full HD resmi film (otelden 7 Ara 2026)"
+          git pull --rebase origin main
+          git push origin HEAD:main
