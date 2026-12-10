@@ -1,0 +1,29 @@
+# Weway Balayı — weway.com.tr
+# Eski WordPress sitesinden kalan adresleri yeni sayfalara kalıcı olarak (301) yönlendirir.
+# Google Search Console "Bulunamadı (404)" ve "Soft 404" uyarıları için (Aralık 2026).
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# HTTPS ve www olmadan tek adres
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://weway.com.tr/$1 [R=301,L]
+
+# Eski otel alt sayfaları -> yeni otel sayfaları
+RewriteRule ^jade_mountain(_[a-z_]*)?/?$ /otel/jade-mountain/ [R=301,L,NC]
+RewriteRule ^turks_caicos_amanyara(_[a-z_]*)?/?$ /otel/amanyara/ [R=301,L,NC]
+RewriteRule ^the-st-regis-borabora(_[a-z_]*)?/?$ /otel/the-st-regis-bora-bora-resort/ [R=301,L,NC]
+RewriteRule ^baros_maldives(_[a-z_]*)?/?$ /otel/baros-maldives/ [R=301,L,NC]
+RewriteRule ^st_regis_maldives(_[a-z_]*)?/?$ /otel/the-st-regis-maldives-vommuli-resort/ [R=301,L,NC]
+
+# Eski WordPress kullanıcı ve yönetim sayfaları -> ana sayfa
+RewriteRule ^(user|wp-admin|wp-login\.php)(/.*)?$ / [R=301,L,NC]
+
+# Eski WordPress dosyaları artık yok: 410 (kalıcı olarak kaldırıldı)
+RewriteRule ^wp-content/ - [G,L,NC]
+RewriteRule ^wp-includes/ - [G,L,NC]
+</IfModule>
