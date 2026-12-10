@@ -1,0 +1,38 @@
+name: Senkron kaydını onar (elle çalıştırılır)
+
+on:
+  workflow_dispatch:
+    inputs:
+      son_yayin:
+        description: "Sunucuya en son eksiksiz gönderilen commit"
+        required: true
+
+concurrency:
+  group: yayin
+  cancel-in-progress: false
+
+jobs:
+  onar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disk alanı aç
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
+          df -h /
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - name: Sunucuda olmayan dosyaları bul
+        run: |
+          git diff --name-only ${{ github.event.inputs.son_yayin }} HEAD > /tmp/gonderilecek.txt
+          wc -l /tmp/gonderilecek.txt
+      - name: Kaydı oluştur
+        run: python3 .github/scripts/durum_olustur.py /tmp/gonderilecek.txt /tmp/.ftp-deploy-sync-state.json
+      - name: Kaydı sunucuya yükle
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          curl --fail --ssl-reqd -sS -T /tmp/.ftp-deploy-sync-state.json "ftp://${FTP_SERVER}/.ftp-deploy-sync-state.json" --user "${FTP_USERNAME}:${FTP_PASSWORD}"
+          echo "Kayıt yüklendi"

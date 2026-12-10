@@ -5,6 +5,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Aynı anda iki yayın çalışırsa sunucudaki senkron kaydı bozulabiliyor; sıraya al.
+concurrency:
+  group: yayin
+  cancel-in-progress: false
+
 jobs:
   yayinla:
     runs-on: ubuntu-latest
