@@ -9,6 +9,11 @@ jobs:
   yayinla:
     runs-on: ubuntu-latest
     steps:
+      - name: Disk alanı aç (site büyük, sunucu diski yetmiyor)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
+          sudo docker image prune --all --force || true
+          df -h /
       - uses: actions/checkout@v4
       - name: FTP ile sunucuya gönder (yalnızca değişen dosyalar)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
