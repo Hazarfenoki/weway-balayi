@@ -202,6 +202,7 @@ for d in DEST:
     hk = [k for k in H if H[k]['ulke'] == i and has_page(k)]
     path = dest_url(i)
     title = f'{ad} Balayı 2027 · Oteller, Vize, En İyi Zaman | Weway Balayı'
+    if len(title) > 68: title = f'{ad} Balayı 2027 · Oteller, Vize, En İyi Zaman | Weway'
     desc = cut(f'{ad} balayı rehberi: {c.get("lead", "")} {len(hk)} seçkin otel, oda tipleri ve balayı ikramları.', 158)
     first_img = thumb(hk[0]) if hk else ''
     b = [crumb_html([('Weway Balayı', '/'), ('Destinasyonlar', '/balayi-destinasyonlari/'), (f'{ad} balayı', path)])]
@@ -328,8 +329,19 @@ urls.insert(0, ('/', '1.0'))
 
 # ---------- sitemap / robots ----------
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+import subprocess
+def lastmod(u):
+    # Sayfa dosyası çalışma ağacında değiştiyse bugün; değilse son commit tarihi (Google'a doğru tarih verilsin)
+    f = 'index.html' if u == '/' else u.strip('/') + '/index.html'
+    try:
+        if subprocess.run(['git', '-C', REPO, 'diff', '--quiet', 'HEAD', '--', f]).returncode != 0: return TODAY
+        if subprocess.run(['git', '-C', REPO, 'ls-files', '--error-unmatch', f], capture_output=True).returncode != 0: return TODAY
+        d = subprocess.run(['git', '-C', REPO, 'log', '-1', '--format=%cs', '--', f], capture_output=True, text=True).stdout.strip()
+        return d or TODAY
+    except Exception:
+        return TODAY
 for u, pr in urls:
-    sm.append(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>')
+    sm.append(f'<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod><priority>{pr}</priority></url>')
 sm.append('</urlset>')
 open(REPO + '/sitemap.xml', 'w', encoding='utf8').write('\n'.join(sm) + '\n')
 open(REPO + '/robots.txt', 'w', encoding='utf8').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
