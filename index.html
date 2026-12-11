@@ -7390,18 +7390,42 @@ DETAY('intercontinental-bora-bora-thalasso',{
 
 /* Seyşeller — detaylı otel sayfaları 1. grup (Kasım 2026). */
 DETAY('four-seasons-seychelles',{
-  konum:'Mahé · Petite Anse · havalimanından araçla ~35–40 dk',
-  kisa:'Petite Anse koyunun üzerindeki yamaca kurulu "ağaç ev" villaları ve her villada havuzuyla Mahé\'nin en romantik resortlarından.',
-  tanitim:['Four Seasons Resort Seychelles, Mahé\'nin güneybatısındaki Petite Anse koyunda, granit yamaca yerleşmiş villalardan oluşuyor. Havalimanından araçla yaklaşık 35–40 dakika.','Villaların hepsinde sonsuzluk havuzu ve açık hava yağmur duşu var. Yamacın en üstündeki Le Syel Spa, Mahé\'nin en güzel manzaralarından birine sahip.'],
-  facts:[['Konum','Mahé · Petite Anse'],['Transfer','Araçla · ~35–40 dk'],['Konaklama','67 villa ve rezidans'],['Spa','Le Syel Spa']],
+  transfer:['arac'],
+  odaBaslik:'Villalar, süitler ve rezidanslar',
+  konum:'Mahé · Baie Lazare, Petite Anse koyu · havalimanından araçla ~30 dk',
+  kisa:'Mahé\'nin güneybatısında, beyaz kumlu Petite Anse koyuna bakan granit yamaca "ağaç ev" gibi kurulmuş; tüm villaları sonsuzluk havuzlu, tepede açık hava spa\'sı olan Four Seasons resortu.',
+  tanitim:['Four Seasons Resort Seychelles, Mahé adasının güneybatı kıyısında, Baie Lazare bölgesindeki korunaklı Petite Anse koyunda yer alıyor; havalimanından araçla yaklaşık 30 dakika. Şubat 2009\'da açılan resort, yemyeşil yamaçtan beyaz kumlu plaja inen 67 villa ve rezidanstan oluşuyor.','Ahşap ve taşın bolca kullanıldığı Kreol mimarisindeki villalar ağaçların arasında, yamaca asılı ağaç evler gibi duruyor. Her villada sonsuzluk havuzu, güverte, açık hava yağmur duşu ve gündüz yataklı açık hava okuma köşkü bulunuyor; iç mimari Hirsch Bedner Associates imzalı, duvarlarda Seyşeller\'in önde gelen sanatçılarının eserleri var.','Balayı çiftleri için en romantik seçenek Serenity Villa: tek yatak odalı, yalnızca iki kişilik, cangılın içinde ve koy manzaralı, resortun en mahrem villalarından. Resortun en tepesindeki Le Syel Spa\'nın açık hava bakım köşkleri Petite Anse\'ye yukarıdan bakıyor.'],
+  facts:[['Konum','Mahé · Petite Anse koyu'],['Transfer','Araçla · ~30 dk'],['Açılış','2009'],['Konaklama','67 villa ve rezidans · hepsi havuzlu'],['Villa büyüklüğü','186–205 m²'],['Restoran ve bar','5 restoran · 2 bar'],['Spa','Le Syel Spa · 8 bakım odası · tepe noktasında'],['Havuz','28 m kulvar havuzu · çocuk havuzu']],
   odalar:[
-    ODA('Garden View Villa','Bahçe · havuzlu','2 yetişkin + 1 çocuk',186,['Plaja yakın','Özel dalma havuzu','Açık hava duşu']),
-    ODA('Ocean View Villa','Okyanus manzaralı · havuzlu','2 yetişkin + 1 çocuk',186,['Kısmi okyanus manzarası','Özel havuz']),
-    ODA('Serenity Villa','Romantik · havuzlu','2 kişi',null,['Romantizm için tasarlandı','En mahrem villalardan','Koy manzarası']),
-    ODA('Hilltop Ocean View Villa','Tepe · havuzlu','2 yetişkin + 1 çocuk',186,['Petite Anse\'nin panoramik manzarası','Özel havuz']),
-    ODA('Two-Bedroom Ocean View Suite','Süit · 2 yatak odası','6 yetişkin + 4 çocuk',524,['Sonsuzluk havuzu ve jakuzi','Geniş ahşap teras'])
+    ODA('Serenity Villa','Villa · romantik, tek yatak odalı','2 yetişkin + 1 çocuk',186,['186 m²; romantizm için tasarlanmış, resortun en mahrem villalarından','Cangıl yeşilliğiyle çevrili, Petite Anse koyu manzaralı','Tek king yatak','Özel dalma havuzu, gömme küvet, açık hava yağmur duşu','Gündüz yataklı açık hava köşkü']),
+    ODA('Garden-View Villa','Villa · bahçe manzaralı','3 yetişkin ya da 2 yetişkin + 1 çocuk',186,['186 m²','Tropik bahçe manzarası','King ya da 2 queen yatak','Özel dalma havuzu ve gömme küvet']),
+    ODA('Ocean-View Villa','Villa · okyanus manzaralı','3 yetişkin ya da 2 yetişkin + 2 çocuk',186,['186 m²','Okyanus manzarası','King ya da 2 queen yatak','Özel dalma havuzu ve gömme küvet']),
+    ODA('Hilltop Ocean-View Villa','Villa · tepede, okyanus manzaralı','3 yetişkin ya da 2 yetişkin + 2 çocuk',186,['186 m²; yamacın yukarısında','Petite Anse\'nin panoramik manzarası','Derin gömme küvet ve villayı saran dalma havuzu','King ya da 2 queen yatak']),
+    ODA('Premier Garden-View Villa','Villa · geniş, bahçe manzaralı','4 yetişkin ya da 2 yetişkin + 4 çocuk',205,['205 m²','Bahçe manzarası','King yatak ve çekyat','Özel dalma havuzu']),
+    ODA('Premier Ocean-View Villa','Villa · geniş, okyanus manzaralı','4 yetişkin ya da 2 yetişkin + 4 çocuk',205,['205 m²','Okyanus manzarası','King yatak ve çekyat','Özel dalma havuzu']),
+    ODA('Two-Bedroom Ocean-View Suite','Süit · 2 yatak odalı','4 kişi (en fazla 3 çocuk)',524,['524 m²; iki ayrı köşkte iki yatak odası','Köşkleri birleştiren özel havuz ve güverte','Dış güvertede sonsuzluk havuzu']),
+    ODA('Two-Bedroom Hilltop Ocean-View Suite','Süit · tepede, 2 yatak odalı','4 kişi (en fazla 3 çocuk)',542,['542 m²','Tepeden okyanus manzarası','Sonsuzluk havuzu']),
+    ODA('Three-Bedroom Presidential Suite','Süit · 3 yatak odalı','9 kişi',1108,['1.108 m²','Sonsuzluk havuzlu dış güverte']),
+    ODA('Three-Bedroom Royal Suite','Süit · 3 köşk, plaja doğrudan erişim','9 kişi',1396,['1.396 m²; plaja doğrudan özel erişimi olan iki süitten biri','Üç köşk; yemek ve oturma alanları','Özel spor salonu, çalışma odası','Sonsuzluk havuzu ve Petite Anse\'ye bakan jakuzi']),
+    ODA('Residence Villa (3–8 yatak odalı)','Özel rezidans · tepede','6–20 kişi',null,['1.050–2.500 m²; yamacın yukarısında, panoramik okyanus manzaralı','Tam donanımlı mutfak, rezidans görevlisi ve ekibi','Sonsuzluk havuzu','Aile ya da arkadaş gruplarıyla balayı için'])
   ],
-  yemek:[['Koi','Japon mutfağı; suşi ve tempura, yalnızca akşam.'],['Kannel','Havuz başında günün balığı ve ızgara.'],['Zez','Pan-Asya mutfağı.']]
+  spa:{baslik:'Le Syel Spa', alt:'Resortun en yüksek noktasında, Petite Anse ve Mahé manzaralı; spa 08:00–21:00, spor salonu 7/24.',
+    metin:['Le Syel Spa resortun tepe noktasında, Petite Anse koyuna ve Mahé adasına yukarıdan bakıyor. Bakımlar beş ayrı köşke yayılmış açık hava spa süitlerinde yapılıyor; toplam 8 bakım odası var. Ürünlerde MyBlend, Belliche ve Temple Spa kullanılıyor.','Çiftlere özel bakımların yanında villada banyo ritüelleri, tepedeki yoga köşkünde ya da spa\'nın çatısında kişiye özel yoga, her ay dolunayda çatıda yoga ve gün doğumu ya da gün batımında zirveye 30 dakikalık "dağ meditasyonu" yürüyüşü yapılabiliyor. Haftada üç gün ücretsiz Ayurveda danışmanlığı veriliyor (24 saat önceden haber vermek gerekiyor).'],
+    liste:[['Le Syel Rituals','İmza ritüeller'],['The Height of Massage','Masaj seçkisi'],['Botanical Body Treatments','Bitkisel vücut bakımları'],['Facial Radiance','Yüz bakımları'],['In-Villa Bath Rituals','Villada banyo ritüeli'],['Dolunay yogası','Her ay · çatıda 19:00–20:00'],['Dağ meditasyonu','Zirveye 30 dk yürüyüş · yalnızca yetişkinler'],['Spor salonu','7/24 · kişisel antrenör']]},
+  aktivite:{baslik:'Petite Anse\'nin resifi, sörf ve ada turları', alt:'Koyun sakin suları şnorkel, kano ve SUP için ideal.',
+    metin:['Resortun deniz biyologları Coral Cabana\'da; Petite Anse\'deki mercan resifinde şnorkel turlarına çıkarıyor ve resif yenileme çalışmalarını anlatıyorlar. Su sporları köşkünde kano, SUP ve şnorkel ekipmanı var; Tropicsurf eğitmenleriyle her seviyeye sörf dersi alınabiliyor.','Kardeş resort Four Seasons Desroches Island\'a özel uçakla günübirlik gezi (rehber, şnorkel, dev Aldabra kaplumbağaları, plajda Kreol barbekü) ve helikopterle La Digue adası turu düzenlenebiliyor. İki resort birlikte konaklandığında bir gece ücretsiz veren "Twice the Paradise" teklifi Mahé + Desroches balayı için ideal.'],
+    liste:[['Şnorkel ve mercan resifi','Deniz biyoloğu eşliğinde'],['Sörf','Tropicsurf eğitmenleri'],['Kano ve SUP','Su sporları köşkü'],['Desroches günübirlik','Özel uçakla'],['La Digue','Helikopterle tur'],['Kreol yemek kursu','Özel ders'],['Galeri turu','Michael Adams, Tom Bowers, Nigel Henri']]},
+  yemek:[
+    ['ZEZ','Okyanusa bakan yamaçta Asya izakaya; kahvaltı ve akşam paylaşımlı yaratıcı menü. Pazartesi akşamları Asya sokak lezzetleri gecesi (19:00–22:00).'],
+    ['Kannel','Havuz başında Akdeniz ve Kreol mutfağı; öğlen salata, ceviche ve hafif tabaklar, akşam et, makarna ve deniz ürünleri. Çarşamba akşamları Kreol gecesi "Sware Kreol" (19:00–22:00).'],
+    ['Koi','Petite Anse tepelerine bakan samimi şef tezgâhında Japon mutfağı: suşi, tempura, roll; omakase menüsü.'],
+    ['Il Forno','Doğrudan plajda, açık mutfak ve fırınıyla İtalyan: Napoli pizzası, vincisgrassi, fırında karides.'],
+    ['Steak Shack','Petite Anse kumunun üzerinde ada ızgarası; Josper kömür fırınında et, deniz ürünleri ve sebze.'],
+    ['ZEZ Bar','Akşamları el yapımı kokteyller ve tandır fırınından Hint lezzetleri.'],
+    ['Kannel Bar','Havuz başında yarı açık, rahat bar; sağlıklı bowl\'lar ve kokteyller.'],
+    ['Özel deneyimler','Plajda iki kişilik gün batımı yemeği, özel barbekü, Kreol "Griyaz" barbekü, havuzda yüzen kahvaltı, kokteyl ve Kreol yemek dersleri; 24 saat villa servisi.']
+  ],
+  not:'Villa ve süit büyüklükleri, kapasiteleri, restoran ve spa bilgileri otelin resmi sitesinden ve basın bilgi dosyasından alınmıştır (Aralık 2026); sezona göre değişebilir. Fiyat ve balayı ayrıcalıkları için bizimle iletişime geçin.'
 });
 DETAY('constance-lemuria',{
   transfer:['praslin'],
