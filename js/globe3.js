@@ -153,6 +153,7 @@ const istTime=()=>{const t=new Date(Date.now()+3*36e5);return `İstanbul ${Strin
 
 // ---------- durum ----------
 let introSpin=0, introWait=false;
+let HL=new Set();
 let rx=-0.25, ry=-1.9, vx=0, vy=0, auto=true, lastUser=0, anim=null, hoverM=null, focusM=null, flying=false, focusSrc=null, overCard=false;
 const pointer={x:-999,y:-999};
 function targetFor(lat,lon){const v=ll2v(lat,lon);const ry=Math.atan2(-v.x,v.z);const zp=-v.x*Math.sin(ry)+v.z*Math.cos(ry);return {rx:Math.atan2(v.y,zp),ry};}
@@ -219,7 +220,12 @@ function reset(){flying=false;anim=null;comet.visible=false;plane.visible=false;
 function preview(id){const m=markers.find(x=>x.d.id===id);if(!m||flying)return;setFocus(m,'pick');showCard(null);rotateTo(m.d.lat,m.d.lon,1100,()=>{if(focusM===m&&!flying)showCard(m);});lastUser=performance.now();}
 function pick(id){const m=markers.find(x=>x.d.id===id);if(!m||flying)return;if(focusM===m&&focusSrc==='pick'&&cardM===m&&card.classList.contains('on')){fly(id);return;}preview(id);}
 function clearPreview(){if(!flying){setFocus(null);showCard(null);lastUser=performance.now();}}
-window.G3={flyTo:fly,reset,preview,clearPreview,pick};
+function highlight(ids){HL=new Set(ids||[]);if(flying||!HL.size)return;const sel=markers.filter(m=>HL.has(m.d.id));if(!sel.length)return;
+  const v=new THREE.Vector3();sel.forEach(m=>v.add(ll2v(m.d.lat,m.d.lon)));if(v.length()<1e-3)v.copy(ll2v(sel[0].d.lat,sel[0].d.lon));v.normalize();
+  const lat=Math.asin(Math.max(-1,Math.min(1,v.y)))/D2R;let best=sel[0],bd=-2;sel.forEach(m=>{const d=ll2v(m.d.lat,m.d.lon).dot(v);if(d>bd){bd=d;best=m;}});
+  setFocus(null);showCard(null);rotateTo(Math.max(-35,Math.min(35,lat)),best.d.lon,1300);lastUser=performance.now();}
+window.G3={flyTo:fly,reset,preview,clearPreview,pick,highlight};
+if(window.mevsimHazir) window.mevsimHazir();
 
 // ---------- yerleşim: başlık ile arama kutusu arasına sığdır ----------
 const TH=Math.tan(16*D2R);
@@ -259,11 +265,11 @@ function frame(){
   globe.updateMatrixWorld();
   let best=null,bd=22;
   for(const m of markers){
-    const s=screenOf(m.pos);const vis=s.f>0.18;const pulse=0.5+0.5*Math.sin(time*2.2+m.phase);const on=(m===hoverM||m===focusM);
-    m.sp.scale.setScalar((on?0.1:0.055)+pulse*0.012);m.sp.material.opacity=vis?1:0;
+    const s=screenOf(m.pos);const vis=s.f>0.18;const pulse=0.5+0.5*Math.sin(time*2.2+m.phase);const hl=HL.has(m.d.id);const on=(m===hoverM||m===focusM);
+    m.sp.scale.setScalar((on?0.1:hl?0.085:0.055)+pulse*(hl?0.02:0.012));m.sp.material.opacity=vis?(HL.size&&!hl&&!on?0.35:1):0;
     const ph=(time*0.6+m.phase*0.1)%1;m.ring.scale.setScalar(1+ph*2.2);m.ring.material.opacity=vis?0.55*(1-ph):0;
     m.s=s;if(vis&&!flying){const dd=Math.hypot(s.x-pointer.x,s.y-pointer.y);if(dd<bd){bd=dd;best=m;}}
-    m.lbl.style.left=s.x+'px';m.lbl.style.top=s.y+'px';m.lbl.style.opacity=(vis&&!flying&&(on||camDist<camBase*0.8))?1:0;
+    m.lbl.style.left=s.x+'px';m.lbl.style.top=s.y+'px';m.lbl.style.opacity=(vis&&!flying&&(on||hl||camDist<camBase*0.8))?1:0;
   }
   const si=screenOf(istPos);istLbl.style.left=si.x+'px';istLbl.style.top=si.y+'px';istLbl.style.opacity=(si.f>0.2&&!flying)?0.85:0;
   if((time*10|0)%10===0)istLbl.textContent=istTime();
