@@ -269,7 +269,7 @@ function frame(){
     m.sp.scale.setScalar((on?0.1:hl?0.085:0.055)+pulse*(hl?0.02:0.012));m.sp.material.opacity=vis?(HL.size&&!hl&&!on?0.35:1):0;
     const ph=(time*0.6+m.phase*0.1)%1;m.ring.scale.setScalar(1+ph*2.2);m.ring.material.opacity=vis?0.55*(1-ph):0;
     m.s=s;if(vis&&!flying){const dd=Math.hypot(s.x-pointer.x,s.y-pointer.y);if(dd<bd){bd=dd;best=m;}}
-    m.lbl.style.left=s.x+'px';m.lbl.style.top=s.y+'px';m.lbl.style.opacity=(vis&&!flying&&(on||hl||camDist<camBase*0.8))?1:0;
+    m.lbl.style.left=s.x+'px';m.lbl.style.top=s.y+'px';m.lbl.style.opacity=(vis&&!flying&&(on||(hl&&!mobile)||camDist<camBase*0.8))?1:0;
   }
   const si=screenOf(istPos);istLbl.style.left=si.x+'px';istLbl.style.top=si.y+'px';istLbl.style.opacity=(si.f>0.2&&!flying)?0.85:0;
   if((time*10|0)%10===0)istLbl.textContent=istTime();
