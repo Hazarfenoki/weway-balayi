@@ -24,7 +24,7 @@ gtag('config','G-TMJ5FWZZDK');
 <script src="js/d3.min.js"></script>
 <script src="js/topojson-client.min.js"></script>
 <script src="js/rota.js?v=20261204c"></script>
-<script type="module" src="js/globe3.js?v=20261217b"></script>
+<script type="module" src="js/globe3.js?v=20261128a"></script>
 <style>
 /* Otel sayfası: gölgeli resort haritası arka planı */
 .otelbg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease;overflow:hidden}
@@ -143,28 +143,6 @@ footer .brand img{height:48px}@media(max-width:600px){.brand img{height:44px}}
 .chips{position:relative;width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;transition:opacity .6s}
 .chips button{border:1px solid rgba(233,220,198,.28);background:rgba(11,22,38,.35);color:#DCE3EC;border-radius:999px;padding:7px 14px;font-size:13px}
 .chips button:hover{border-color:var(--gold2);color:var(--ivory)}
-.ayserit{display:flex;width:max-content;margin-left:50%;transform:translateX(-50%);flex-wrap:nowrap;justify-content:center;gap:4px;margin-top:16px;padding:5px;border-radius:999px;background:rgba(11,22,38,.55);border:1px solid rgba(201,164,106,.32);pointer-events:auto;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.ayserit button{border:0;border-radius:999px;padding:8px 12px;min-width:50px;font:600 13px var(--sans);color:#DCE3EC;background:transparent;cursor:pointer}
-.ayserit button:hover{color:var(--ivory);background:rgba(250,246,239,.08)}
-.ayserit button[aria-pressed="true"]{background:var(--gold);color:var(--night)}
-.mevsim-sol,.mevsim-sag{position:absolute;top:50%;transform:translateY(-38%);width:min(300px,22vw);z-index:5;border-radius:20px;padding:22px;box-sizing:border-box;transition:opacity .6s}
-.mevsim-sol{left:max(24px,4vw);background:rgba(19,36,58,.78);border:1px solid rgba(201,164,106,.35);color:var(--ivory);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.mevsim-sag{right:max(24px,4vw);background:var(--ivory);color:var(--ink)}
-.ms-ust,.ms-ust2{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
-.ms-ust2{color:#8A6A35}
-.mevsim-sol h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:6px 0 14px}
-.mevsim-sol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
-.mevsim-sol li button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:12px;padding:10px 14px;background:rgba(250,246,239,.07);color:var(--ivory);font:500 14px var(--sans);cursor:pointer;text-align:left}
-.mevsim-sol li button:hover{background:rgba(201,164,106,.22)}
-.mevsim-sol li button svg{color:var(--gold2);flex:none}
-.mevsim-sag p{font-size:14px;line-height:1.6;margin:10px 0 0;text-align:left}
-.ms-not{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.ms-btn{display:block;margin-top:10px;text-align:center;background:var(--gold);color:var(--night);text-decoration:none;font-weight:600;font-size:14px;padding:12px 0;border-radius:999px}
-.ms-btn:hover{background:var(--gold2)}
-@media (max-width:1180px){.mevsim-sol,.mevsim-sag{display:none}}
-@media (max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 4px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}.hero-center p{font-size:13px;line-height:1.45}.hero-center h1{margin-bottom:4px}}
-@media (max-width:760px){.ayserit{width:auto;max-width:100%;margin-left:0;transform:none;flex-wrap:wrap;border-radius:20px;gap:2px;padding:4px}.ayserit button{min-width:0;padding:7px 9px;font-size:12px}}
-body.kapida #mevsimSol,body.kapida #mevsimSag{opacity:0!important;pointer-events:none!important}
 .fly-label{position:absolute;left:50%;top:14vh;transform:translateX(-50%);color:var(--gold2);font-family:var(--serif);font-size:24px;opacity:0;transition:opacity .4s;z-index:6;pointer-events:none}
 .fade{position:fixed;inset:0;background:var(--ivory);opacity:0;pointer-events:none;z-index:30;transition:opacity .45s}
 .fade.on{opacity:1}
@@ -527,9 +505,8 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
     </div>
   </div>
   <div class="hero-center" id="heroCenter">
-    <h1>Balayınız ne zaman?</h1>
-    <p>Ayı seçin, o ay için en uygun rotalar dünyada parlasın; ya da <span id="rotaSay">17</span> rotadan birini yazın.</p>
-    <div class="ayserit" id="aySerit" role="group" aria-label="Ay seçimi"></div>
+    <h1>Balayınız nereye?</h1>
+    <p>Dünyanın en romantik <span id="rotaSay">17</span> rotasından birini yazın, sizi oraya götürelim.</p>
 
   </div>
   <div class="hero-bottom" id="heroBottom">
@@ -544,17 +521,6 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
     <div class="chips" id="chips" aria-label="Destinasyonlar"></div>
   </div>
   <div class="fly-label" id="flyLabel"></div>
-  <aside class="mevsim-sol" id="mevsimSol" aria-live="polite">
-    <div class="ms-ust" id="msUst"></div>
-    <h2 id="msBaslik"></h2>
-    <ul id="msListe"></ul>
-  </aside>
-  <aside class="mevsim-sag" id="mevsimSag">
-    <div class="ms-ust2">Neden bu ay?</div>
-    <p>Her rota için yağış, deniz suyu sıcaklığı ve sezon fiyatlarını değerlendiriyoruz. Liste, o ay en keyifli balayı rotalarını gösterir.</p>
-    <div class="ms-not">Düğün tarihiniz belli mi?</div>
-    <a class="ms-btn" href="https://instagram.com/wewaybalayi" target="_blank" rel="noopener">Tarihime göre öner</a>
-  </aside>
   <script>/* giriş animasyonu öncesi başlık ve arama gizli; dünya yüklenemezse 4 sn sonra yine görünür */
   (function(){ if(location.hash.slice(1)) return; var hc=document.getElementById('heroCenter'), hb=document.getElementById('heroBottom'); if(!hc||!hb) return;
     hc.style.opacity=0; hb.style.opacity=0; setTimeout(function(){ if(!window.G3){ hc.style.opacity=''; hb.style.opacity=''; } }, 4000); })();</script>
@@ -12540,40 +12506,6 @@ input.addEventListener('keydown', e => {
 });
 sugg.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if(b) flyTo(b.dataset.id); });
 $('#searchForm').addEventListener('submit', e => { e.preventDefault(); const m = match(input.value); if(m.length) flyTo(m[Math.max(act,0)].id); else renderSugg(); });
-/* mevsim çarkı: ay seçimi, öneri listesi ve dünyada parlayan rotalar */
-(function(){
-  const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-  const PLAN=[
-    ['maldivler','dubai','phuket','langkawi','st-barts','meksika','zanzibar-safari'],
-    ['maldivler','dubai','koh-samui','phuket','langkawi','saint-lucia','zanzibar-safari'],
-    ['maldivler','koh-samui','phuket','dubai','st-barts','turks-caicos','meksika'],
-    ['maldivler','seyseller','koh-samui','japonya','mauritius','turks-caicos','bali'],
-    ['bali','seyseller','mauritius','japonya','santorini','mykonos','bora-bora'],
-    ['bali','bora-bora','fiji','mauritius','santorini','mykonos','zanzibar-safari'],
-    ['bali','bora-bora','fiji','zanzibar-safari','seyseller','santorini','mykonos'],
-    ['bali','bora-bora','fiji','zanzibar-safari','seyseller','mauritius','santorini'],
-    ['bali','bora-bora','fiji','zanzibar-safari','santorini','mykonos','seyseller'],
-    ['bali','seyseller','mauritius','fiji','japonya','hawaii','santorini'],
-    ['maldivler','mauritius','seyseller','dubai','hawaii','meksika','japonya'],
-    ['maldivler','mauritius','dubai','st-barts','saint-lucia','meksika','turks-caicos']];
-  const serit=$('#aySerit'); if(!serit) return;
-  let ay=new Date().getMonth();
-  serit.innerHTML=AY.map((a,i)=>`<button type="button" data-ay="${i}" aria-label="${a}" aria-pressed="false">${a.slice(0,3)}</button>`).join('');
-  const ok='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-  function sec(i,dondur){
-    ay=i; const ids=PLAN[i].filter(id=>byId(id));
-    serit.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.ay===i?'true':'false'));
-    $('#msUst').textContent=AY[i]+' · '+ids.length+' rota';
-    $('#msBaslik').textContent=AY[i]+' için öneriler';
-    $('#msListe').innerHTML=ids.map(id=>`<li><button type="button" data-id="${id}"><span>${esc(byId(id).ad)}</span>${ok}</button></li>`).join('');
-    if(window.G3&&window.G3.highlight&&dondur) window.G3.highlight(ids);
-  }
-  serit.addEventListener('click',e=>{const b=e.target.closest('button');if(b) sec(+b.dataset.ay,true);});
-  $('#msListe').addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return; if(window.G3&&window.G3.pick&&$('#home').classList.contains('on')) window.G3.pick(b.dataset.id); else flyTo(b.dataset.id);});
-  sec(ay,false);
-  window.mevsimHazir=function(){ if(window.G3&&window.G3.highlight) window.G3.highlight(PLAN[ay].filter(id=>byId(id))); };
-  if(window.G3&&window.G3.highlight) window.mevsimHazir();
-})();
 $('#chips').innerHTML = DEST.map(d=>`<button type="button" data-id="${d.id}">${esc(d.ad)}</button>`).join('');
 $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; if(window.G3 && window.G3.pick && $('#home').classList.contains('on')) window.G3.pick(b.dataset.id); else flyTo(b.dataset.id); });
 
