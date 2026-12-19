@@ -9702,18 +9702,48 @@ DETAY('samaraya-wellness-resort',{
   yemek:[['Resort restoranı','Kahvaltı ve gün boyu servis.'],['Kafe','Kahve ve hafif atıştırmalıklar.']]
 });
 DETAY('banyan-tree-samui',{
-  konum:'Lamai · güneydoğu kıyısı, özel koy · havalimanına ~30 dk',
-  kisa:'Lamai\'de özel bir koya bakan yamaçta, tamamı sonsuzluk havuzlu 88 villa; Michelin 2 Anahtar sahibi, bölgenin en büyük hidroterapi spasıyla.',
-  tanitim:['Banyan Tree Samui, adanın güneydoğusunda, Lamai\'deki özel bir koyun üzerindeki tepeye kurulu. Geleneksel Tay mimarisinden ilham alan sivri çatılı villalar ormanın içinde, farklı yüksekliklerde dağılıyor.','88 villanın tamamında yaklaşık 35 m²\'lik özel sonsuzluk havuzu var; çoğu Lamai Koyu\'na bakıyor. Banyan Tree Spa\'nın imza hidroterapi alanı The Rainforest, çiftlerin en sevdiği deneyimlerden biri. 2024\'te Michelin Rehberi\'nden 2 Anahtar aldı.'],
-  oduller:[{ad:'2 Anahtar',kurum:'MICHELIN Guide',yil:'2024',one:true}],
-  facts:[['Konum','Lamai · özel koy'],['Transfer','Araçla · ~30 dk'],['Konaklama','88 havuzlu villa'],['Öne çıkan','The Rainforest spa']],
-  odalar:[
-    ODA('Deluxe Pool Villa','Villa · havuzlu','2 kişi',null,['Yaklaşık 35 m² sonsuzluk havuzu','Bahçe ya da kısmi deniz manzarası']),
-    ODA('Ocean View Pool Villa','Villa · havuzlu','2 kişi',null,['Lamai Koyu manzarası','Özel havuz']),
-    ODA('Horizon Hillcrest Pool Villa','Villa · tepe konumu','2 kişi',null,['Kesintisiz okyanus manzarası','Özel havuz']),
-    ODA('Royal Banyan Ocean Pool Villa','Villa · en üst kategori','2+ kişi',null,['Panoramik okyanus manzarası','Isıtmalı jakuzi'])
+  transfer:['arac'],
+  odaBaslik:'Havuzlu villalar ve rezidans',
+  konum:'Lamai · güneydoğu kıyısı, Maret, özel koy · havalimanına ~30 dk',
+  kisa:'Lamai\'de özel bir koya bakan yamaçta, tamamı sonsuzluk havuzlu villalardan oluşan; Michelin 2 Anahtar sahibi, The Rainforest hidroterapi alanı ve Michelin Rehberi\'ndeki Saffron restoranıyla.',
+  tanitim:['Banyan Tree Samui, adanın güneydoğusunda, Lamai Koyu\'na bakan özel bir tepede, ormanın içine gizlenmiş bir koyda yer alıyor. Geleneksel Tay mimarisinden ilham alan sivri çatılı villalar yamaçta farklı yüksekliklerde dağılıyor; resortun kendine ait beyaz kumlu plajı ve ev resifi var.','Tüm villalar özel sonsuzluk havuzlu ve her misafire kişisel bir Villa Host atanıyor. Banyan Tree Spa\'nın 10 bakım köşkü ve hidroterapi alanı The Rainforest çiftlerin en sevdiği deneyimler arasında. Resort 2026\'da Michelin Rehberi\'nden 2 Anahtar aldı; imza Tay restoranı Saffron da Michelin Rehberi Tayland 2027\'de yer alıyor.'],
+  oduller:[
+    {ad:'2 Anahtar',kurum:'MICHELIN Guide',yil:'2026',one:true},
+    {ad:'Saffron restoranı rehberde',kurum:'MICHELIN Guide Thailand',yil:'2027'},
+    {ad:'Thailand Tourism Awards',kurum:'Tayland Turizm Otoritesi',yil:'2025'},
+    {ad:'Koh Samui\'nin En İyi Lüks Oteli',kurum:'TTG Travel Awards',yil:'2024'},
+    {ad:'Virtuoso Preferred Resort',kurum:'Virtuoso',yil:'Üyelik'}
   ],
-  yemek:[['Saffron','Koy manzaralı, modern dokunuşlu Tay mutfağı; sadece akşam.'],['Sands','Sahilde deniz ürünleri ızgarası ve ateş şovu.'],['The Edge','Gün boyu açık restoran; kahvaltı burada.']]
+  facts:[['Konum','Lamai · özel koy'],['Transfer','Araçla · ~30 dk'],['Konaklama','Tamamı havuzlu villalar · 1 rezidans'],['Villa büyüklüğü','130–169 m² · rezidans 316 m²'],['Restoran ve bar','4 restoran · 2 bar · villada yemek'],['Spa','10 bakım köşkü · The Rainforest · 10:00–21:00'],['Havuz','50 m ana havuz · çocuk havuzu'],['Giriş / çıkış','15:00 / 12:00']],
+  odalar:[
+    ODA('Deluxe Pool Villa','Villa · bahçe manzaralı, havuzlu','2 kişi',130,['130 m²; yemyeşil bahçeler içinde, sahile yakın','Özel sonsuzluk havuzu ve açık hava dinlenme terası','Açık plan yatak odası ve oturma alanı','Çift lavabolu banyo, yağmur duşu ve küvet','King yatak; kişisel Villa Host']),
+    ODA('Partial Ocean View Pool Villa','Villa · kısmi deniz manzaralı, havuzlu','2 kişi',130,['130 m²; orman içinde, uzakta deniz','Geniş sonsuzluk havuzu ve güneşlenme alanı','King yatak; kişisel Villa Host']),
+    ODA('Ocean View Pool Villa','Villa · deniz manzaralı, havuzlu','2 kişi',130,['130 m²; koy ve okyanus manzarası','Geniş özel sonsuzluk havuzu, dış teras','Sıcak, çağdaş Tay dekoru','King yatak; kişisel Villa Host']),
+    ODA('Horizon Hillcrest Pool Villa','Villa · tepede, okyanus manzaralı','2 kişi',130,['130 m²; yamacın yukarısında "kuş bakışı" manzara','Boşlukta asılı gibi duran özel havuz ve geniş dış salon','4 akıllı TV','İstek üzerine villada açık hava barbekü akşam yemeği','King yatak; kişisel Villa Host']),
+    ODA('Royal Banyan Ocean Pool Villa','Villa · resortun en üst noktasında, okyanus manzaralı','2 kişi',155,['155 m²; Siam Körfezi\'ne geniş açılı manzara','Sonsuzluk havuzu ve yanında ısıtmalı jet havuzu','Gün doğumunu izlemek için özel sala','Terasta mum ışığında akşam yemeği için geniş alan','King yatak; kişisel Villa Host']),
+    ODA('Wellbeing Sanctuary Pool Villa','Villa · wellbeing temalı, bahçe manzaralı','2 kişi',155,['155 m²; uyku kalitesi için tasarlanmış villa','Tibet çanı, duruş matı gibi farkındalık ekipmanları','Bahçede geniş havuz ve açık hava köşkü (sabah esneme ve meditasyon için)','Akşamları kişiye özel dinlenme ritüeli','King yatak']),
+    ODA('Wellbeing Sanctuary Pool Villa - Partial Ocean View','Villa · wellbeing temalı, kısmi deniz manzaralı','2 kişi',155,['155 m²','Dahil: günlük dengeli kahvaltı, öğleden sonra beslenme tabağı, ücretsiz wellbeing aktiviteleri','Spa, wellbeing mutfağı ve ücretli aktivitelerde %30 indirim','En az 3 gece kalışta 2 kişiye birer kez 60 dakikalık vücut bakımı','Villada yoga matı, esneme bandı, uyku müziği; günlük 2 parça çamaşır','King yatak']),
+    ODA('Family Deluxe Pool Villa','Villa · 2 yatak odalı, bahçe manzaralı','4 kişi',169,['169 m²; iki yatak odası','Sonsuzluk havuzu ve ısıtmalı jet havuzu','Geniş güneşlenme terası ve salon','King ve iki tek yatak']),
+    ODA('Family Ocean Pool Villa','Villa · 2 yatak odalı, okyanus manzaralı','4 kişi',169,['169 m²; özel koya bakan','Sonsuzluk havuzu ve ısıtmalı jet havuzu','King ve iki tek yatak']),
+    ODA('Family Horizon Hillcrest Pool Villa','Villa · 2 yatak odalı, panoramik manzaralı','4 kişi',169,['169 m²; resortun en üst kısmında','Koy ve körfeze kesintisiz panoramik manzara','Sonsuzluk havuzu ve ısıtmalı jet havuzu','King ve iki tek yatak']),
+    ODA('Sanctuary Residence','Rezidans · 2 yatak odalı, okyanus manzaralı','4 kişi',316,['316 m²; ortak yaşam alanıyla birbirine bağlanan iki tek yatak odalı villa','İki özel sonsuzluk havuzu ve ısıtmalı jet havuzu','Dahil: 4 kişilik kahvaltı, gidiş-dönüş havalimanı transferi, varışta Moët & Chandon','4 kişiye birer kez 60 dakikalık vücut bakımı ve The Rainforest deneyimi','En az 5 gece kalışta özel sürat teknesiyle yarım gün deniz gezisi','2 king yatak'])
+  ],
+  spa:{baslik:'Banyan Tree Spa ve The Rainforest', alt:'Tropik bahçede 10 bakım köşkü; her gün 10:00–21:00. The Rainforest\'ta son rezervasyon 17:00.',
+    metin:['Banyan Tree Spa Samui, tropik bitki örtüsünün içine yerleşmiş 10 bakım köşkünden oluşuyor. Terapistler Phuket\'teki Banyan Tree Spa Akademisi\'nde yetişiyor; bakımlar Banyan Tree\'nin "8 Wellbeing Sütunu" yaklaşımına dayanıyor. Süresini ve içeriğini kendiniz belirleyebildiğiniz özelleştirilebilir bir bakım menüsü de var.','Spa\'nın imzası The Rainforest: saunadan buz ovmaya, yağmur yürüyüşünden Vitality havuzuna uzanan sıcak-soğuk aşamalı bir hidroterapi parkuru. Çiftler için "Banyan Tree Connections" programı, ortak spa bakımı, yoga, ses terapisi ve plajda özel akşam yemeğini bir araya getiriyor.'],
+    liste:[['Rainforest Indulgence','Yağmur yürüyüşü, tuz peelingi, Rasul çamuru, sauna, Vitality havuzu ve masaj'],['Royal Banyan','İmza masaj · susam yağlı sıcak bitki keseleri'],['Sense of Place – Sukhothai Heritage','Hindistan cevizi, yasemin pirinci, zerdeçal ve demirhindi ile peeling ve sargı'],['The Rainforest','Hidroterapi parkuru'],['Tailored for Your Senses','Kendi bakımınızı tasarlayın'],['Ücretsiz wellbeing aktiviteleri','Yoga, Tai Chi, nefes çalışması, doğa yürüyüşü'],['Spor salonu','Her gün 06:30–21:00'],['Yoga merkezi','Ücretsiz grup dersleri · özel ders']]},
+  aktivite:{baslik:'Ev resifi, wellbeing aktiviteleri ve Samui gezileri', alt:'Kano, SUP, yelken ve şnorkel ekipmanı ücretsiz; plaj ve su sporları 08:00–18:00.',
+    metin:['Resortun özel koyunda, kıyıdan birkaç adım ötedeki ev resifinde şnorkel yapılabiliyor; kano, SUP ve yelken ücretsiz. Her gün ücretsiz wellbeing programında yoga, Tai Chi, Muay Thai\'ye giriş, aromaterapi atölyesi, çift esneme, sahilde nefes çalışması ve rehberli doğa yürüyüşü var.','Saffron\'da Tay yemek kursu, resortun özel sürat teknesi "Sense of the Sea" ile deniz gezileri ve Villa Host\'unuzun ayarladığı Samui\'nin kültürel ve doğal güzelliklerine turlar yapılabiliyor. 4–12 yaş için çocuk kulübü ve bebek bakıcılığı hizmeti de mevcut.'],
+    liste:[['Şnorkel','Ev resifi · ücretsiz'],['Kano, SUP, yelken','Ücretsiz'],['Muay Thai\'ye giriş','Wellbeing programı'],['Yoga ve Tai Chi','Ücretsiz grup dersleri'],['Aromaterapi atölyesi','Kendi spreyinizi yapın'],['Tay yemek kursu','Saffron\'da'],['Sense of the Sea','Özel sürat teknesiyle deniz gezisi'],['Çocuk kulübü','4–12 yaş · 08:30–18:00']]},
+  yemek:[
+    ['Saffron','Koya bakan yamaçta imza Tay restoranı; geleneksel tarifler modern dokunuşlarla. Michelin Rehberi Tayland 2027\'de yer alıyor. Akşam yemeği 18:00–23:00; 7 yaş ve üstü kabul ediliyor; şık-rahat kıyafet.'],
+    ['Beachside','Sahilde, özel koya bakan restoran; uluslararası ve modern Asya mutfağı, ızgara. Öğle 11:00–18:00, akşam 18:00–23:00.'],
+    ['The Edge','Koy manzaralı, kapalı ya da açık hava oturma alanlı restoran; uluslararası kahvaltı 07:00–10:30.'],
+    ['Destination Dining','İki kişiye özel romantik akşam yemeği: plajda, palmiyeler arasında ana havuzda ya da resorta tepeden bakan Infinity Point\'te. 18:00–22:00.'],
+    ['In-Villa Dining','Villada Asya ve Batı mutfağı; 06:00–02:00. Villada barbekü ve yüzen kahvaltı da ayarlanabiliyor.'],
+    ['Lobby Lounge','Manzaralı, rahat salon; tatlılar ve hafif yemekler, 12:00–23:00.'],
+    ['Pool Bar','Havuz başında gün boyu hafif atıştırmalıklar ve içecekler, 09:00–19:00.']
+  ],
+  not:'Villa büyüklükleri, kapasiteler, restoran saatleri, spa ve aktivite bilgileri otelin resmi sitesinden alınmıştır (Aralık 2026); sezona göre değişebilir. Fiyat ve balayı ayrıcalıkları için bizimle iletişime geçin.'
 });
 DETAY('secret-pool-villas-library',{
   konum:'Chaweng · The Library\'nin içinde, plaja sıfır · havalimanına ~10 dk',
@@ -9815,7 +9845,7 @@ DETAY('silavadee-pool-spa-resort',{
 BALAYI('four-seasons-koh-samui',{sart:'En az 3 gece.',not:'Otelin ücretli "Island Romance" teklifi; içerik ve geçerli tarihler dönemsel olarak değişir, rezervasyon öncesi teyit ediyoruz. Plajda "Once in a Blue Moon" akşam yemeği ve The Secret Night Ritual gibi deneyimleri ayrıca ayarlayabiliriz.',liste:['İki kişilik günlük kahvaltı','Varışta köpüklü şarap','Secret Garden Spa\'da çift masajı']});
 BALAYI('silavadee-pool-spa-resort',{not:'Otelin 2 gecelik ücretli balayı paketi; fiyatı tarihlerinize göre teklif ediyoruz.',liste:['İmza havuzlu villada konaklama','Havalimanı transferleri','Çiçekler ve köpüklü şarapla balayı oda süslemesi']});
 BALAYI('vana-belle-koh-samui',{not:'Otelin 3 gecelik ücretli "Romance Escape" paketi; içerik dönemsel olarak değişebilir.',liste:['Havalimanından resorta transfer','Kiree\'de günlük kahvaltı','Panali\'de bir akşam yemeği','Kişi başı günlük bir kokteyl','Kişi başı 30 dakikalık masaj']});
-BALAYI('banyan-tree-samui',{not:'Otelin ücretli balayı paketleri var; ayrıca çiftlere özel akşam yemeği ve sürprizler ayarlayan bir romantizm görevlisi bulunuyor. Güncel paket içeriğini rezervasyonda teyit ediyoruz.',liste:[]});
+BALAYI('banyan-tree-samui',{sart:'Banyan Tree Connections, konaklamaya ek olarak satın alınan, en az 3 gecelik ücretli bir çift programıdır; iki kişiliktir, 1 Nisan 2026\'dan itibaren geçerlidir.',not:'Otelin çiftlere özel "Banyan Tree Connections" wellbeing programı. Ayrıca Destination Dining ile plajda ya da Infinity Point\'te romantik akşam yemeği ayarlayabiliriz. Güncel fiyatı rezervasyonda teyit ediyoruz.',liste:['The Edge\'de günlük kahvaltı','Wellbeing danışmanlığı (30 dk) ve çift yogası (60 dk)','Ses terapisi meditasyonu (60 dk)','Bitkisel masaj yağı ve refleksoloji atölyesi','Time Together spa bakımı (60 dk) x 2','Koyda kano gezisi ve Muay Thai\'ye giriş','Mutfak atölyesi','Özel plajda 4 çeşit Batı ya da Tay akşam yemeği','Villada günlük sağlıklı atıştırmalıklar, karşılama ve veda hediyesi']});
 BALAYI('samaraya-wellness-resort',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
 BALAYI('secret-pool-villas-library',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
 BALAYI('six-senses-samui',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
