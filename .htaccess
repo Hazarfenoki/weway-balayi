@@ -19,6 +19,11 @@ RewriteRule ^turks_caicos_amanyara(_[a-z_]*)?/?$ /otel/amanyara/ [R=301,L,NC]
 RewriteRule ^the-st-regis-borabora(_[a-z_]*)?/?$ /otel/the-st-regis-bora-bora-resort/ [R=301,L,NC]
 RewriteRule ^baros_maldives(_[a-z_]*)?/?$ /otel/baros-maldives/ [R=301,L,NC]
 RewriteRule ^st_regis_maldives(_[a-z_]*)?/?$ /otel/the-st-regis-maldives-vommuli-resort/ [R=301,L,NC]
+RewriteRule ^velaa_maldives(_[a-z_]*)?/?$ /otel/velaa-private-island/ [R=301,L,NC]
+
+# Eski WordPress tur ve blog adresleri -> destinasyonlar / ana sayfa
+RewriteRule ^tours(/.*)?$ /balayi-destinasyonlari/ [R=301,L,NC]
+RewriteRule ^crystal-clear-water-of-the-mediterranean/?$ / [R=301,L,NC]
 
 # Eski WordPress kullanıcı ve yönetim sayfaları -> ana sayfa
 RewriteRule ^(user|wp-admin|wp-login\.php)(/.*)?$ / [R=301,L,NC]

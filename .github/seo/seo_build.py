@@ -201,9 +201,11 @@ for d in DEST:
     r = (DI.get(i) or {}).get('r') or {}
     hk = [k for k in H if H[k]['ulke'] == i and has_page(k)]
     path = dest_url(i)
-    title = f'{ad} Balayı 2027 · Oteller, Vize, En İyi Zaman | Weway Balayı'
-    if len(title) > 68: title = f'{ad} Balayı 2027 · Oteller, Vize, En İyi Zaman | Weway'
-    desc = cut(f'{ad} balayı rehberi: {c.get("lead", "")} {len(hk)} seçkin otel, oda tipleri ve balayı ikramları.', 158)
+    # Search Console (Ara 2026): "<yer> balayı otelleri", "<yer> bölgesindeki balayına uygun tatil köyleri", "<yer> vize istiyor mu" sorguları
+    title = f'{ad} Balayı 2027 · Balayı Otelleri, Vize, En İyi Zaman | Weway'
+    if len(title) > 70: title = f'{ad} Balayı 2027 · Balayı Otelleri ve Vize | Weway'
+    vz = (v.get('b') or '').strip().rstrip('.') if v else ''
+    desc = cut(f'{ad} balayı rehberi: {len(hk)} seçkin balayı oteli, oda tipleri ve balayı ikramları.' + (f' Vize: {vz}.' if vz else '') + f' {c.get("lead", "")}', 158)
     first_img = thumb(hk[0]) if hk else ''
     b = [crumb_html([('Weway Balayı', '/'), ('Destinasyonlar', '/balayi-destinasyonlari/'), (f'{ad} balayı', path)])]
     if c.get('eyebrow'): b.append(f'<p class="eyebrow">{e(c["eyebrow"])}</p>')
@@ -230,7 +232,7 @@ for d in DEST:
         b.append('<div class="cards">' + ''.join(hotel_card(k) for k in hk) + '</div>')
     # SSS
     faq = []
-    if v: faq.append((f'{ad} balayı için vize gerekiyor mu?', f'{v.get("b", "")}. {v.get("d", "")}'.strip()))
+    if v: faq.append((f'{ad} vize istiyor mu? (Türk vatandaşları için balayı vizesi)', f'{v.get("b", "")}. {v.get("d", "")}'.strip()))
     fd = dict(tuple(x) for x in (c.get('facts') or []) if len(x) == 2)
     if fd.get('Uçuş'): faq.append((f'İstanbul’dan {DAT(ad)} uçuş kaç saat?', f'{fd["Uçuş"]}.'))
     if c.get('bestNote'): faq.append((f'{DAT(ad)} balayına ne zaman gidilmeli?', c['bestNote']))
@@ -252,9 +254,12 @@ for k, h in H.items():
     if not has_page(k): continue
     ad, i = h['ad'], h['ulke']; dad = DAD.get(i, '')
     path = otel_url(k)
-    title = f'{ad} Balayı · {dad} | Weway Balayı'
+    # Otel adında ülke zaten geçiyorsa tekrar etme (ör. "Castaway Island, Fiji")
+    base = ad if dad and dad.lower() in ad.lower() else (f'{ad}, {dad}' if dad else ad)
+    title = f'{base} Balayı · Odalar ve İkramlar | Weway Balayı'
+    if len(title) > 70: title = f'{base} Balayı | Weway Balayı'
     if len(title) > 70: title = f'{ad} Balayı | Weway'
-    desc = cut(f'{ad} ({dad}) balayı: {h.get("kisa", "")}', 158)
+    desc = cut(f'{base} balayı: {h.get("kisa", "")}', 158)
     ks = h.get('kapak') or []
     b = [crumb_html([('Weway Balayı', '/'), (f'{dad} balayı', dest_url(i)), (ad, path)])]
     b.append(f'<p class="eyebrow">{e(dad)} · {e(h.get("atol") or "")}</p><h1>{e(ad)}</h1><p class="lead">{e(h.get("kisa"))}</p>')
