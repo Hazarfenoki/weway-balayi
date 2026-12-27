@@ -10002,19 +10002,47 @@ DETAY('vana-belle-koh-samui',{
   yemek:[['Kiree','Kahvaltı ve akşam yemeği; uluslararası mutfak.'],['Panali','Plaja bakan, Güney Tay mutfağı.']]
 });
 DETAY('silavadee-pool-spa-resort',{
-  konum:'Laem Nan · Chaweng ile Lamai arası · havalimanına ~25–30 dk',
-  kisa:'Chaweng ile Lamai arasındaki kayalık burunda, gizli bir kumsala inen yamaca kurulu; uçurum kenarı havuzlu villaları ve iki sonsuzluk havuzuyla romantik bir resort.',
-  tanitim:['Silavadee, adanın doğusunda Chaweng ile Lamai arasındaki Laem Nan burnunda yer alıyor. Adı Tayca\'da "güzel kaya" anlamına geliyor; resort, granit kayaların çevrelediği küçük, gizli bir kumsala doğru basamaklanıyor.','44 havuzlu villa ve 36 jakuzili odadan oluşan resortta iki sonsuzluk havuzu, özel kumsal ve Silavadee Spa var. Okyanus Önü Havuzlu Villalar uçurumun kenarında, denizle neredeyse aynı hizada. Chaweng ve Lamai\'ye ücretsiz servis veriliyor.'],
-  facts:[['Konum','Laem Nan · doğu'],['Transfer','Araçla · ~25–30 dk'],['Konaklama','44 villa · 36 oda'],['Öne çıkan','Gizli kumsal · 2 havuz']],
-  odalar:[
-    ODA('Jacuzzi Deluxe','Oda · jakuzili','2 kişi',null,['Açık hava jakuzisi','Deniz ya da bahçe manzarası']),
-    ODA('Scenic Ocean View Pool Villa','Villa · havuzlu','2 kişi',null,['Sonsuzluk kenarlı özel havuz','Deniz manzarası']),
-    ODA('Ocean Front Pool Villa','Villa · uçurum kenarı','2 kişi',null,['Denizle aynı hizada havuz','Kesintisiz manzara'])
+  odaBaslik:'Jakuzili odalar ve havuzlu villalar',
+  konum:'Laem Nan · Chaweng ile Lamai arası · havalimanına araçla ~20–30 dk',
+  kisa:'Chaweng ile Lamai arasındaki kayalık burunda, kendi kumsalına inen yamaca kurulu; sonsuzluk havuzlu villaları, havuzun içine gömülü masalarıyla STAR çatı barı ve otelin kendi balayı paketiyle romantik bir resort.',
+  tanitim:['Silavadee, adanın doğusunda, Chaweng ile Lamai arasındaki Laem Nan burnunda. Adı Tayca\'da "güzel kaya" anlamına geliyor; resort, granit kayaların çevrelediği özel kumsala doğru basamak basamak iniyor.','Toplam 80 oda ve villa var. Jakuzili odaların balkonunda açık hava jakuzisi, villaların her birinde masaj jetli özel havuz bulunuyor. Manzarası en açık olanlar okyanus önü villalar: sonsuzluk havuzunun önünde yalnızca deniz var. En geniş seçenek, 163 m² havuzuyla Silavadee Ocean Front Pool Villa Suite.','Hem sakin hem merkeze yakın bir balayı isteyen çiftlere göre. İki ana havuz, dört restoran ve bar, beş özel spa villası resortun içinde; Lamai ve Chaweng\'e de tarifeli servis var.'],
+  oduller:[
+    {ad:'Travelers\' Choice',kurum:'Tripadvisor',yil:'2025',one:true},
+    {ad:'Travelife Certified',kurum:'Travelife',yil:'2026'},
+    {ad:'Tayland\'ın En İyi Lüks Plaj Resortu',kurum:'Luxury Lifestyle Awards',yil:'2023'},
+    {ad:'Green Leaf · 4 Yaprak',kurum:'Green Leaf Foundation',yil:'2025'}
   ],
-  yemek:[['The Height','Manzaralı imza Tay restoranı.'],['Moon','Gün boyu; uluslararası ve Akdeniz mutfağı.'],['STAR Rooftop Bar','Gün batımı kokteylleri.']]
+  facts:[['Konum','Laem Nan · doğu'],['Transfer','Araçla · ~20–30 dk'],['Konaklama','80 oda ve villa · 10 tip'],['Plaj','Özel kumsal'],['Havuz','2 ana havuz · villalarda özel havuz'],['Öne çıkan','STAR çatı barı · balayı paketi']],
+  odalar:[
+    ODA('Jacuzzi Deluxe','Oda · bahçe manzaralı','3 kişi',50,['Balkonda açık hava jakuzisi','Ayrı duş ve küvet','Gündüz yatağı','Çay ve kahve makinesi']),
+    ODA('Ocean View Jacuzzi Deluxe','Oda · deniz manzaralı','3 kişi',50,['Deniz gören balkonda açık hava jakuzisi','Ayrı duş ve küvet','Gündüz yatağı','Çay ve kahve makinesi']),
+    ODA('Tropical Pool Villa','Villa · bahçe manzaralı','3 kişi',140,['3,6 × 9 m özel havuz, masaj jetli','Terrazzo küvet ve açık hava yağmur duşu','Gündüz yatağı ve yemek masası olan özel teras','Yastık menüsü, giyinme alanı']),
+    ODA('Pool Villa with Partial Ocean View','Villa · kısmi deniz manzaralı','3 kişi',140,['3,6 × 9 m sonsuzluk kenarlı özel havuz, masaj jetli','Terrazzo küvet ve açık hava yağmur duşu','Gündüz yatağı ve yemek masası olan özel teras','Yastık menüsü, giyinme alanı']),
+    ODA('Two Bedroom Ocean View Duplex Pool Villa','Villa · 2 yatak odalı dubleks','4 kişi',200,['3,2 × 8,5 m özel havuz, masaj jetli','Üst katta deniz gören ana yatak odası','Yatak odalarının girişleri ayrı','Şezlonglu, yemek masalı özel teras']),
+    ODA('Scenic Ocean View Pool Villa','Villa · deniz manzaralı','3 kişi',150,['2,6 × 8,8 m sonsuzluk kenarlı özel havuz, masaj jetli','Ayrı duş ve terrazzo küvet','Şezlonglu, yemek masalı özel teras','Yastık menüsü, giyinme alanı']),
+    ODA('Ocean Front Pool Villa','Villa · okyanus önü','3 kişi',150,['Okyanusun önünde, kesintisiz deniz manzarası','2,6 × 8,8 m sonsuzluk kenarlı özel havuz, masaj jetli','Ayrı duş ve terrazzo küvet','Şezlonglu, yemek masalı özel teras']),
+    ODA('Two Bedroom Ocean Front Duplex Pool Villa','Villa · 2 yatak odalı, okyanus önü','4 kişi',230,['3,6 × 10,1 m sonsuzluk kenarlı özel havuz, masaj jetli','Üst ve alt katta birer yatak odası, ayrı girişli','Gündüz yatağı ve yemek masası olan özel teras','Yastık menüsü, giyinme alanı']),
+    ODA('Ocean Front Pool Villa Suite','Süit villa · okyanus önü','4 kişi',300,['Resortta yalnızca 3 adet (1, 3 ve 4 numaralı villalar)','Sonsuzluk kenarlı özel havuz, masaj jetli','Ayrı oturma odası ve ikinci banyo','Gündüz yatağı, şezlong ve yemek masası olan teras']),
+    ODA('Silavadee Ocean Front Pool Villa Suite','İmza süit villa · okyanus önü','4 kişi',300,['163 m² sonsuzluk kenarlı özel havuz, masaj jetli','Giriş işlemi villada','Ücretsiz seçili mini bar ve kişisel kitaplık','Ayrı oturma odası, ikinci banyo ve açık hava yağmur duşu'])
+  ],
+  yemek:[
+    ['The Height','Uçurumun tepesinde, denize bakan camlı salonu ve terasıyla otelin imza restoranı. Güney Tayland tarifleri, yerel ve mevsimlik ürünler. Kahvaltı 06.30–10.30, öğle 11.00–17.00, akşam (yalnızca Tay mutfağı) 17.30–23.00.'],
+    ['Moon','Lamai Koyu\'na ve sonsuzluk havuzuna bakan akşam restoranı. Seçkin et kesimleri, deniz ürünü tabakları, Kanada ıstakozu ve cam duvarlı şarap mahzeni. 17.30–23.00.'],
+    ['STAR','Samui\'nin az sayıdaki çatı barlarından. Dört masası sonsuzluk havuzunun içine gömülü; gün batımı kokteylleri, Batı mutfağından akşam yemeği, DJ ya da saksafon eşliğinde geceler. 17.30–23.00.'],
+    ['Sun','270 derece deniz manzarasında gündüz durağı: Sun Lounge\'da hafif öğle yemekleri, ev yapımı ekmek ve dondurma (09.00–18.00), havuz içinde Sun Pool Bar (08.00–18.00).'],
+    ['Romantik yemekler','Kumsalda ya da Sun Deck terasında çok servisli özel akşam yemeği, villanızda şefli barbekü (18.00–22.00) ve villa terasında özel kahvaltı. Ücretli deneyimlerdir, en az bir gün önceden sizin için ayarlıyoruz.'],
+    ['Oda servisi','Uluslararası menü, 24 saat.']
+  ],
+  spa:{baslik:'Silavadee Spa', alt:'Beş özel spa villasında Tay masajları, vücut bakımları ve uzun ritüeller. Her gün 09.00–20.00.',
+    metin:['Bakımlar, doğanın içindeki beş özel spa villasında yapılıyor. Menü geleneksel Tay masajından aromaterapiye, hindistan cevizi ve yeşil çay peelinglerinden 2,5 saatlik ritüellere uzanıyor.','Spada erkek terapist bulunmuyor. Bakımları en az bir gün önceden ayırtmak gerekiyor; çift masajınızı seyahatten önce sizin için ayarlayabiliriz.'],
+    liste:[['Head to Toe Delight','İmza ritüel · 150 dk'],['Stress Relief Therapy','İmza ritüel · 150 dk'],['Silavadee Aromatherapy','Aromaterapi masajı · 60 ya da 90 dk'],['Ancient Thai Massage','Geleneksel Tay masajı · 60 ya da 90 dk'],['Thai Oil Therapy','Yağ masajı · 90 dk'],['Luk Pra Kob','Bitki kompresi ve aromaterapi · 90 dk'],['Vücut peelingleri','Hindistan cevizi ya da yeşil çay · 60 dk'],['Vücut sargıları','Güneş sonrası aloe vera ya da yeşil çay · 60 dk'],['Baş ve ayak bakımları','Deep Sleep baş masajı, ayak refleksolojisi · 60 dk']]},
+  aktivite:{baslik:'Deniz ve günlük aktiviteler', alt:'Kano, kürek sörfü ve şnorkel ekipmanı ücretsiz.',
+    metin:['Özel kumsalın önündeki mercanlar resorttan ayrılmadan şnorkelle yüzmeye elverişli; ekipmanı otel veriyor. Günlük programda yoga ve Muay Thai dersleri de var, isteyen çiftler özel ders alabiliyor.','Gün batımında yapılan ses terapisi çiftlere özel de düzenleniyor. Ada turları için resortun içinde bir tur masası bulunuyor.'],
+    liste:[['Şnorkel','Laem Nan kumsalından · ekipman ücretsiz'],['Kano ve kürek sörfü','Ekipman ücretsiz'],['Yoga','Grup dersleri; çiftlere özel ders ücretli'],['Muay Thai','Programa göre ders, özel ders imkânı'],['Tay yemek kursu','Otelin şefiyle · ücretli'],['Ses terapisi','Gün batımında · ücretli'],['Servis','Lamai ve Chaweng\'e tarifeli']]},
+  not:'Oda isimleri, ölçüler, restoran saatleri, spa, aktivite ve balayı paketi bilgileri otelin resmi sitesinden (silavadeeresort.com, Aralık 2026) alınmıştır; değişebilir, rezervasyonda teyit ediyoruz. Otelin sitesinde spor salonunun şu anda yenilendiği belirtiliyor.'
 });
 BALAYI('four-seasons-koh-samui',{sart:'En az 3 gece.',not:'Otelin ücretli "Island Romance" teklifi; içerik ve geçerli tarihler dönemsel olarak değişir, rezervasyon öncesi teyit ediyoruz. Plajda "Once in a Blue Moon" akşam yemeği ve The Secret Night Ritual gibi deneyimleri ayrıca ayarlayabiliriz.',liste:['İki kişilik günlük kahvaltı','Varışta köpüklü şarap','Secret Garden Spa\'da çift masajı']});
-BALAYI('silavadee-pool-spa-resort',{not:'Otelin 2 gecelik ücretli balayı paketi; fiyatı tarihlerinize göre teklif ediyoruz.',liste:['İmza havuzlu villada konaklama','Havalimanı transferleri','Çiçekler ve köpüklü şarapla balayı oda süslemesi']});
+BALAYI('silavadee-pool-spa-resort',{sart:'En az 3 gece, havuzlu villa konaklamasında.',not:'Otelin ücretli balayı paketi (Silavadee Honeymoon Package). Bazı dönemlerde geçerli olmayabilir; güncel fiyatı ve tarihleri sizin için teyit ediyoruz.',liste:['İki kişilik günlük kahvaltı','Gidiş-dönüş havalimanı transferi','Moon ya da STAR\'da iki kişilik 3 çeşit akşam yemeği (bir kez)','STAR\'da iki kişilik gün batımı kokteyli (bir kez)','İki kişilik 90 dakikalık yağ masajı (bir kez)','İlk gece balayı oda süslemesi; meyve, çiçek ve bir şişe köpüklü şarap','Kano ve şnorkel ekipmanı kullanımı']});
 BALAYI('vana-belle-koh-samui',{not:'Otelin 3 gecelik ücretli "Romance Escape" paketi; içerik dönemsel olarak değişebilir.',liste:['Havalimanından resorta transfer','Kiree\'de günlük kahvaltı','Panali\'de bir akşam yemeği','Kişi başı günlük bir kokteyl','Kişi başı 30 dakikalık masaj']});
 BALAYI('banyan-tree-samui',{sart:'Banyan Tree Connections, konaklamaya ek olarak satın alınan, en az 3 gecelik ücretli bir çift programıdır; iki kişiliktir, 1 Nisan 2026\'dan itibaren geçerlidir.',not:'Otelin çiftlere özel "Banyan Tree Connections" wellbeing programı. Ayrıca Destination Dining ile plajda ya da Infinity Point\'te romantik akşam yemeği ayarlayabiliriz. Güncel fiyatı rezervasyonda teyit ediyoruz.',liste:['The Edge\'de günlük kahvaltı','Wellbeing danışmanlığı (30 dk) ve çift yogası (60 dk)','Ses terapisi meditasyonu (60 dk)','Bitkisel masaj yağı ve refleksoloji atölyesi','Time Together spa bakımı (60 dk) x 2','Koyda kano gezisi ve Muay Thai\'ye giriş','Mutfak atölyesi','Özel plajda 4 çeşit Batı ya da Tay akşam yemeği','Villada günlük sağlıklı atıştırmalıklar, karşılama ve veda hediyesi']});
 BALAYI('samaraya-wellness-resort',{not:'Otelin yayınlanmış bir balayı paketi yok; balayı ikramlarını rezervasyon sırasında sizin için otele soruyor ve teyit ediyoruz. Birlikte Watsu ya da masaj gibi ücretli deneyimleri de sizin için ayarlayabiliriz.',liste:[]});
