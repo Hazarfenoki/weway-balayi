@@ -1,8 +1,7 @@
 name: weway.com.tr'ye yayınla
 
+# EclitGO FTP'yi kapattı: otomatik çalışmaz, yalnızca elle. Yayın artık liste.yml + sunucudaki cron ile.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 # Aynı anda iki yayın çalışırsa sunucudaki senkron kaydı bozulabiliyor; sıraya al.

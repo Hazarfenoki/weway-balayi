@@ -1,0 +1,37 @@
+name: Site listesini hazırla (sunucu buradan günceller)
+
+# EclitGO FTP'yi kapattığı için dosyaları biz göndermiyoruz. Bu iş, sitedeki dosyaların
+# listesini "yayin-listesi" dalına yazar. Sunucudaki cron (weway-guncelle.php) listeyi
+# okuyup yalnızca değişen dosyaları GitHub'dan alır. Sonuç: weway.com.tr/yayin-durumu.txt
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: liste
+  cancel-in-progress: false
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Listeyi yaz
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch main --filter=blob:none --no-checkout "$url" kaynak
+          mkdir liste && cd liste
+          { git -C ../kaynak rev-parse HEAD
+            git -C ../kaynak ls-tree -r -z HEAD | tr '\0' '\n'
+            echo SON; } > liste.txt
+          wc -l liste.txt
+          git init -q -b yayin-listesi
+          git add liste.txt
+          git -c user.name="github-actions" -c user.email="github-actions@github.com" commit -q -m "liste ${GITHUB_SHA}"
+          git push -q --force "$url" yayin-listesi
