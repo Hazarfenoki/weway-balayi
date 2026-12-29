@@ -1342,7 +1342,7 @@ Object.assign(HOTEL_LIST, {
   'samaraya-wellness-resort':{ad:'Samaraya Wellness Resort', ulke:'koh-samui', atol:'Lipa Noi · Batı kıyısı', transfer:['arac'], booking:'https://www.booking.com/hotel/th/samaraya-wellness-resort.html'},
   'banyan-tree-samui':{ad:'Banyan Tree Samui', ulke:'koh-samui', atol:'Lamai', transfer:['arac'], booking:'https://www.booking.com/hotel/th/banyan-tree-samui.html'},
   'secret-pool-villas-library':{ad:'The Secret Pool Villas by The Library', ulke:'koh-samui', atol:'Chaweng', transfer:['arac'], booking:'https://www.booking.com/hotel/th/the-secret-pool-villas-by-the-library-koh-samui.html'},
-  'six-senses-samui':{ad:'Six Senses Samui', ulke:'koh-samui', atol:'Samrong · Kuzeydoğu', transfer:['arac'], booking:'https://www.booking.com/hotel/th/six-senses-hideaway-samui-a-sala-property.html'},
+  'six-senses-samui':{ad:'Six Senses Samui', ulke:'koh-samui', atol:'Plai Laem · Kuzey ucu', transfer:['arac'], booking:'https://www.booking.com/hotel/th/six-senses-hideaway-samui-a-sala-property.html'},
   'w-koh-samui':{ad:'W Koh Samui', ulke:'koh-samui', atol:'Maenam', transfer:['arac'], booking:'https://www.booking.com/hotel/th/w-retreat-koh-samui.html'},
   'the-ritz-carlton-koh-samui':{ad:'The Ritz-Carlton, Koh Samui', ulke:'koh-samui', atol:'Choeng Mon · Kuzeydoğu', transfer:['arac'], booking:'https://www.booking.com/hotel/th/the-ritz-carlton-koh-samui.html'},
   'conrad-koh-samui':{ad:'Conrad Koh Samui', ulke:'koh-samui', atol:'Taling Ngam · Güneybatı', transfer:['arac'], booking:'https://www.booking.com/hotel/th/conrad-koh-samui.html'},
@@ -9925,17 +9925,37 @@ DETAY('secret-pool-villas-library',{
   yemek:[['The Page','The Library\'nin plaja bakan restoranı; Tay ve uluslararası mutfak.'],['The Drink Gallery','Kokteyller ve tapas.']]
 });
 DETAY('six-senses-samui',{
-  konum:'Samrong Koyu · adanın kuzeydoğu burnu · havalimanına ~15 dk',
-  kisa:'Adanın kuzeydoğu burnunda, yaklaşık 8 hektarlık doğal bitki örtüsü içinde sazdan çatılı villalar ve adanın en ünlü restoranı Dining on the Rocks; Michelin 2 Anahtar.',
-  tanitim:['Six Senses Samui, adanın kuzeydoğu ucunda, Samrong Koyu\'na uzanan bir burnun üzerinde. Eskiden Sila Evason Hideaway olarak bilinen resort, ahşap, bambu ve doğal malzemelerle "yalınayak lüks" anlayışını temsil ediyor.','Sazdan çatılı villaların çoğu özel havuzlu ve Siam Körfezi\'ne bakıyor. İmza restoran Dining on the Rocks, denizin üzerine doğru basamaklanan dokuz ahşap terasıyla adanın en romantik akşam yemeği adreslerinden biri. 2024\'te Michelin Rehberi\'nden 2 Anahtar aldı.'],
+  odaBaslik:'Yamaç villaları ve havuzlu villalar',
+  konum:'Plai Laem · adanın kuzey ucundaki burun · havalimanına araçla ~10 dk',
+  kisa:'Adanın kuzey ucunda, 8 hektarlık doğal bitki örtüsünün içinde 67 villa; 60\'ında özel sonsuzluk havuzu, denizin üstüne basamaklanan Dining on the Rocks ve Michelin 2 Anahtar.',
+  tanitim:['Six Senses Samui, Koh Samui\'nin kuzey ucunda, denize doğru hafifçe alçalan bir burnun üzerinde. Bir Tay balıkçı köyünden esinlenen resort, 8 hektarlık doğal bitki örtüsünün arasına yayılıyor ve Siam Körfezi\'ne bakıyor.','67 villanın 60\'ında 18 m² ya da daha büyük özel sonsuzluk havuzu var. Villaların çoğu iki kademeli: yatak odası üstte, güneşlenme ve havuz terası altta. En açık deniz manzarası, burnun ön sırasındaki Ocean Front villalarda.','Doğayla iç içe, sakin ve wellness odaklı bir balayı isteyen çiftlere göre. Kayaların üzerindeki on ahşap terasıyla Dining on the Rocks, adanın en romantik akşam yemeği adreslerinden; baş başa bir masa için 99 ya da 100 numarayı sizin için isteyebiliriz.'],
   oduller:[{ad:'2 Anahtar',kurum:'MICHELIN Guide',yil:'2024',one:true}],
-  facts:[['Konum','Samrong · kuzeydoğu'],['Transfer','Araçla · ~15 dk'],['Konaklama','Sazdan çatılı villalar'],['Öne çıkan','Dining on the Rocks']],
+  facts:[['Konum','Plai Laem · kuzey ucu'],['Transfer','Araçla · ~10 dk'],['Konaklama','67 villa · 8 tip'],['Plaj','Resortun kendi kumsalı · Drift at the Beach'],['Havuz','60 villada özel sonsuzluk havuzu'],['Öne çıkan','Dining on the Rocks · Six Senses Spa']],
   odalar:[
-    ODA('Hideaway Pool Villa','Villa · havuzlu','2 kişi',null,['Özel havuz','Doğal malzemelerle tasarım']),
-    ODA('Ocean View Pool Villa','Villa · havuzlu','2 kişi',null,['Deniz manzarası','Özel havuz']),
-    ODA('Ocean Front Pool Villa','Villa · denize sıfır','2 kişi',null,['Kesintisiz deniz manzarası','Gün doğumu','Özel havuz'])
+    ODA('Hideaway Villa','Villa · bahçe manzaralı','3 kişi',130,['Havuzsuz; şezlonglu özel güneşlenme terası','İki kademeli yerleşim, 55 m² iç alan','Küvet, çift lavabo ve açık hava duşu','Espresso makinesi ve Bluetooth ses sistemi']),
+    ODA('Ocean Villa','Villa · deniz manzaralı','3 kişi',130,['Havuzsuz; şezlonglu özel güneşlenme terası','Üst kattaki yatak odasından ve alt terastan Siam Körfezi manzarası','Küvet, çift lavabo ve açık hava duşu','Resortta yalnızca 4 adet']),
+    ODA('Hideaway Pool Villa','Villa · bahçe manzaralı, havuzlu','3 kişi',160,['18 m² özel sonsuzluk havuzu','Tropik bitki örtüsü manzarası, doğu cephe','Şezlong ve yemek masası olan havuz terası','Küvet ve açık hava duşu']),
+    ODA('Ocean View Pool Villa','Villa · kısmi deniz manzaralı, havuzlu','3 kişi',160,['18 m² özel sonsuzluk havuzu','Siam Körfezi manzarası','Şezlong ve yemek masası olan havuz terası','Küvet ve açık hava duşu']),
+    ODA('Ocean Front Pool Villa','Villa · okyanus önü, havuzlu','3 kişi',160,['Burnun ön sırasında, denize bakan konum','18 m² özel sonsuzluk havuzu','Şezlong ve yemek masası olan havuz terası','Resortta yalnızca 7 adet']),
+    ODA('Ocean Front Pool Villa Suite','Süit villa · okyanus önü, havuzlu','4 kişi',300,['Burnun ön sırasında, denize bakan konum','18 m² özel sonsuzluk havuzu ve geniş havuz terası','İki kişilik yatağa dönüşen ayrı oturma alanı','Giyinme odası ve ikinci banyo']),
+    ODA('The Ocean Retreat','İmza villa · 2 yatak odalı, okyanus önü','6 kişi',600,['40 m² özel sonsuzluk havuzu, panoramik deniz manzarası','Ayrı oturma odası ve gündüz yatağı','Açık havada küvet, iç ve dış duşlar','Dining on the Rocks\'a özel giriş']),
+    ODA('The Beach Reserve','İmza villa · 2 yatak odalı, kumsalda','6 kişi',900,['Doğrudan kumsala çıkış','42 m² özel sonsuzluk havuzu','Ayrı oturma ve yemek alanları','Drift at the Beach\'in hemen yanında'])
   ],
-  yemek:[['Dining on the Rocks','Denizin üzerine basamaklanan terasların üzerinde imza restoran.'],['Dining on the Hill','Tepedeki gün boyu restoran.'],['Drift at the Beach','Sahilde rahat restoran ve havuz.']]
+  yemek:[
+    ['Dining on the Rocks','Otelin ödüllü imza restoranı. Tik ve bambudan on teras denizin üzerine basamaklanıyor, 270 derece Siam Körfezi manzarası var. Yerel ve organik malzemeyle yaratıcı bir mutfak; yemekten önce Drinks on the Rocks\'ta kokteyl.'],
+    ['Dining on the Hill','Tepedeki ana restoran: zengin açık büfe kahvaltı, akşamları Tay mutfağı ve Batı klasikleri. Bitişiğinde Drinks on the Hill barı. Bu bölüm 7 Ekim – 30 Kasım 2026 arasında yenileme için kapalıydı; güncel durumunu rezervasyonda teyit ediyoruz.'],
+    ['Drift at the Beach','Kumsalda bar ve havuz başı lounge. Odun fırını ve ızgaradan rahat lezzetler, kokteyller.'],
+    ['Dining by the Edge','Kayaların üzerinde, gazeboda iki kişilik özel gün batımı yemeği; mum ışığı ve şarap eşliğinde. Ücretli deneyimdir, önceden sizin için ayarlıyoruz.'],
+    ['Villada yemek','24 saat servis. İsterseniz terasınızda özel barbekü hazırlanıyor (ücretli).'],
+    ['Alchemy Bar','Six Senses Spa\'nın içindeki bar.']
+  ],
+  spa:{baslik:'Six Senses Spa', alt:'Denize bakan açık hava salaları ve spa villalarında masajlar, ritüeller ve enerji bakımları. Her gün 10.00–21.00.',
+    metin:['Bakımlar deniz manzaralı açık hava salalarında ve klimalı spa villalarında yapılıyor. İki kuru sauna, iki buhar odası, yoga ve meditasyon salaları ile fitness merkezi de spanın parçası. Uyku kalitesi için kişiye özel bir Sleep programı da var.','Bakımları en az bir gün önceden ayırtmak öneriliyor; aynı saatte iki kişilik bakımınızı seyahatten önce otele sorup ayarlayabiliriz.'],
+    liste:[['Samui Ritual','Ritüel · 150 dk'],['Thai Ancient','Ritüel · 120 dk'],['Sleeping Enhancement','Uyku ritüeli · 120 dk'],['Secret La Stone Four Hands','Sıcak bazalt taşı masajı · 90 dk'],['Amazing Senses Four Hands','İki terapistle dört el masajı · 90 dk'],['Hideaway Retreat','İmza terapi · 90 ya da 120 dk'],['Senses of Element','Masaj · 60, 90 ya da 120 dk'],['Thai Boran (Nuad Thai)','Geleneksel Tay masajı · 60, 90 ya da 120 dk'],['Thai Healing Therapy','Boyun, omuz, sırt ve bacak masajı · 90 ya da 120 dk'],['Energy Enhancing','Tibet çanakları ve şifalı yağlar · 60 dk'],['Body Scrub / Body Wrap','Vücut peelingi ya da sargısı · 60 dk'],['Yüz bakımları','Margy\'s ve Dermalogica · 30–90 dk']]},
+  aktivite:{baslik:'Wellness, mutfak ve ada keşfi', alt:'Sabah wellness seansları, Tay yemek kursu ve açık hava sineması; Ang Thong\'a tekne gezileri.',
+    metin:['Güne spada yoga, Tai Chi ya da Thai Pran ile başlayabilirsiniz. Farm on the Hill\'de malzemeyi kendiniz toplayıp barmenle kokteylinizi hazırlıyorsunuz; akşam yıldızların altında film izleniyor.','Her villanın, rezervasyon ve planlarınızla ilgilenen bir GEM\'i (Guest Experience Maker) var. Ada turlarını ve tekne gezilerini resorttaki aktivite ekibi Oceana düzenliyor.'],
+    liste:[['Sabah wellness seansı','Her gün 08.30 · spada'],['Tay yemek kursu','Her gün 13.00–15.00 · önceden rezervasyonla'],['Açık hava sineması','Pazartesi ve perşembe 21.00'],['Sürdürülebilirlik yürüyüşü','Haftada bir · Farm on the Hill'],['Garden to Glass','Bahçeden topla, barmenle kokteyl hazırla'],['Ang Thong Deniz Parkı','Şnorkel ya da dalış gezisi · Oceana ile'],['Ada turu','Big Buddha Tapınağı ve Fisherman\'s Village'],['Muay Thai','Özel ders · 60 dk, ücretli']]},
+  not:'Villa isimleri, ölçüler, restoran, spa ve aktivite bilgileri otelin resmi sitesinden ve bilgi formundan (sixsenses.com, Aralık 2026) alınmıştır; değişebilir, rezervasyonda teyit ediyoruz. Otelin tepedeki ana havuzu ve Dining on the Hill, yeni bir restoran çalışması nedeniyle 7 Ekim – 30 Kasım 2026 arasında kapalıydı.'
 });
 DETAY('w-koh-samui',{
   konum:'Maenam · Maenam ile Bophut arasındaki yarımada · havalimanına ~15 dk',
@@ -10067,7 +10087,7 @@ BALAYI('vana-belle-koh-samui',{not:'Otelin 3 gecelik ücretli "Romance Escape" p
 BALAYI('banyan-tree-samui',{sart:'Banyan Tree Connections, konaklamaya ek olarak satın alınan, en az 3 gecelik ücretli bir çift programıdır; iki kişiliktir, 1 Nisan 2026\'dan itibaren geçerlidir.',not:'Otelin çiftlere özel "Banyan Tree Connections" wellbeing programı. Ayrıca Destination Dining ile plajda ya da Infinity Point\'te romantik akşam yemeği ayarlayabiliriz. Güncel fiyatı rezervasyonda teyit ediyoruz.',liste:['The Edge\'de günlük kahvaltı','Wellbeing danışmanlığı (30 dk) ve çift yogası (60 dk)','Ses terapisi meditasyonu (60 dk)','Bitkisel masaj yağı ve refleksoloji atölyesi','Time Together spa bakımı (60 dk) x 2','Koyda kano gezisi ve Muay Thai\'ye giriş','Mutfak atölyesi','Özel plajda 4 çeşit Batı ya da Tay akşam yemeği','Villada günlük sağlıklı atıştırmalıklar, karşılama ve veda hediyesi']});
 BALAYI('samaraya-wellness-resort',{not:'Otelin yayınlanmış bir balayı paketi yok; balayı ikramlarını rezervasyon sırasında sizin için otele soruyor ve teyit ediyoruz. Birlikte Watsu ya da masaj gibi ücretli deneyimleri de sizin için ayarlayabiliriz.',liste:[]});
 BALAYI('secret-pool-villas-library',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
-BALAYI('six-senses-samui',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
+BALAYI('six-senses-samui',{not:'Otelin sitesinde şu anda güncel bir balayı paketi yayında değil; balayı ikramlarını rezervasyon sırasında sizin için otele soruyor ve teyit ediyoruz. Dining by the Edge\'de iki kişilik gün batımı yemeği ya da Dining on the Rocks\'ta özel masa gibi ücretli deneyimleri de ayarlayabiliriz.',liste:[]});
 BALAYI('w-koh-samui',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
 BALAYI('the-ritz-carlton-koh-samui',{not:'Otelin balayı ikramlarını ve varsa romantik paketlerini rezervasyon sırasında sizin için teyit ediyoruz.',liste:[]});
 BALAYI('conrad-koh-samui',{not:'Otelin şu anda yayınlanmış bir balayı paketi yok; balayı ikramlarını rezervasyon sırasında sizin için otele soruyor ve teyit ediyoruz. İskelede, kumsalda ya da Jahn\'da baş başa akşam yemeği gibi ücretli romantik deneyimleri de sizin için ayarlayabiliriz.',liste:[]});
