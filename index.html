@@ -13620,10 +13620,31 @@ const escH = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>'
 function openAsk(h, i){
   const o = HOTEL[h]; askCtx = {slug:h, otel:o.ad, oda: i>=0 ? o.odalar[i].ad : ''};
   $('#mSub').textContent = askCtx.otel + (i>=0 ? ' · ' + askCtx.oda : '');
-  $('#mForm').style.display=''; $('#mDone').classList.remove('on'); $('#modal').classList.add('on');
+  $('#mForm').style.display=''; $('#mDone').classList.remove('on'); $('#modal').classList.add('on'); if(window.tarihKural) tarihKural();
 }
+/* Tarih kuralı: giriş bugünden önce olamaz, çıkış girişten en az 1 gün sonra olmalı */
+(function(){
+  const fm = $('#mForm'), gi = fm.elements['in'], co = fm.elements['out'];
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  const ertesi = s => { const [y,m,d] = s.split('-').map(Number); return iso(new Date(y, m-1, d+1)); };
+  const bugun = () => iso(new Date());
+  window.tarihKural = () => {
+    gi.min = bugun();
+    if(gi.value && gi.value < gi.min) gi.value = '';
+    co.min = gi.value ? ertesi(gi.value) : ertesi(gi.min);
+    if(co.value && co.value < co.min) co.value = '';
+    co.setCustomValidity('');
+  };
+  gi.addEventListener('change', () => { tarihKural(); if(gi.value && !co.value) { co.value = ertesi(gi.value); } });
+  co.addEventListener('change', () => { tarihKural(); });
+  co.addEventListener('focus', tarihKural); gi.addEventListener('focus', tarihKural);
+  tarihKural();
+})();
 $('#mForm').addEventListener('submit', e => {
   e.preventDefault(); const f = new FormData(e.target);
+  { const gi = e.target.elements['in'], co = e.target.elements['out'];
+    if(!gi.value || !co.value || co.value <= gi.value){ co.setCustomValidity('Çıkış tarihi giriş tarihinden sonra olmalı.'); co.reportValidity(); co.focus(); return; }
+    co.setCustomValidity(''); }
   const ad = f.get('name').trim(), tel = f.get('tel').trim(), note = (f.get('note')||'').trim();
   const ch = +f.get('ch'), gece = geceSay(f.get('in'), f.get('out'));
   const oda = askCtx.oda || 'Önerilerinizi bekliyorum';
