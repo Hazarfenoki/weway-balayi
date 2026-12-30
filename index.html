@@ -10022,16 +10022,42 @@ DETAY('w-koh-samui',{
   yemek:[['Namu','İmza restoran; yaratıcı, çağdaş Japon mutfağı.'],['The Kitchen Table','Gün boyu açık; Tay ve uluslararası mutfak.'],['Beach Grill','Sahilde rahat ızgara lezzetleri.'],['WOOBAR','Manzaralı lounge bar; akşamları ateş şovu.']]
 });
 DETAY('the-ritz-carlton-koh-samui',{
-  konum:'Choeng Mon · adanın kuzeydoğu ucu, özel koy · havalimanına ~15 dk',
-  kisa:'Eski bir hindistan cevizi plantasyonunun 23 hektarına yayılan, iki beyaz kumlu plajı ve okyanusa bakan havuzlu villalarıyla adanın en büyük lüks resortu.',
-  tanitim:['The Ritz-Carlton, Koh Samui, adanın kuzeydoğu ucunda özel bir koyda, eski bir hindistan cevizi plantasyonunun yaklaşık 23 hektarlık arazisinde yer alıyor. 2017\'de açılan resort, iki beyaz kumlu plaja sahip.','175 süit ve havuzlu villa, hindistan cevizi ağaçlarının arasından yamaca doğru tırmanıyor; en iyi villalar körfeze tepeden bakıyor. Spa Village Koh Samui, Muay Thai dersleri ve Güney Tay yemek kursları resortun öne çıkan deneyimleri.'],
-  facts:[['Konum','Choeng Mon · kuzeydoğu'],['Transfer','Araçla · ~15 dk'],['Konaklama','175 süit ve villa'],['Öne çıkan','Spa Village · 2 plaj']],
+  odaBaslik:'Süitler ve havuzlu villalar',
+  konum:'Choeng Mon · adanın kuzeydoğu ucu, özel koy · havalimanına araçla ~15 dk (6 km)',
+  kisa:'Adanın kuzeydoğu ucunda, özel bir koyda, eski bir hindistan cevizi plantasyonunun 23 hektarına yayılan tamamı süit ve villa bir resort; yenilenen havuzlu villaları, deniz canlılarıyla dolu kendi yapay resifi Swim Reef ve Spa Village\'ıyla.',
+  tanitim:['The Ritz-Carlton, Koh Samui, adanın kuzeydoğu ucunda güneşli, özel bir koyda, eski bir hindistan cevizi plantasyonunun yaklaşık 23 hektarlık (58 dönüm) arazisinde. Tasarımı Güney Tay mimarisini çağdaş konforla buluşturuyor; resortun iki beyaz kumlu plajı var.','175 süit ve havuzlu villa hindistan cevizi ağaçlarının gölgesinde, bahçeye ya da Tayland Körfezi\'ne bakıyor. Süitler ve villalar yakın zamanda yenilendi; en küçük süit bile 93 m². Her havuzlu villada geniş bir teras var; Ultimate Pool Villa\'lar körfeze panoramik bakıyor.','Resortun simgesi Swim Reef: 50\'den fazla deniz canlısı türünün yaşadığı, şnorkelle yüzülen yapay bir resif. Spa Village Koh Samui, Songkran festivalinden esinlenen imza ritüeli Songkran Shower ile tanınıyor. Günde iki kez oda temizliği ve akşam yatak hazırlığı yapılıyor.'],
+  facts:[['Konum','Choeng Mon · kuzeydoğu'],['Transfer','Araçla · ~15 dk (6 km)'],['Konaklama','175 süit ve villa · 8 tip'],['Plaj','2 özel plaj, özel koy'],['Havuz','Resort havuzu · Swim Reef · spa havuzu · villalarda özel havuz'],['Giriş / Çıkış','15:00 / 12:00'],['Öne çıkan','Swim Reef · Spa Village']],
   odalar:[
-    ODA('Terrace Suite','Süit','2 kişi',null,['Geniş teras','Bahçe ya da deniz manzarası']),
-    ODA('Pool Villa','Villa · havuzlu','2 kişi',null,['Özel havuz','Bahçe içinde']),
-    ODA('Ocean View Pool Villa','Villa · havuzlu','2 kişi',null,['Körfez manzarası','Özel havuz'])
+    ODA('Garden Suite','Süit · 1 yatak odası, bahçe manzaralı','2 kişi',93,['Büyük yatak (king)','Balkon','Ayrı oturma alanı','Yeni yenilendi']),
+    ODA('Terrace Suite','Süit · 1 yatak odası, resort manzaralı','2 kişi',93,['Geniş teras','Ayrı oturma alanı','Bahçe ya da kısmi deniz manzarası','Yeni yenilendi']),
+    ODA('Select Terrace Suite Twin','Süit · 1 yatak odası, iki ayrı yatak','3 kişi',93,['İki tek kişilik yatak ve çekyat','Balkon, resort manzarası','Ayrı oturma alanı','Yeni yenilendi']),
+    ODA('2 Bedroom Terrace Suite','Süit · 2 yatak odası, resort manzaralı','4 kişi',186,['1. oda büyük yatak, 2. oda iki tek kişilik yatak','Teras','İki oturma alanı ve iki banyo','Aileler ya da iki çift için']),
+    ODA('2 Bedroom Ocean View Suite','Süit · 2 yatak odası, deniz manzaralı','4 kişi',186,['1. oda büyük yatak, 2. oda iki tek kişilik yatak','Panoramik deniz manzaralı balkon','İki oturma alanı ve iki banyo','Aileler ya da iki çift için']),
+    ODA('Tropical Pool Villa','Villa · havuzlu, resort manzaralı','2 kişi',97,['Özel havuz','Büyük yatak (king)','Geniş teras ve balkon','Tropik bahçe içinde']),
+    ODA('Exclusive Pool Villa','Villa · havuzlu, deniz manzaralı','2 kişi',97,['Özel havuz','Büyük yatak (king)','Deniz manzaralı geniş teras','Yeni yenilendi']),
+    ODA('Ultimate Pool Villa','Villa · havuzlu, panoramik deniz manzaralı','2 kişi',97,['Körfeze panoramik bakan özel havuz','Büyük yatak (king)','Geniş teras','Resortun en manzaralı tek yatak odalı villası']),
+    ODA('Villa Kasara','İmza villa · 3 yatak odası','6 kişi',255,['İki büyük yatak odası ve iki tek kişilik yataklı üçüncü oda','İki katlı; geniş özel sonsuzluk havuzu','Panoramik manzaralı çatı terası','Ayrı oturma ve yemek salonu'])
   ],
-  yemek:[['Baan Talat','Tay pazar yerinden esinlenen, adanın lezzetlerini sunan restoran.'],['Diğer restoran ve barlar','Resortta altı yeme-içme noktası bulunuyor.']]
+  yemek:[
+    ['Shook!','Kahvaltı restoranı; Asya ve Batı mutfağından kahvaltılık, sağlıklı seçenekler, Tay yemekleri ve ev yapımı pastalar. Her gün 06.30–10.30.'],
+    ['Pak Tai','Geleneksel Güney Tay mutfağı, özel bir Tay köşkünde (sala). Pazartesi–cuma ve pazar 18.00–22.00; cumartesi kapalı. Rezervasyonla.'],
+    ['The View Dining','Resortun en tepesinde Akdeniz mutfağı; seçkin şarap listesi ve canlı saksafon eşliğinde. Pazartesi, salı, cuma–pazar 18.00–22.00.'],
+    ['The Ranch','Kuru dinlendirilmiş biftekler ve deniz ürünleri, şarap eşleştirmeleriyle. Çarşamba–pazar 18.30–22.00. Rezervasyonla.'],
+    ['Sea Breeze Grill','Plaj kenarında, odun kömüründe ızgara deniz ürünleri; ateş dansı gösterisi eşliğinde. Pazartesi, çarşamba ve cuma 18.30–22.00.'],
+    ['Baan Talat','Tay pazar yerini canlandıran akşam: canlı pişirme tezgâhları, cızırdayan woklar, geleneksel Tay dansı ve canlı müzik. Yalnızca cumartesi 18.30–22.00.'],
+    ['One Rai','Baharatlı, yavaş pişirilmiş Hint yemekleri. Pazartesi–cuma 18.00–22.00.'],
+    ['Sea Salt','Deniz manzaralı, gündüz restoranı; dünya klasikleri ve Tay lezzetleri. Her gün 11.00–18.00.'],
+    ['Tides','Havuz başında tiki kokteylleri ve hafif atıştırmalıklar. Her gün 11.00–18.00.'],
+    ['Tides Upper Deck','Gün batımına bakan üst kat barı; Tay esintili kokteyller ve Asya mezeleri. Cumartesi hariç her gün 18.00–22.00.'],
+    ['One Rai Bar','Açık havada dairesel bar; klasik ve yorumlanmış kokteyller. Her gün 18.00–23.00.']
+  ],
+  spa:{baslik:'Spa Village Koh Samui', alt:'Yerel doğal malzemeler ve bölgenin geleneksel şifa yöntemleri; imza ritüeli Songkran Shower.',
+    metin:['Spa Village, yerel malzemelerin ve kuşaklardır süren şifa geleneklerinin üzerine kurulu. Bakımlardan önce, Tay yeni yılı Songkran\'daki su şenliğinden esinlenen imza ritüel Songkran Shower uygulanıyor. Spa her gün 10.00–21.00 arası açık ve randevuyla çalışıyor.','Spa köyünde 8 bakım süiti, 2 tırnak köşkü, yoga köşkü, kabanalı kulaç havuzu, dinlenme köşkü ve berber köşkü var. Resmi sitede bakım fiyatları yayınlanmıyor; çift masajınızı seyahatten önce sizin için ayarlayabiliriz.'],
+    liste:[['Samui\'s Coconut Heritage','Deluxe Songkran Shower, hindistan cevizi peelingi, 90 dakikalık Coconut Flow masajı ve hindistan cevizli saç maskesi'],['Blessed Flowers','Masada hazırlanan çiçek ve aloe peelingi, çiçekli kompresler ve enerji hatları boyunca ritmik masaj'],['Thai Herbal Facial','Demirhindi, zerdeçal, bal ve beyaz kilin kullanıldığı yüz bakımı; bitki keseli omuz masajı ve bitki kompresi'],['Songkran Shower','Seçili bakımlardan önce imza ön ritüel'],['Diğer hizmetler','Çift masajı, vücut peelingi, ayak banyosu, manikür ve pedikür, erkek bakımı']]},
+  aktivite:{baslik:'Aktiviteler', alt:'Kendi resifinde şnorkel, Muay Thai, Güney Tay yemek kursu ve sürat teknesiyle adalar.',
+    metin:['Swim Reef, 50\'den fazla deniz canlısı türünün yaşadığı yapay bir resif: her gün 12.00 ve 13.00\'te rehberli 30 dakikalık şnorkel, 16.00\'da balık besleme yapılıyor. Resortun kendi Muay Thai ringinde eğitmenlerle ders alabilir, 24 saat açık spor salonunu kullanabilirsiniz.','Southern Gastronomic Journey yemek kursunda önce yerel pazarı geziyor, ardından Güney Tay yemeklerini kendiniz pişiriyorsunuz. Resortun sürat teknesi ve yatıyla en fazla 10 kişilik turlar yapılıyor: Ang Thong Deniz Milli Parkı, Koh Tao ve Koh Nang Yuan, Koh Phangan, yunus izleme ve iki saatlik gün batımı turu.'],
+    liste:[['Swim Reef','Rehberli şnorkel her gün 12.00 ve 13.00 · balık besleme 16.00'],['Muay Thai','Resortun ringinde eğitmenle ders'],['Yemek kursu','Yerel pazar gezisi ve Güney Tay mutfağı dersi'],['Gün batımı turu','Sürat teknesiyle 2 saat'],['Tekne turları','Ang Thong, Koh Tao ve Koh Nang Yuan, Koh Phangan · en fazla 10 kişi'],['Spor salonu','7/24 açık'],['Yakın çevre','Big Buddha, Fisherman\'s Village (cuma akşamı yürüyüş pazarı), Chaweng plajı']]},
+  not:'Süit ve villa isimleri, restoran saatleri, spa ve aktivite bilgileri otelin resmi sitesinden (ritzcarlton.com, Aralık 2026) alınmıştır. Resmi sitede yalnızca en küçük süitin ölçüsü (93 m²) verildiği için diğer metrekareler yaklaşıktır ve rezervasyonda teyit edilir. Fiyatlara %10 servis ve %7 KDV eklenir.'
 });
 DETAY('conrad-koh-samui',{
   odaBaslik:'Havuzlu villalar',
