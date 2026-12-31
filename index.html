@@ -10190,16 +10190,34 @@ DETAY('the-library-koh-samui',{
   not:'Oda isimleri, ölçüler, restoran saatleri ve olanaklar otelin resmi sitesinden (thelibrarysamui.com, Aralık 2026) alınmıştır; değişebilir, rezervasyonda teyit ediyoruz. Menü fiyatlarına %10 servis ve %7 KDV eklenir.'
 });
 DETAY('vana-belle-koh-samui',{
-  konum:'Chaweng Noi · özel koy · havalimanına ~15–20 dk',
-  kisa:'Chaweng Noi\'nin sakin ucunda, yağmur ormanının içinde; her süit ve villası özel havuzlu, 180 metrelik özel kumsalı ve plaja bakan sonsuzluk havuzuyla bir Luxury Collection resortu.',
-  tanitim:['Vana Belle, Chaweng Noi plajının güney ucunda, yağmur ormanıyla çevrili sakin bir koyda. Adı "güzel orman" anlamına geliyor; resort Marriott\'un Luxury Collection markasının parçası.','72 havuzlu süit ve 7 havuzlu villanın tamamı özel havuzlu ve çoğu Siam Körfezi\'ne bakıyor. 180 metrelik beyaz kumlu plaj, plaja bakan sonsuzluk havuzu ve Vana Spa\'nın dört elli imza masajı öne çıkıyor. Chaweng\'in canlı merkezine kısa bir sürüş mesafesinde.'],
-  facts:[['Konum','Chaweng Noi'],['Transfer','Araçla · ~15–20 dk'],['Konaklama','72 süit · 7 villa'],['Öne çıkan','180 m özel kumsal']],
+  odaBaslik:'Havuzlu süitler ve villalar',
+  konum:'Chaweng Noi · sakin bir koy, plaja sıfır · havalimanına araçla ~15 dk',
+  kisa:'Chaweng Noi\'nin sakin koyunda, yağmur ormanının içinde; 79 süit ve villasının tamamı özel havuzlu, plaja bakan sonsuzluk havuzu ve köpüklü şaraplı imza kahvaltısıyla bir Luxury Collection resortu.',
+  tanitim:['Vana Belle, Chaweng Noi plajının sakin bir koyunda, tropik ormanlar ve bahçelerle çevrili. Tayca "vana" orman, "belle" ise güzel demek; adı bu küçük ve samimi plaj resortunun havasını anlatıyor. Resort, Marriott\'un The Luxury Collection markasının parçası ve 2013\'te açıldı.','79 süit ve villanın her birinde özel havuz ve geniş bir teras var; kimi plaja ve Siam Körfezi\'ne, kimi yağmur ormanına bakıyor. Odalarda Luxury Collection yatakları ve mermer banyolar bulunuyor. Grand Pool Suite, Vana Belle Suite ve Tropical Pool Villa misafirlerine kişisel butler hizmeti ve her sabah köpüklü şaraplı imza kahvaltısı sunuluyor.','Plaja bakan tatlı su sonsuzluk havuzu, Tay mitolojisinden esinlenen Vana Spa ve kumsalda, kayaların üzerinde ya da gizli göl Secret Pond\'da kurulan romantik akşam yemekleri, Chaweng\'in canlılığına yakın ama sakin bir balayı isteyen çiftler için.'],
+  facts:[['Konum','Chaweng Noi · özel koy'],['Transfer','Araçla · ~15 dk'],['Konaklama','79 süit ve villa · 6 tip'],['Plaj','Chaweng Noi plajı, resortun önünde'],['Havuz','Her süit ve villada özel havuz · plaja bakan sonsuzluk havuzu'],['Öne çıkan','Butler hizmeti · köpüklü şaraplı kahvaltı']],
   odalar:[
-    ODA('Deluxe Pool Suite','Süit · havuzlu','2 kişi',86,['Özel havuz','Mermer banyo','Kısmi deniz manzarası']),
-    ODA('Vana Belle Suite','Süit · havuzlu','2 kişi',172,['Deniz manzarası','Geniş teras ve havuz']),
-    ODA('Pool Villa','Müstakil villa','2+ kişi',null,['Terası çevreleyen havuz','Daha fazla mahremiyet'])
+    ODA('Jungle Pool Suite','Süit · havuzlu, orman ve bahçe manzaralı','2 kişi',null,['Özel havuz ve teras','Yağmur ormanı manzarası','Mermer banyo','Luxury Collection yatağı']),
+    ODA('Ocean Pool Suite','Süit · havuzlu, deniz manzaralı','2 kişi',null,['Özel havuz ve teras','Siam Körfezi manzarası','Açık havada küvet','Mermer banyo']),
+    ODA('Premium Ocean Pool Suite','Süit · havuzlu, daha geniş deniz manzaralı','2 kişi',null,['Özel havuz ve teras','Daha açık deniz manzarası','Mermer banyo ve yağmur duşu','Luxury Collection yatağı']),
+    ODA('Grand Pool Suite','Süit · havuzlu, bahçe manzaralı','2 kişi',128,['Özel havuz','Kişisel butler hizmeti','Köpüklü şaraplı imza kahvaltı','Plaja kısa yürüme mesafesi']),
+    ODA('Vana Belle Suite','Süit · havuzlu, panoramik deniz manzaralı','2 kişi',172,['Özel havuz ve geniş teras','Kişisel butler hizmeti','Köpüklü şaraplı imza kahvaltı','Romantik balayı için önerimiz']),
+    ODA('Tropical Pool Villa','Villa · havuzlu, plaja birkaç adım','2 kişi',211,['Özel havuz ve geniş teras','Plaja doğrudan erişim','Kişisel butler hizmeti','Köpüklü şaraplı imza kahvaltı'])
   ],
-  yemek:[['Kiree','Kahvaltı ve akşam yemeği; uluslararası mutfak.'],['Panali','Plaja bakan, Güney Tay mutfağı.']]
+  yemek:[
+    ['Kiree','Siam Körfezi\'ne bakan İtalyan restoranı: el yapımı makarnalar, özel et kesimleri ve deniz ürünleri. Sabahları resortun köpüklü şaraplı imza kahvaltısı da burada.'],
+    ['Panali','Kumsalda, hindistan cevizi ağaçlarının altında Güney Tay mutfağı; Tom Yum Goong ve Pad Thai gibi klasikler.'],
+    ['Pool Bar','Sonsuzluk havuzunun yanında, sazdan çatılı bar; resortun imza kokteyli Golden Storm, Tay romları, pizza, sandviç ve salatalar.'],
+    ['Khongkwan Space & Lobby Lounge','Körfeze panoramik bakan açık hava lobi salonu; özel viskiler, şaraplar ve kokteyller.'],
+    ['Jib Nam Cha','Tatlı ve tuzlu ikramlarla ikindi çayı; 2 saat önceden Pool Bar ya da Lobby Lounge\'dan rezervasyonla.'],
+    ['Romantik özel yemekler','Kumsalda mum ışığında 4 aşamalı akşam yemeği, kayaların üzerinde ya da gizli göl Secret Pond\'da yemek, villanızın terasında özel akşam yemeği. Balayı akşamınız için sizin adınıza ayarlıyoruz.']
+  ],
+  spa:{baslik:'Vana Spa', alt:'Tay mitolojisindeki efsanevi Himavanta ormanından esinlenen spa; imza masajı Siam Boran.',
+    metin:['Vana Spa, Tay mitolojisinin dört kahramanı Manorah, Matthana, Rodjana ve Busaba\'nın adını taşıyan 4 çift kişilik bakım odasıyla hizmet veriyor; ikisinde buhar odası ve köpük banyosu var. Bakımlarda geleneksel Tay ve Avrupa teknikleri, doğal yağ ve losyonlarla birleşiyor.','Çiftler için tasarlanan imza ritüeller, masajlar ve Thalgo yüz bakımları sunuluyor. Resmi sitede bakım fiyatları yayınlanmıyor; çift masajınızı seyahatten önce sizin için ayarlayabiliriz.'],
+    liste:[['Signature Rituals','Manorah, Matthana, Rodjana ve Busaba hikâyelerinden esinlenen, çift spa süitlerinde uygulanan ritüeller'],['Siam Boran','Resortun imza geleneksel Tay masajı'],['Masajlar','Tay anlatılarından esinlenen rahatlatıcı masaj terapileri'],['Thalgo yüz bakımları','Deniz kaynaklı profesyonel yüz bakımları'],['Çift bakımları','Rejuvenating Couples Treatments']]},
+  aktivite:{baslik:'Aktiviteler', alt:'Plaja bakan sonsuzluk havuzu, yoga ve Tay boksu dersleri, 24 saat açık spor salonu.',
+    metin:['Plajın hemen yanındaki tatlı su sonsuzluk havuzunda ücretsiz kabanalar, sığ bölümde şezlonglar ve bir jakuzi var; geceleri havuz renkli ışıklarla aydınlanıyor.','Haftalık programda yoga, meditasyon, pilates, Tay boksu ve su aerobiği dersleri yer alıyor; kumsalda, havuz başında ya da spor salonunda kişisel antrenör de ayarlanabiliyor (ek ücretli olabilir). Fil Barınağı, Big Buddha tapınağı (Wat Phra Yai) ve Chaweng plajı resorta yakın.'],
+    liste:[['Sonsuzluk havuzu','Plaja bakan, kabanalı ve jakuzili'],['Spor salonu','7/24 açık, Life Fitness ekipmanları'],['Dersler','Yoga, meditasyon, pilates, Tay boksu, su aerobiği'],['Kişisel antrenör','Kumsalda ya da havuz başında, istek üzerine'],['Yakın çevre','Fil Barınağı, Big Buddha (Wat Phra Yai), Chaweng plajı']]},
+  not:'Süit ve villa isimleri, restoranlar, spa ve aktivite bilgileri otelin resmi sitesinden (marriott.com, Aralık 2026) alınmıştır. Resmi sitede yalnızca Grand Pool Suite, Vana Belle Suite ve Tropical Pool Villa ölçüleri yayınlanıyor; diğer süitlerin metrekaresini rezervasyonda teyit ediyoruz.'
 });
 DETAY('silavadee-pool-spa-resort',{
   odaBaslik:'Jakuzili odalar ve havuzlu villalar',
