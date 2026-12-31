@@ -553,9 +553,13 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
   <canvas id="yyKanvas" aria-hidden="true"></canvas>
   <script>(function(){
     var d=new Date(), m=d.getMonth(), g=d.getDate();
-    var acik=(m===11&&g>=20)||(m===0&&g<=10)||/[?&]yeniyil=1/.test(location.search);
-    if(!acik) return;
+    /* 20 Aralık'tan yılbaşı gece yarısından 10 dakika sonrasına kadar (İstanbul saati); sonra sayfa normale döner */
     var yil=(m===11)?d.getFullYear()+1:d.getFullYear();
+    var test=(location.search.match(/[?&]test=(\d+)/)||[])[1];
+    var hedef=test? Date.now()+test*1000 : Date.UTC(yil,0,1,-3,0,0), bitis=hedef+(test?60000:600000);
+    var acik=((m===11&&g>=20)||m===0) && Date.now()<bitis;
+    if(/[?&]yeniyil=1/.test(location.search)) acik=true;
+    if(!acik) return;
     document.body.classList.add('yy');
     var hc=document.getElementById('heroCenter');
     if(hc){
@@ -568,13 +572,14 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
     var k=document.querySelector('#kapi .kin h1');
     if(k){ var e=document.createElement('div'); e.className='kyy'; e.textContent='✦ Mutlu Yıllar '+yil+' ✦'; k.parentNode.insertBefore(e,k); }
     /* geri sayım: İstanbul saatiyle yılbaşı gece yarısı; dünyanın arkasında, mat */
-    var test=(location.search.match(/[?&]test=(\d+)/)||[])[1];
-    var hedef=test? Date.now()+test*1000 : Date.UTC(yil,0,1,-3,0,0);
     var sy=document.createElement('div'); sy.id='yySayac'; sy.setAttribute('aria-hidden','true');
     var gl=document.getElementById('globe'); gl.parentNode.insertBefore(sy,gl);
     var iki=function(n){return (n<10?'0':'')+n;};
     window.yyCosku=0;
+    var gn=[];
+    function kapat(){ window.yyBitti=1; document.body.classList.remove('yy'); gn.forEach(function(x){ if(x&&x.parentNode) x.parentNode.removeChild(x); }); }
     function sayac(){
+      if(Date.now()>=bitis&&!/[?&]yeniyil=1/.test(location.search)){ if(!window.yyBitti) kapat(); return; }
       var k=hedef-Date.now();
       if(k<=0){ sy.className='yil'; sy.innerHTML='<div class="r">'+yil+'</div>';
         if(!window.yyBasladi){ window.yyBasladi=1; if(k>-120000) window.yyCosku=Date.now()+75000; } return; }
@@ -585,6 +590,7 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
       var U=function(v,e){return '<div class="u"><div class="r">'+v+'</div><div class="e">'+e+'</div></div>';};
       sy.innerHTML='<div class="ik"><div>'+U(A[0],A[3])+'<div class="ay">:</div>'+U(A[1],A[4])+'</div><div></div><div>'+U(A[2],A[5])+'</div></div>';
     }
+    gn.push(sy,document.getElementById('yyKanvas'),document.querySelector('.yy-ust'),document.querySelector('.yy-alt'),document.querySelector('#kapi .kyy'));
     sayac(); setInterval(sayac,250);
     var cv=document.getElementById('yyKanvas'); if(!cv||!cv.getContext) return;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -597,6 +603,7 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
     function patla(x,y,r,b){ var n=(b?90:46)+((Math.random()*24)|0); for(var i=0;i<n;i++){ var a=Math.PI*2*i/n, h=(b?1.8:1.2)+Math.random()*(b?3.6:2.4);
       P.push({x:x,y:y,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,r:Math.random()<.25?'#FFFFFF':r,s:1+Math.random()*1.4}); } }
     function kare(t){
+      if(window.yyBitti) return;
       if(document.hidden||!document.getElementById('home').classList.contains('on')){ requestAnimationFrame(kare); return; }
       if(!t0) t0=t;
       c.globalCompositeOperation='destination-out'; c.fillStyle='rgba(0,0,0,.22)'; c.fillRect(0,0,W,H);
