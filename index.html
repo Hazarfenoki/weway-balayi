@@ -10091,16 +10091,37 @@ DETAY('six-senses-samui',{
   not:'Villa isimleri, ölçüler, restoran, spa ve aktivite bilgileri otelin resmi sitesinden ve bilgi formundan (sixsenses.com, Aralık 2026) alınmıştır; değişebilir, rezervasyonda teyit ediyoruz. Otelin tepedeki ana havuzu ve Dining on the Hill, yeni bir restoran çalışması nedeniyle 7 Ekim – 30 Kasım 2026 arasında kapalıydı.'
 });
 DETAY('w-koh-samui',{
-  konum:'Maenam · Maenam ile Bophut arasındaki yarımada · havalimanına ~15 dk',
-  kisa:'Tayland\'ın ilk W oteli; iki plaj arasındaki yarımadaya kurulu, tamamı özel havuzlu 74 villası ve canlı bar sahnesiyle eğlenceli bir lüks resort.',
-  tanitim:['W Koh Samui, adanın kuzey kıyısında Maenam ile Bophut plajlarının buluştuğu küçük bir yarımadada. 2010\'da açılan otel, W markasının Tayland\'daki ilk oteli ve W\'nin enerjik tasarım anlayışını tropik ada hayatıyla birleştiriyor.','74 villanın tamamı özel havuzlu; villalar yaklaşık 163 m² ile 890 m² arasında değişiyor. Gün batımı ve gün doğumunu birlikte gören konumu, WOOBAR\'daki akşam ateş şovları ve Japon restoranı Namu öne çıkıyor.'],
-  facts:[['Konum','Maenam · yarımada'],['Transfer','Araçla · ~15 dk'],['Konaklama','74 havuzlu villa'],['Öne çıkan','WOOBAR · Namu']],
+  odaBaslik:'Havuzlu villalar',
+  konum:'Maenam · Maenam ile Bophut plajları arasındaki yarımada · havalimanına araçla ~15 dk',
+  kisa:'Tayland\'ın ilk W oteli; iki plaj arasında denize uzanan bir yarımadada, tamamı özel havuzlu 74 villası, gün batımında ateş şovlu WOOBAR\'ı ve Asya\'nın ilk Thaimazcal buhar odasıyla AWAY Spa\'sı olan enerjik bir lüks resort.',
+  tanitim:['W Koh Samui, adanın kuzey kıyısında, Maenam ile Bophut plajlarının arasında Koh Phangan\'a doğru uzanan küçük bir yarımadada. Bu konum resorta iki ayrı plaj kazandırıyor: bir yanda Maenam\'ın gün batımı, öbür yanda Bophut\'un gün doğumu. 2010\'da açılan otel, W markasının Tayland\'daki ilk oteli.','74 villanın her birinde özel havuz ve teras var. İç mekânları ödüllü tasarımcı Carl Almeida (P49 Design) imzalı; özel yapım mobilyalar, geniş banyolar, mini bar ve dondurma ikramı villaların standart parçası. Whatever/Whenever hizmeti, villadaki telefonun bir tuşuyla gün batımı teknesinden restoran rezervasyonuna kadar her isteği karşılıyor.','Gündüz sakin, akşam canlı bir resort: WOOBAR\'da DJ setleri ve her akşam ateş şovu, Namu\'da çağdaş Japon mutfağı, kumsalda mum ışığında akşam yemekleri ve villanın havuzunda yüzen kahvaltı. Eğlenceyi de seven balayı çiftleri için.'],
+  facts:[['Konum','Maenam · yarımada, iki plaj'],['Transfer','Araçla · ~15 dk'],['Konaklama','74 havuzlu villa · 8 tip'],['Plaj','Özel plaj, Koh Phangan manzaralı'],['Havuz','Her villada özel havuz · ana havuz WET'],['Öne çıkan','WOOBAR ateş şovu · Whatever/Whenever hizmeti']],
   odalar:[
-    ODA('Tropical Haven Villa','Villa · havuzlu','2 kişi','163',['Özel havuz','Tropik bahçe']),
-    ODA('Ocean Haven Villa','Villa · havuzlu','2 kişi',null,['Deniz manzarası','Özel havuz']),
-    ODA('Ocean Front Haven Villa','Villa · denize sıfır','2 kişi',null,['Denize en yakın konum','Özel havuz'])
+    ODA('Deluxe Villa','Villa · havuzlu, bahçe manzaralı','2 kişi',163,['Özel havuz ve teras','Büyük yatak (king) ya da iki queen yatak','Tropik bahçe içinde','Geniş banyo']),
+    ODA('Superior Villa','Villa · havuzlu, bahçe manzaralı','2 kişi',223,['Özel havuz ve teras','Büyük yatak (king) ya da iki queen yatak','Daha geniş yaşam alanı','Tropik bahçe içinde']),
+    ODA('Premier Villa','Villa · havuzlu, deniz manzaralı','2 kişi',null,['Özel havuz','Büyük yatak (king)','Körfez ve Koh Phangan manzarası','Geniş teras']),
+    ODA('Premier Beachfront Villa','Villa · havuzlu, plaja sıfır','2 kişi',null,['Özel havuz','Büyük yatak (king)','Plaja doğrudan erişim','Balayı için önerimiz']),
+    ODA('Escape Pool Villa','Premium villa · havuzlu, bahçe içinde','2 kişi',350,['Özel havuz','Büyük yatak (king)','Ayrı oturma ve yemek odası','Bahçe içinde tam mahremiyet']),
+    ODA('Ocean Escape Pool Villa','Premium villa · havuzlu, plaja sıfır, deniz manzaralı','2 kişi',350,['Özel havuz','Büyük yatak (king)','Plaja doğrudan erişim, gün batımı manzarası','Ayrı oturma ve yemek odası']),
+    ODA('Penthouse Pool Villa','Premium villa · 2 yatak odası, deniz manzaralı','4 kişi',null,['Özel havuz','1. oda büyük yatak, 2. oda iki queen yatak','İki banyo, ayrı yemek salonu','Aileler ya da iki çift için']),
+    ODA('Grand Residence Pool Villa','İmza villa · 2 katlı, 4 yatak odası','8 kişi',null,['Sonsuzluk havuzlu geniş balkon','Plaj manzarası','İki ana yatak odası ve iki misafir odası','Resortta tek'])
   ],
-  yemek:[['Namu','İmza restoran; yaratıcı, çağdaş Japon mutfağı.'],['The Kitchen Table','Gün boyu açık; Tay ve uluslararası mutfak.'],['Beach Grill','Sahilde rahat ızgara lezzetleri.'],['WOOBAR','Manzaralı lounge bar; akşamları ateş şovu.']]
+  yemek:[
+    ['Namu','Çağdaş Japon mutfağı, Asya lezzetleriyle; gün batımına karşı yaratıcı tabaklar.'],
+    ['The Kitchen Table','Denize bakan teraslı gün boyu restoran; Tay köri\'den gurme pizzaya, yerel ve dünya mutfağı.'],
+    ['SIP & Beach Grill','Kumsalda açık hava gün batımı barı ve ızgara; özel kokteyller, soğuk bira ve dev oyunlar.'],
+    ['WOOBAR','Resortun simgesi olan manzaralı bar; DJ setleri, ışık tasarımı ve her akşam ateş şovu.'],
+    ['W Lounge','Lobi barı; renkli kokteyller ve açık hava terasından manzara.'],
+    ['Tonic Bar','AWAY Spa\'da taze sıkma meyve suları, smoothie\'ler ve hafif atıştırmalıklar.'],
+    ['Romantik özel yemekler','Gün batımında kumsalda akşam yemeği, villanızın bahçesinde mum ışığında yemek, yatakta kahvaltı ya da havuzda yüzen kahvaltı. Balayı akşamınız için sizin adınıza ayarlıyoruz.']
+  ],
+  spa:{baslik:'AWAY Spa', alt:'Beş köşkte 7 bakım odası; Asya\'nın ilk Thaimazcal buhar odası.',
+    metin:['AWAY Spa, beş köşke yayılmış 7 bakım odasından oluşuyor; renk, koku, ses ve ışık bakımın parçası. Spa\'nın kendi havuzu ve dinlenme salonu var.','Meksika\'nın geleneksel temazcal buhar banyosundan esinlenen Thaimazcal, Asya\'da bir ilk. Masajlar, vücut peelingleri, vücut sargıları, yüz bakımları ile saç ve tırnak salonu sunuluyor. Resmi sitede bakım fiyatları yayınlanmıyor; çift masajınızı seyahatten önce sizin için ayarlayabiliriz.'],
+    liste:[['Thaimazcal','Asya\'nın ilk Meksika tarzı buhar odası'],['Masaj ve vücut bakımları','Masaj, peeling ve detoks sargıları'],['Yüz bakımları','Cilde göre kişiselleştirilen bakımlar'],['Salon','Saç ve tırnak bakımı'],['Çift bakımı','Yan yana masaj']]},
+  aktivite:{baslik:'Aktiviteler', alt:'Muay Thai ve yoga dersleri, ücretsiz gün batımı tenis kortu, kano ve SUP.',
+    metin:['FIT spor salonunda Muay Thai, yoga, pilates ve fitness dersleri; SWING tenis kortu resort misafirlerine ücretsiz (her gün 07.00–21.00, raket ve top dahil, rezervasyonla). Plajdaki WAVE\'de voleybol, kano ve SUP var.','Ana havuz WET\'te şezlonglar ve The Kitchen Table\'dan atıştırmalıklar sunuluyor. Resort Ang Thong Deniz Parkı\'na tekne turu, Fisherman\'s Village gezisi ve ada turları da ayarlıyor.'],
+    liste:[['FIT','Muay Thai, yoga, pilates, fitness'],['SWING','Ücretsiz tenis kortu · 07.00–21.00'],['WAVE','Plaj voleybolu, kano, SUP, şnorkel'],['Havuzda kahvaltı','Villanın havuzunda yüzen kahvaltı'],['Turlar','Ang Thong Deniz Parkı, Fisherman\'s Village']]},
+  not:'Villa isimleri, restoranlar, spa ve aktivite bilgileri otelin resmi sitesinden (marriott.com, Aralık 2026) alınmıştır. Deluxe ve Superior Villa ölçüleri rezervasyon sitelerinden, Escape villaların ölçüsü resmi siteden; diğer villaların metrekaresini rezervasyonda teyit ediyoruz.'
 });
 DETAY('the-ritz-carlton-koh-samui',{
   odaBaslik:'Süitler ve havuzlu villalar',
