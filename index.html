@@ -521,6 +521,62 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
     <div class="chips" id="chips" aria-label="Destinasyonlar"></div>
   </div>
   <div class="fly-label" id="flyLabel"></div>
+  <!-- ===== Yeni yıl konsepti (20 Aralık – 10 Ocak arasında kendiliğinden açılır, sonra kapanır) ===== -->
+  <style>
+  #yyKanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.2s}
+  body.yy #yyKanvas{opacity:1}
+  .yy-ust{display:none;align-items:center;justify-content:center;gap:12px;margin:0 0 12px;font-family:var(--sans);font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--gold2)}
+  .yy-ust i{display:block;width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+  .yy-ust i:last-child{transform:scaleX(-1)}
+  .yy-ust b{font-family:var(--serif);font-weight:500;letter-spacing:2px;font-size:20px;color:#F3DFAF;text-shadow:0 0 18px rgba(228,200,148,.55)}
+  body.yy .yy-ust{display:flex}
+  .yy-alt{display:none}
+  body.yy .yy-alt{display:block;margin-top:10px!important;color:#E9DCC6!important;font-family:var(--serif);font-style:italic;font-size:17px!important;letter-spacing:0!important}
+  body.yy .yy-std{display:none}
+  .kyy{display:none;margin:0 0 6px;font-family:var(--serif);font-size:18px;color:#F3DFAF;letter-spacing:1px}
+  body.yy #kapi .kyy{display:block}
+  @media(max-width:600px){.yy-ust{gap:8px;letter-spacing:3px;font-size:10px}.yy-ust b{font-size:17px}.yy-ust i{width:20px}}
+  </style>
+  <canvas id="yyKanvas" aria-hidden="true"></canvas>
+  <script>(function(){
+    var d=new Date(), m=d.getMonth(), g=d.getDate();
+    var acik=(m===11&&g>=20)||(m===0&&g<=10)||/[?&]yeniyil=1/.test(location.search);
+    if(!acik) return;
+    var yil=(m===11)?d.getFullYear()+1:d.getFullYear();
+    document.body.classList.add('yy');
+    var hc=document.getElementById('heroCenter');
+    if(hc){
+      var u=document.createElement('div'); u.className='yy-ust'; u.innerHTML='<i></i><span>Mutlu Yıllar</span><b>'+yil+'</b><i></i>';
+      hc.insertBefore(u,hc.firstChild);
+      var p=hc.querySelector('p'); if(p) p.classList.add('yy-std');
+      var a=document.createElement('p'); a.className='yy-alt'; a.textContent=yil+' yılının en güzel yolculuğu balayınız olsun. Rotanızı yazın, gerisini biz hazırlayalım.';
+      hc.appendChild(a);
+    }
+    var k=document.querySelector('#kapi .kin h1');
+    if(k){ var e=document.createElement('div'); e.className='kyy'; e.textContent='✦ Mutlu Yıllar '+yil+' ✦'; k.parentNode.insertBefore(e,k); }
+    var cv=document.getElementById('yyKanvas'); if(!cv||!cv.getContext) return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c=cv.getContext('2d'), W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2), P=[], R=[], son=0, t0=0;
+    var renk=['#F3DFAF','#E4C894','#FFFFFF','#F7C873','#EAD7B0','#D9A95B'];
+    function boy(){ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; c.setTransform(dpr,0,0,dpr,0,0); }
+    boy(); addEventListener('resize',boy);
+    function roket(){ var kenar=Math.random()<.5; var x=kenar? W*(.06+Math.random()*.22) : W*(.72+Math.random()*.22);
+      R.push({x:x,y:H,vy:-(H*.011+Math.random()*H*.004),hedef:H*(.14+Math.random()*.28),r:renk[(Math.random()*renk.length)|0]}); }
+    function patla(x,y,r){ var n=46+((Math.random()*24)|0); for(var i=0;i<n;i++){ var a=Math.PI*2*i/n, h=1.2+Math.random()*2.4;
+      P.push({x:x,y:y,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,r:Math.random()<.25?'#FFFFFF':r,s:1+Math.random()*1.4}); } }
+    function kare(t){
+      if(document.hidden||!document.getElementById('home').classList.contains('on')){ requestAnimationFrame(kare); return; }
+      if(!t0) t0=t;
+      c.globalCompositeOperation='destination-out'; c.fillStyle='rgba(0,0,0,.22)'; c.fillRect(0,0,W,H);
+      c.globalCompositeOperation='lighter';
+      if(t-son>(t-t0<4000?700:1500+Math.random()*1600)){ roket(); son=t; }
+      for(var i=R.length-1;i>=0;i--){ var q=R[i]; q.y+=q.vy; q.vy*=.985; c.fillStyle=q.r; c.beginPath(); c.arc(q.x,q.y,1.6,0,7); c.fill();
+        if(q.y<=q.hedef||q.vy>-1){ patla(q.x,q.y,q.r); R.splice(i,1); } }
+      for(var j=P.length-1;j>=0;j--){ var z=P[j]; z.x+=z.vx; z.y+=z.vy; z.vx*=.975; z.vy=z.vy*.975+.035; z.o-=.0115;
+        if(z.o<=0){ P.splice(j,1); continue; } c.globalAlpha=z.o; c.fillStyle=z.r; c.beginPath(); c.arc(z.x,z.y,z.s,0,7); c.fill(); }
+      c.globalAlpha=1; requestAnimationFrame(kare); }
+    requestAnimationFrame(kare);
+  })();</script>
   <script>/* giriş animasyonu öncesi başlık ve arama gizli; dünya yüklenemezse 4 sn sonra yine görünür */
   (function(){ if(location.hash.slice(1)) return; var hc=document.getElementById('heroCenter'), hb=document.getElementById('heroBottom'); if(!hc||!hb) return;
     hc.style.opacity=0; hb.style.opacity=0; setTimeout(function(){ if(!window.G3){ hc.style.opacity=''; hb.style.opacity=''; } }, 4000); })();</script>
