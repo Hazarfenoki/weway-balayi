@@ -538,6 +538,12 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
   @media(max-width:600px){.yy-ust{gap:8px;letter-spacing:3px;font-size:10px}.yy-ust b{font-size:17px}.yy-ust i{width:20px}}
   #yySayac{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);z-index:0;pointer-events:none;text-align:center;font-family:var(--serif);color:rgba(233,220,198,.09);transition:color 1.5s,text-shadow 1.5s;white-space:nowrap;user-select:none}
   #yySayac .r{font-size:clamp(64px,15vw,230px);line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  #yySayac{width:100vw}
+  #yySayac .ik{display:grid;grid-template-columns:1fr clamp(120px,24vw,340px) 1fr;align-items:start}
+  #yySayac .ik>div:first-child{display:flex;justify-content:flex-end} #yySayac .ik>div:last-child{display:flex;justify-content:flex-start}
+  #yySayac .u{display:inline-flex;flex-direction:column;align-items:center} #yySayac .u .e{display:block;margin-top:10px}
+  #yySayac .ay{font-size:clamp(64px,15vw,230px);line-height:1;padding:0 .04em}
+  @media(max-width:600px){#yySayac .r,#yySayac .ay{font-size:13vw}}
   #yySayac .e{display:flex;justify-content:space-around;margin-top:10px;font-family:var(--sans);font-size:clamp(10px,1.1vw,14px);letter-spacing:6px;text-transform:uppercase;color:rgba(233,220,198,.16)}
   #yySayac.son{color:rgba(243,223,175,.22);text-shadow:0 0 60px rgba(228,200,148,.25)}
   #yySayac.son10 .r{color:rgba(243,223,175,.42);text-shadow:0 0 80px rgba(228,200,148,.45)}
@@ -575,8 +581,9 @@ section.blk>h2::before,section.blk>div>h2::before,.blk .prose>h2::before{content
       var sn=Math.floor(k/1000), gun=Math.floor(sn/86400), sa=Math.floor(sn%86400/3600), dk=Math.floor(sn%3600/60), s2=sn%60;
       sy.className = k<=10000?'son son10':(k<=3600000?'son':'');
       if(k<=10000){ sy.innerHTML='<div class="r">'+(s2||10)+'</div>'; return; }
-      sy.innerHTML = gun>0 ? '<div class="r">'+gun+' : '+iki(sa)+' : '+iki(dk)+'</div><div class="e"><span>gün</span><span>saat</span><span>dakika</span></div>'
-                           : '<div class="r">'+iki(sa)+':'+iki(dk)+':'+iki(s2)+'</div><div class="e"><span>saat</span><span>dakika</span><span>saniye</span></div>';
+      var A=gun>0?[gun,iki(sa),iki(dk),'gün','saat','dakika']:[iki(sa),iki(dk),iki(s2),'saat','dakika','saniye'];
+      var U=function(v,e){return '<div class="u"><div class="r">'+v+'</div><div class="e">'+e+'</div></div>';};
+      sy.innerHTML='<div class="ik"><div>'+U(A[0],A[3])+'<div class="ay">:</div>'+U(A[1],A[4])+'</div><div></div><div>'+U(A[2],A[5])+'</div></div>';
     }
     sayac(); setInterval(sayac,250);
     var cv=document.getElementById('yyKanvas'); if(!cv||!cv.getContext) return;
