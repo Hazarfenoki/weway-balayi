@@ -200,12 +200,15 @@ for d in DEST:
     v = (DI.get(i) or {}).get('v') or {}
     r = (DI.get(i) or {}).get('r') or {}
     hk = [k for k in H if H[k]['ulke'] == i and has_page(k)]
+    hl = [k for k in H if H[k]['ulke'] == i and not has_page(k)]  # sitede listelenen, ayrıntı sayfası henüz olmayan oteller
     path = dest_url(i)
     # Search Console (Ara 2026): "<yer> balayı otelleri", "<yer> bölgesindeki balayına uygun tatil köyleri", "<yer> vize istiyor mu" sorguları
     title = f'{ad} Balayı 2027 · Balayı Otelleri, Vize, En İyi Zaman | Weway'
     if len(title) > 70: title = f'{ad} Balayı 2027 · Balayı Otelleri ve Vize | Weway'
     vz = (v.get('b') or '').strip().rstrip('.') if v else ''
-    desc = cut(f'{ad} balayı rehberi: {len(hk)} seçkin balayı oteli, oda tipleri ve balayı ikramları.' + (f' Vize: {vz}.' if vz else '') + f' {c.get("lead", "")}', 158)
+    otel_cumle = (f'{len(hk)} seçkin balayı oteli, oda tipleri ve balayı ikramları.' if hk else
+                  (f'{", ".join(H[k]["ad"] for k in hl[:3])} gibi seçkin balayı otelleri.' if hl else 'balayı otelleri ve öneriler.'))
+    desc = cut(f'{ad} balayı rehberi: {otel_cumle}' + (f' Vize: {vz}.' if vz else '') + f' {c.get("lead", "")}', 158)
     first_img = thumb(hk[0]) if hk else ''
     b = [crumb_html([('Weway Balayı', '/'), ('Destinasyonlar', '/balayi-destinasyonlari/'), (f'{ad} balayı', path)])]
     if c.get('eyebrow'): b.append(f'<p class="eyebrow">{e(c["eyebrow"])}</p>')
@@ -230,6 +233,10 @@ for d in DEST:
     if hk:
         b.append(f'<h2>{e(ad)} balayı otelleri</h2><p>Weway olarak her oteli resmi kaynaklarından inceledik: oda ve villa tipleri, restoranlar, spa, aktiviteler ve otellerin balayı ikramları otel sayfalarında.</p>')
         b.append('<div class="cards">' + ''.join(hotel_card(k) for k in hk) + '</div>')
+    if hl:
+        b.append((f'<h2>{e(ad)} balayı otelleri</h2>' if not hk else f'<h3>{e(LOC(ad))} önerdiğimiz diğer oteller</h3>')
+                 + '<ul class="list">' + ''.join(f'<li>{e(H[k]["ad"])}</li>' for k in hl) + '</ul>'
+                 + f'<p>Bu otellerin oda tipleri ve güncel fiyatları için <a href="/#{e(i)}">interaktif {e(ad)} sayfamıza</a> bakabilir ya da WhatsApp’tan bize yazabilirsiniz.</p>')
     # SSS
     faq = []
     if v: faq.append((f'{ad} vize istiyor mu? (Türk vatandaşları için balayı vizesi)', f'{v.get("b", "")}. {v.get("d", "")}'.strip()))
@@ -237,6 +244,7 @@ for d in DEST:
     if fd.get('Uçuş'): faq.append((f'İstanbul’dan {DAT(ad)} uçuş kaç saat?', f'{fd["Uçuş"]}.'))
     if c.get('bestNote'): faq.append((f'{DAT(ad)} balayına ne zaman gidilmeli?', c['bestNote']))
     if fd.get('Saat farkı'): faq.append((f'{ad} ile Türkiye arasındaki saat farkı ne kadar?', fd['Saat farkı'] + '.'))
+    if not hk and hl: faq.append((f'{ad} balayı için hangi otelleri öneriyorsunuz?', f'{ad} için önerdiğimiz oteller: ' + ', '.join(H[k]['ad'] for k in hl[:6]) + (' ve diğerleri.' if len(hl) > 6 else '.')))
     if hk: faq.append((f'{ad} balayı için hangi otelleri öneriyorsunuz?', f'Sitemizde {ad} için {len(hk)} seçkin otel bulunuyor: ' + ', '.join(H[k]['ad'] for k in hk[:6]) + (' ve diğerleri.' if len(hk) > 6 else '.')))
     faq.append((f'{ad} balayı fiyatları ne kadar?', 'Fiyat; otel, oda/villa tipi, tarih, gece sayısı ve uçuşa göre değişir. Tarihlerinizi WhatsApp’tan ya da formdan iletin, size özel fiyatı aynı gün gönderelim.'))
     b.append(f'<h2>{e(ad)} balayı hakkında sık sorulanlar</h2>' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq))
